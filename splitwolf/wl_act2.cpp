@@ -402,7 +402,7 @@ void T_Projectile (objtype *ob)
         case fireobj:
 #ifdef WELT
             // Kuki: flames/tank shells hit like rockets (30-61), and ten
-            // times harder on B5K9 (motorcycle level)
+            // times harder on E5F9 (motorcycle level)
             damage = (US_RndT() >>3) + 30;
             if (gamestate.mapon == 8 && gamestate.episode == 4)
                 damage *= 10;

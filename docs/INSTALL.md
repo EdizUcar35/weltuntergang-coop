@@ -91,4 +91,4 @@ WELT_SHOT=/tmp/shot.bmp WELT_SHOT_MS=5000 \
 | `WELT_POS="x,y,angle"` | put player 1 on a map tile |
 | `WELT_GIVE=slot` | give all Kuki items and select weapon slot 0-5 |
 
-`--tedlevel N` is the level index: episode × 10 + floor − 1 (B6K10 = 59).
+`--tedlevel N` is the level index: (episode − 1) × 10 + floor − 1 (E6F10 = 59).

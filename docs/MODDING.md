@@ -25,7 +25,7 @@ grep -n "ifdef WELT" splitwolf/*.cpp splitwolf/*.h
 | `wl_act2.cpp` | tank (`SpawnMecha`, `T_MechaFire`), commander (`SpawnHitler`), scenery ghosts, flame damage, `welt_states.inc` |
 | `welt_states.inc` | **generated** patch of enemy states and hit points (see 4.) |
 | `welt_art.h` | **generated** bitmap of sprites / pictures Kuki redrew |
-| `wl_agent.cpp` | pickups (`GetBonus`), armor, rifle, dual chainguns, ladders, HUD, weapon switching, shared keys, B6K9 timer |
+| `wl_agent.cpp` | pickups (`GetBonus`), armor, rifle, dual chainguns, ladders, HUD, weapon switching, shared keys, E6F9 timer |
 | `wl_state.cpp` | `DamageActor` / `KillActor` rules, points and drops |
 | `wl_draw.cpp` | rifle and dual-chaingun drawing, door textures, ceiling/floor colours, teleport fade |
 | `wl_game.cpp` | map codes 106 and 102/103, co-op game over / restart |
@@ -99,9 +99,9 @@ over `--tedlevel 0..59` with `WELT_FRAMES=500`; every run must save a frame.
 
 ## 9. Open work
 
-- **Motorcycle levels (B5K9, B6K9).** Kuki rewrote `ControlMovement`,
+- **Motorcycle levels (E5F9, E6F9).** Kuki rewrote `ControlMovement`,
   `ClipMove`, `TryMove` and `VictoryTile` for them (`addspeed` at gamestate
   offset 0x4a34). Weapons and ammo are hidden there, `superammo` doubles as the
   steering indicator (sprites 193/194 lean left/right, sprite 1 straight).
-  Mines on these levels add `US_RndT()*5` damage; flames do ×10 on B5K9.
+  Mines on these levels add `US_RndT()*5` damage; flames do ×10 on E5F9.
 - Kuki's intermission/victory text changes (`LevelCompleted`, `Victory`).

@@ -43,7 +43,7 @@ bo_armor, bo_spear, bo_question, bo_drabina, bo_gun.
 | Code | Kuki | Meaning |
 |---|---|---|
 | 55 | `bo_crown` slot | rifle shells: +4, max 50 |
-| 56 | `bo_fullheal` slot | mine: `US_RndT()/4` damage, plus `US_RndT()*5` on B5K9/B6K9 |
+| 56 | `bo_fullheal` slot | mine: `US_RndT()/4` damage, plus `US_RndT()*5` on E5F9/E6F9 |
 | 57 | `bo_plama` | acid puddle: 1 damage per touch, stays |
 | 60 | `bo_gun` | sniper rifle (weapon 4, key 6) |
 | 63 | `bo_armor` | armor = 50 |
@@ -73,8 +73,8 @@ bo_armor, bo_spear, bo_question, bo_drabina, bo_gun.
 - **KillActor:** bosses 10,000 points; Hans/Gretel/Fat drop key 1 + chaingun,
   Gift drops key 2; SS always drops an MP40; sandbag soldier 1,000 points, goes
   to `s_mutshoot4 → s_mutgiveup` (sandbags only) and drops a 25-round box.
-- **T_Projectile:** flames do `RndT/8+30`, ×10 on B5K9.
-- **UpdateFace:** on B6K9, after 60 s (`TimeCount/70`) the player dies.
+- **T_Projectile:** flames do `RndT/8+30`, ×10 on E5F9.
+- **UpdateFace:** on E6F9, after 60 s (`TimeCount/70`) the player dies.
 - **HitHorizDoor / HitVertDoor:** pages per lock: normal 0, locks 1-4 +6,
   elevator +5, lock 6 +4 (vertical side +1 except elevator).
 - **VGAClearScreen:** own ceiling table; floor 0x6e / 0x00 / 0xd2 on a few
@@ -89,6 +89,6 @@ bo_armor, bo_spear, bo_question, bo_drabina, bo_gun.
 - `VSWAP`: 28 new wall pages (106 → 134) and 16 new sprites (436 → 452).
 - `VGAGRAPH`: 87 of 132 pictures redrawn; the stored length of chunk 0
   (picture table) is wrong (367), decode 132 × 4 bytes instead.
-- `GAMEMAPS`: 60 levels, Carmack + RLEW. B5K9 "Motorcycle 1", B6K9
-  "Motorcycle 2", B6K10 "Gallery" (Kuki's test level with every enemy,
+- `GAMEMAPS`: 60 levels, Carmack + RLEW. E5F9 "Motorcycle 1", E6F9
+  "Motorcycle 2", E6F10 "Gallery" (Kuki's test level with every enemy,
   door and wall).

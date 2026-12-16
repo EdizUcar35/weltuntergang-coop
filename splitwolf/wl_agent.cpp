@@ -102,7 +102,7 @@ void LatchNumber (int x, int y, unsigned width, int32_t number);
 =============================================================================
 */
 
-// Motorcycle levels: floor 9 of episodes 5 and 6 (B5K9, B6K9).
+// Motorcycle levels: floor 9 of episodes 5 and 6 (E5F9, E6F9).
 bool WeltBikeLevel (void)
 {
     return gamestate.mapon == 8 &&
@@ -459,7 +459,7 @@ int LWMP_DECL_VAR(facetimes, 0);
 #ifdef WELT
 bool weltRestartLevel = false;
 
-// Kuki's UpdateFace: on B6K9 (second motorcycle level) you have 60 seconds;
+// Kuki's UpdateFace: on E6F9 (second motorcycle level) you have 60 seconds;
 // when they run out you die. In co-op everybody loses a life and the level
 // restarts, unless someone had no lives left.
 static void WeltCheckTimeLimit (void)

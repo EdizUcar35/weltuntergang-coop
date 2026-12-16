@@ -1523,7 +1523,7 @@ void Died (void)
 #ifdef WELT
     // Co-op: dying players respawn while they have lives (TakeDamage). We
     // only get here when someone died with no lives left (game over), or
-    // when B6K9's time limit ran out (WeltTimeUp decided already).
+    // when E6F9's time limit ran out (WeltCheckTimeLimit decided already).
     const bool weltRestart = (LWMP_NUM_PLAYERS == 1) ?
         gamestate.lives_mp > -1 : weltRestartLevel;
     weltRestartLevel = false;

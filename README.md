@@ -16,6 +16,9 @@ Wolfenstein 3D and the original Project: Weltuntergang release.
 
 ## Status
 
+Levels are named E*n*F*m* = episode *n*, floor *m* (E6F10 is the sixth
+episode's secret tenth floor).
+
 | Area | State |
 |---|---|
 | All 60 levels load and can be finished in co-op | done |
@@ -25,9 +28,9 @@ Wolfenstein 3D and the original Project: Weltuntergang release.
 | New enemies: tank (map code 106) and its commander, sandbag soldier, rocket soldier, professors, scenery "ghosts" | done |
 | Kuki's enemy state tables, hit points, kill points, item drops, projectile damage | done |
 | Kuki's new door type (map codes 102/103) and door textures | done |
-| Ceiling/floor colours, music per level, B6K9 60-second time limit | done |
+| Ceiling/floor colours, music per level, E6F9 60-second time limit | done |
 | Cheats: Kuki's MLI trap, debug keys (`--kuki`) | done |
-| Motorcycle driving on B5K9 / B6K9 | **not yet** – the levels are playable on foot |
+| Motorcycle driving on E5F9 / E6F9 | **not yet** – the levels are playable on foot |
 
 Co-op additions that Kuki's single-player mod did not need:
 - keys are shared between the players,
@@ -76,7 +79,7 @@ documentation were written with Claude (Anthropic) as the coding assistant;
 commits authored "Claude" are AI-written. Every build was smoke-tested on all
 60 levels and played in co-op, but not every change has been checked in game
 yet, so expect rough edges and please open an issue if you find one. The most useful bug reports name the
-level (e.g. B6K10) and include a screenshot from both versions.
+level (e.g. E6F10) and include a screenshot from both versions.
 
 ## Legal
 
