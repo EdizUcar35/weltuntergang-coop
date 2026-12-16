@@ -1,0 +1,97 @@
+== WL_INTER  funcs=11  changed_or_shifted=3
+   ClearSplitVWB                bytes=   45 span    7 vs id    7  (in-func   +0, before-func   -1)
+   Victory                      bytes=  928 span  196 vs id  188  (in-func   +8, before-func   +0)
+   LevelCompleted               bytes= 2116 span  554 vs id  526  (in-func  +28, before-func   +0)
+   not in exe (unused/removed/ifdef): BackDoor, CopyProtection, EndScreen, EndSpear
+== WOLFHACK  funcs=4  changed_or_shifted=0
+== WL_MAIN  funcs=24  changed_or_shifted=6
+   ReadConfig                   bytes=  516 span   92 vs id   92  (in-func   +0, before-func   +1)
+   NewGame                      bytes=  108 span   18 vs id   13  (in-func   +5, before-func   +0)
+   LoadTheGame                  bytes= 1029 span  101 vs id  100  (in-func   +1, before-func   +0)
+   BuildTables                  bytes=  327 span   40 vs id   40  (in-func   +0, before-func   -2)
+   DoJukebox                    bytes=  497 span  119 vs id  116  (in-func   +3, before-func   +1)
+   DemoLoop                     bytes=  942 span  211 vs id  159  (in-func  +52, before-func   +0)
+== WL_TEXT  funcs=15  changed_or_shifted=2
+   RipToEOL                     bytes=   19 span    4 vs id    4  (in-func   +0, before-func   +1)
+   ShowArticle                  bytes=  239 span  122 vs id  124  (in-func   -2, before-func   +2)
+== WL_MENU  funcs=70  changed_or_shifted=5
+   US_ControlPanel              bytes=  408 span  201 vs id  200  (in-func   +1, before-func   +0)
+   DrawNewEpisode               bytes=  200 span   34 vs id   30  (in-func   +4, before-func   +0)
+   Confirm                      bytes=  232 span   68 vs id   42  (in-func  +26, before-func   +0)
+   Message                      bytes=  302 span   32 vs id   32  (in-func   +0, before-func  -26)
+   CheckForEpisodes             bytes=  481 span  104 vs id  106  (in-func   -2, before-func   +0)
+   not in exe (unused/removed/ifdef): GetYorN
+== WL_GAME  funcs=17  changed_or_shifted=3
+   ScanInfoPlane                bytes=  771 span  419 vs id  392  (in-func  +27, before-func   +0)
+   SetupGameLevel               bytes=  661 span  138 vs id  136  (in-func   +2, before-func   +0)
+   Died                         bytes=  233 span  115 vs id  112  (in-func   +3, before-func   +0)
+== WL_PLAY  funcs=22  changed_or_shifted=1
+   CheckKeys                    bytes= 1003 span  227 vs id  221  (in-func   +6, before-func   +0)
+== WL_DEBUG  funcs=1  changed_or_shifted=1
+   DebugKeys                    bytes=  507 span  180 vs id  184  (in-func   -4, before-func   +0)
+   not in exe (unused/removed/ifdef): CountObjects, DebugMemory, OverheadRefresh, PicturePause, ShapeTest, ViewMap
+== WL_DRAW  funcs=20  changed_or_shifted=5
+   CalcHeight                   bytes=  125 span   25 vs id   24  (in-func   +1, before-func   +0)
+   HitHorizDoor                 bytes=  254 span   59 vs id   56  (in-func   +3, before-func   +0)
+   HitVertDoor                  bytes=  257 span   59 vs id   56  (in-func   +3, before-func   +0)
+   VGAClearScreen               bytes=  245 span   55 vs id   42  (in-func  +13, before-func   +0)
+   DrawPlayerWeapon             bytes=  386 span   45 vs id   21  (in-func  +24, before-func   +0)
+   not in exe (unused/removed/ifdef): ClearScreen
+== WL_SCALE  funcs=6  changed_or_shifted=0
+== WL_STATE  funcs=14  changed_or_shifted=3
+   KillActor                    bytes=  767 span  149 vs id  132  (in-func  +17, before-func   +0)
+   DamageActor                  bytes=  269 span   59 vs id   52  (in-func   +7, before-func   +0)
+   FirstSighting                bytes=  566 span  130 vs id  133  (in-func   -3, before-func   +0)
+== WL_AGENT  funcs=33  changed_or_shifted=18
+   CheckWeaponChange            bytes=  246 span   57 vs id   14  (in-func  +43, before-func   +2)
+   ControlMovement              bytes=  732 span  139 vs id   76  (in-func  +63, before-func   +0)
+   StatusDrawPic                bytes=   87 span   26 vs id   15  (in-func  +11, before-func   +0)
+   UpdateFace                   bytes=  129 span   28 vs id   16  (in-func  +12, before-func   +0)
+   DrawHealth                   bytes=   51 span    4 vs id    3  (in-func   +1, before-func   +0)
+   TakeDamage                   bytes=  144 span   54 vs id   37  (in-func  +17, before-func   -3)
+   DrawWeapon                   bytes=   53 span    8 vs id    3  (in-func   +5, before-func   +0)
+   DrawKeys                     bytes=  125 span   18 vs id   11  (in-func   +7, before-func   +0)
+   GiveWeapon                   bytes=   58 span   12 vs id    9  (in-func   +3, before-func   +0)
+   DrawAmmo                     bytes=  114 span   14 vs id    3  (in-func  +11, before-func   +0)
+   GiveAmmo                     bytes=   54 span   25 vs id   14  (in-func  +11, before-func   +0)
+   GetBonus                     bytes= 1052 span  195 vs id  121  (in-func  +74, before-func   +0)
+   TryMove                      bytes=  602 span   67 vs id   54  (in-func  +13, before-func   +0)
+   ClipMove                     bytes=  530 span   51 vs id   32  (in-func  +19, before-func   +0)
+   VictoryTile                  bytes=   31 span   12 vs id    7  (in-func   +5, before-func   +0)
+   GunAttack                    bytes=  442 span  106 vs id   75  (in-func  +31, before-func   +0)
+   T_Attack                     bytes=  494 span  126 vs id   86  (in-func  +40, before-func   +0)
+   T_Player                     bytes=  148 span   30 vs id   26  (in-func   +4, before-func   -2)
+== WL_ACT1  funcs=17  changed_or_shifted=2
+   InitStaticList               bytes=   11 span    3 vs id    3  (in-func   +0, before-func  +15)
+   SpawnStatic                  bytes=  157 span   51 vs id   45  (in-func   +6, before-func   +0)
+== WL_ACT2  funcs=42  changed_or_shifted=15
+   A_Smoke                      bytes=   70 span   19 vs id   19  (in-func   +0, before-func   +1)
+   T_Projectile                 bytes=  458 span   69 vs id   67  (in-func   +2, before-func   +0)
+   SpawnStand                   bytes=  410 span   62 vs id   60  (in-func   +2, before-func  +52)
+   SpawnGretel                  bytes=   80 span   13 vs id   13  (in-func   +0, before-func  +24)
+   A_DeathScream                bytes=  364 span  100 vs id  102  (in-func   -2, before-func   +0)
+   SpawnGhosts                  bytes=  100 span   30 vs id   27  (in-func   +3, before-func  -73)
+   SpawnFakeHitler              bytes=  101 span   19 vs id   19  (in-func   +0, before-func   +2)
+   NEW   SpawnMecha             bytes=   64 lines=13
+   A_HitlerMorph                bytes=   82 span   17 vs id   17  (in-func   +0, before-func  +14)
+   A_Slurpie                    bytes=   15 span    3 vs id    3  (in-func   +0, before-func +1145)
+   NEW   T_MechaFire            bytes=  251 lines=29
+   T_FakeFire                   bytes=  251 span   29 vs id   29  (in-func   +0, before-func -1113)
+   T_Chase                      bytes=  533 span  126 vs id  127  (in-func   -1, before-func   +0)
+   T_Shoot                      bytes=  387 span   73 vs id   75  (in-func   -2, before-func   +0)
+   SpawnBJVictory               bytes=   75 span   11 vs id   10  (in-func   +1, before-func   +0)
+   not in exe (unused/removed/ifdef): A_Breathing, A_Dormant, A_Relaunch, A_StartAttack, A_Victory, SpawnAngel, SpawnDeath, SpawnSpectre, SpawnTrans, SpawnUber, SpawnWill, T_Launch, T_UShoot, T_Will
+== ID_CA  funcs=33  changed_or_shifted=0
+== ID_IN  funcs=30  changed_or_shifted=0
+== ID_MM  funcs=17  changed_or_shifted=0
+   not in exe (unused/removed/ifdef): Quit
+== ID_PM  funcs=29  changed_or_shifted=0
+   not in exe (unused/removed/ifdef): PML_CopyFromXMS, PML_CopyToXMS
+== ID_SD  funcs=61  changed_or_shifted=0
+   not in exe (unused/removed/ifdef): SDL_ALService, SDL_ALSoundService, SDL_PCService, SDL_SetInstrument, SDL_t0Service
+== ID_US_1  funcs=19  changed_or_shifted=0
+== ID_VL  funcs=28  changed_or_shifted=2
+   VL_Startup                   bytes=   90 span   18 vs id    6  (in-func  +12, before-func  +20)
+   VL_Shutdown                  bytes=   10 span    3 vs id    3  (in-func   +0, before-func  -32)
+   not in exe (unused/removed/ifdef): VL_ScreenToScreen
+== ID_VH  funcs=19  changed_or_shifted=0

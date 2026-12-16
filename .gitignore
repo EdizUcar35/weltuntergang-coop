@@ -1,0 +1,11 @@
+# Oyun dosyalari repoya girmez (telif)
+*.WL6
+*.wl6
+*.SOD
+*.sod
+*.SD2
+*.SD3
+*.EXE
+*.exe
+*.zip
+__pycache__/

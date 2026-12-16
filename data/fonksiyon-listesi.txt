@@ -1,0 +1,576 @@
+== C0 funcs 2
+  turboCvt                 off=    0 len=  445 lines 117-501
+  @@START                  off=  567 len=   87 lines 626-665
+== H_LDIV funcs 0
+== WL_INTER funcs 11
+  ClearSplitVWB            off=   15 len=   45 lines 16-23
+  Victory                  off=   60 len=  928 lines 107-303
+  PG13                     off=  988 len=  167 lines 317-332
+  Write                    off= 1155 len=  257 lines 338-393
+  BJ_Breathe               off= 1412 len=   81 lines 399-413
+  LevelCompleted           off= 1493 len= 2116 lines 436-990
+  PreloadUpdate            off= 3609 len=  149 lines 1007-1028
+  PreloadGraphics          off= 3758 len=  161 lines 1030-1052
+  DrawHighScores           off= 3919 len=  470 lines 1065-1217
+  CheckHighScore           off= 4389 len=  304 lines 1230-1296
+  NonShareware             off= 4693 len=  198 lines 1307-1344
+== WOLFHACK funcs 4
+  FixedMul                 off=   12 len=   30 lines 21-24
+  DrawSpans                off=   42 len=  302 lines 45-85
+  SetPlaneViewSize         off=  344 len=  273 lines 98-131
+  DrawPlanes               off=  617 len=  256 lines 142-185
+== WHACK_A funcs 0
+== WL_ASM funcs 0
+== WL_MAIN funcs 24
+  ReadConfig               off=   11 len=  516 lines 91-183
+  WriteConfig              off=  527 len=  254 lines 194-225
+  Patch386                 off=  781 len=   94 lines 242-263
+  NewGame                  off=  875 len=  108 lines 277-295
+  DiskFlopAnim             off=  983 len=   47 lines 299-307
+  DoChecksum               off= 1030 len=   73 lines 310-318
+  SaveTheGame              off= 1103 len= 1013 lines 329-437
+  LoadTheGame              off= 2116 len= 1029 lines 449-550
+  ShutdownId               off= 3145 len=   40 lines 564-573
+  BuildTables              off= 3185 len=  327 lines 591-631
+  CalcProjection           off= 3512 len=  282 lines 646-695
+  SetupWalls               off= 3794 len=   39 lines 711-720
+  SignonScreen             off= 3833 len=  129 lines 732-759
+  FinishSignon             off= 3962 len=  157 lines 770-812
+  MS_CheckParm             off= 4119 len=  100 lines 824-842
+  InitDigiMap              off= 4219 len=   33 lines 967-975
+  DoJukebox                off= 4252 len=  497 lines 1021-1140
+  InitGame                 off= 4749 len=  405 lines 1154-1275
+  SetViewSize              off= 5154 len=  133 lines 1287-1315
+  ShowViewSize             off= 5287 len=   73 lines 1318-1331
+  NewViewSize              off= 5360 len=   68 lines 1334-1341
+  Quit                     off= 5428 len=  213 lines 1355-1404
+  DemoLoop                 off= 5641 len=  942 lines 1420-1631
+  main                     off= 6583 len=   32 lines 1647-1676
+== WL_TEXT funcs 15
+  RipToEOL                 off=    7 len=   19 lines 72-76
+  ParseNumber              off=   26 len=   82 lines 87-111
+  ParsePicCommand          off=  108 len=   30 lines 126-132
+  ParseTimedCommand        off=  138 len=   37 lines 135-142
+  TimedPicCommand          off=  175 len=   70 lines 156-176
+  HandleCommand            off=  245 len=  560 lines 187-279
+  NewLine                  off=  857 len=   91 lines 290-318
+  HandleCtrls              off=  948 len=   32 lines 330-342
+  HandleWord               off=  980 len=  174 lines 353-400
+  PageLayout               off= 1154 len=  498 lines 413-505
+  BackPage                 off= 1652 len=   42 lines 519-528
+  CacheLayoutGraphics      off= 1694 len=  233 lines 544-587
+  ShowArticle              off= 1927 len=  239 lines 602-724
+  HelpScreens              off= 2166 len=  119 lines 748-795
+  EndText                  off= 2285 len=  159 lines 801-860
+== WL_MENU funcs 70
+  US_ControlPanel          off=   12 len=  408 lines 332-533
+  DrawMainMenu             off=  454 len=  165 lines 540-602
+  CP_ReadThis              off=  619 len=   30 lines 611-616
+  BossKey                  off=  649 len=   74 lines 628-642
+  CP_CheckQuick            off=  723 len= 1211 lines 651-857
+  CP_EndGame               off= 1943 len=   86 lines 865-886
+  CP_ViewScores            off= 2029 len=   97 lines 894-919
+  CP_NewGame               off= 2126 len=  346 lines 927-1043
+  DrawNewEpisode           off= 2472 len=  200 lines 1051-1085
+  DrawNewGame              off= 2672 len=  143 lines 1092-1122
+  DrawNewGameDiff          off= 2815 len=   26 lines 1129-1132
+  CP_Sound                 off= 2841 len=  378 lines 1140-1250
+  DrawSoundMenu            off= 3244 len=  483 lines 1257-1342
+  DrawLSAction             off= 3752 len=  134 lines 1348-1370
+  CP_LoadGame              off= 3886 len=  403 lines 1378-1466
+  TrackWhichGame           off= 4289 len=   39 lines 1473-1481
+  DrawLoadSaveScreen       off= 4328 len=  174 lines 1488-1514
+  PrintLSEntry             off= 4502 len=  140 lines 1521-1535
+  CP_SaveGame              off= 4642 len=  815 lines 1543-1660
+  CalibrateJoystick        off= 5457 len=  480 lines 1668-1758
+  CP_Control               off= 5937 len=  251 lines 1766-1833
+  DrawMouseSens            off= 6200 len=  281 lines 1840-1882
+  MouseSensitivity         off= 6481 len=  474 lines 1889-1960
+  DrawCtlScreen            off= 6970 len=  461 lines 1967-2042
+  CustomControls           off= 7431 len=  144 lines 2055-2087
+  DefineMouseBtns          off= 7593 len=   60 lines 2094-2098
+  DefineJoyBtns            off= 7653 len=   60 lines 2105-2109
+  DefineKeyBtns            off= 7713 len=   60 lines 2116-2120
+  DefineKeyMove            off= 7773 len=   60 lines 2127-2131
+  EnterCtrlData            off= 7833 len= 1078 lines 2141-2367
+  FixupCustom              off= 8933 len=  355 lines 2374-2423
+  DrawCustomScreen         off= 9325 len=  722 lines 2430-2617
+  PrintCustMouse           off=10047 len=   74 lines 2620-2631
+  DrawCustMouse            off=10121 len=   93 lines 2633-2654
+  PrintCustJoy             off=10214 len=   74 lines 2656-2667
+  DrawCustJoy              off=10288 len=   93 lines 2669-2690
+  PrintCustKeybd           off=10381 len=   55 lines 2693-2697
+  DrawCustKeybd            off=10436 len=   50 lines 2699-2712
+  PrintCustKeys            off=10486 len=   54 lines 2714-2718
+  DrawCustKeys             off=10540 len=   50 lines 2720-2733
+  CP_ChangeView            off=10590 len=  325 lines 2741-2812
+  DrawChangeView           off=10930 len=  129 lines 2819-2841
+  CP_Quit                  off=11059 len=  137 lines 2849-2879
+  IntroScreen              off=11196 len=  473 lines 2887-2958
+  ClearMScreen             off=11669 len=   27 lines 2974-2981
+  CacheLump                off=11696 len=   31 lines 2989-2995
+  UnCacheLump              off=11727 len=   63 lines 2998-3005
+  DrawWindow               off=11790 len=   56 lines 3013-3017
+  DrawOutline              off=11846 len=  101 lines 3020-3026
+  SetupControlPanel        off=11947 len=  276 lines 3034-3086
+  CleanupControlPanel      off=12223 len=   24 lines 3094-3103
+  HandleMenu               off=12247 len= 1186 lines 3111-3351
+  EraseGun                 off=13433 len=  121 lines 3357-3366
+  DrawHalfStep             off=13554 len=   53 lines 3372-3379
+  DrawGun                  off=13607 len=  179 lines 3385-3403
+  TicDelay                 off=13786 len=   51 lines 3410-3420
+  DrawMenu                 off=13837 len=  203 lines 3428-3454
+  SetTextColor             off=14040 len=   53 lines 3462-3468
+  WaitKeyUp                off=14093 len=   48 lines 3476-3486
+  ReadAnyControl           off=14141 len=  349 lines 3494-3589
+  Confirm                  off=14490 len=  232 lines 3597-3665
+  Message                  off=14722 len=  302 lines 3729-3761
+  StartCPMusic             off=15024 len=  135 lines 3771-3792
+  FreeMusic                off=15159 len=   35 lines 3794-3798
+  IN_GetScanName           off=15194 len=   68 lines 3808-3818
+  CheckPause               off=15262 len=   64 lines 3826-3841
+  DrawMenuGun              off=15326 len=   51 lines 3849-3857
+  DrawStripes              off=15377 len=   50 lines 3865-3874
+  ShootSnd                 off=15427 len=   15 lines 3876-3879
+  CheckForEpisodes         off=15442 len=  481 lines 3887-3991
+== WL_GAME funcs 17
+  SetSoundLoc              off=    3 len=  233 lines 113-156
+  PlaySoundLocGlobal       off=  236 len=   67 lines 170-179
+  UpdateSoundLoc           off=  303 len=   45 lines 181-188
+  ClearMemory              off=  348 len=   25 lines 203-208
+  ScanInfoPlane            off=  373 len=  771 lines 221-640
+  SetupGameLevel           off= 1626 len=  661 lines 652-790
+  DrawPlayBorderSides      off= 2315 len=  140 lines 806-818
+  DrawAllPlayBorderSides   off= 2455 len=   48 lines 829-840
+  DrawAllPlayBorder        off= 2503 len=   49 lines 849-860
+  DrawPlayBorder           off= 2552 len=  205 lines 870-885
+  DrawPlayScreen           off= 2757 len=  163 lines 897-927
+  StartDemoRecord          off= 2920 len=   82 lines 943-953
+  FinishDemoRecord         off= 3002 len=  206 lines 966-994
+  RecordDemo               off= 3208 len=  320 lines 1008-1059
+  PlayDemo                 off= 3528 len=  271 lines 1073-1129
+  Died                     off= 3799 len=  233 lines 1143-1258
+  GameLoop                 off= 4032 len=  486 lines 1270-1515
+== WL_PLAY funcs 22
+  PollKeyboardButtons      off=    8 len=   39 lines 261-268
+  PollMouseButtons         off=   47 len=   68 lines 279-291
+  PollJoystickButtons      off=  115 len=  145 lines 303-330
+  PollKeyboardMove         off=  260 len=  268 lines 341-365
+  PollMouseMove            off=  528 len=   60 lines 376-386
+  PollJoystickMove         off=  588 len=  369 lines 398-437
+  PollControls             off=  957 len=  514 lines 455-579
+  CenterWindow             off= 1471 len=   46 lines 597-601
+  CheckKeys                off= 1517 len= 1003 lines 614-841
+  InitActorList            off= 2520 len=   71 lines 881-907
+  GetNewActor              off= 2591 len=   97 lines 925-942
+  RemoveObj                off= 2688 len=   78 lines 957-986
+  StopMusic                off= 2766 len=   56 lines 1005-1016
+  StartMusic               off= 2822 len=  118 lines 1029-1049
+  InitRedShifts            off= 2940 len=  368 lines 1084-1124
+  ClearPaletteShifts       off= 3308 len=   13 lines 1135-1138
+  StartBonusFlash          off= 3321 len=   11 lines 1149-1152
+  StartDamageFlash         off= 3332 len=   12 lines 1163-1166
+  UpdatePaletteShifts      off= 3344 len=  246 lines 1177-1225
+  FinishPaletteShifts      off= 3590 len=   42 lines 1238-1246
+  DoActor                  off= 3632 len=  393 lines 1266-1359
+  PlayLoop                 off= 4025 len=  361 lines 1374-1477
+== WL_DEBUG funcs 1
+  DebugKeys                off=    2 len=  507 lines 415-595
+== WL_DRAW funcs 20
+  FixedByFrac              off=   13 len=   62 lines 141-181
+  TransformActor           off=   75 len=  263 lines 210-262
+  TransformTile            off=  338 len=  313 lines 287-343
+  CalcHeight               off=  651 len=  125 lines 359-384
+  ScalePost                off=  776 len=  117 lines 401-459
+  FarScalePost             off=  893 len=    8 lines 461-464
+  HitVertWall              off=  901 len=  280 lines 478-537
+  HitHorizWall             off= 1181 len=  283 lines 551-609
+  HitHorizDoor             off= 1464 len=  254 lines 621-680
+  HitVertDoor              off= 1732 len=  257 lines 692-751
+  HitHorizPWall            off= 2004 len=  212 lines 766-817
+  HitVertPWall             off= 2216 len=  212 lines 830-881
+  VGAClearScreen           off= 2428 len=  245 lines 977-1032
+  CalcRotate               off= 2673 len=  124 lines 1044-1068
+  DrawScaleds              off= 2797 len=  531 lines 1092-1204
+  DrawPlayerWeapon         off= 3328 len=  386 lines 1221-1266
+  CalcTics                 off= 3714 len=   84 lines 1280-1311
+  FixOfs                   off= 3798 len=   35 lines 1325-1328
+  WallRefresh              off= 3833 len=  234 lines 1342-1368
+  ThreeDRefresh            off= 4067 len=  164 lines 1380-1443
+== WL_DR_A funcs 2
+  XPARTIALBYYSTEP          off=    8 len=   54 lines 85-119
+  YPARTIALBYXSTEP          off=   62 len=   54 lines 140-173
+== WL_SCALE funcs 6
+  BadScale                 off=   12 len=   16 lines 46-49
+  SetupScaling             off=   28 len=  434 lines 60-129
+  BuildCompScale           off=  462 len=  345 lines 153-228
+  ScaleLine                off=  807 len=  333 lines 249-394
+  ScaleShape               off= 1140 len=  788 lines 421-597
+  SimpleScaleShape         off= 1928 len=  287 lines 625-688
+== WL_STATE funcs 14
+  SpawnNewObj              off=    7 len=  176 lines 81-99
+  NewState                 off=  183 len=   24 lines 113-117
+  TryWalk                  off=  207 len= 1316 lines 181-332
+  SelectDodgeDir           off= 1558 len=  302 lines 359-462
+  SelectChaseDir           off= 1860 len=  344 lines 475-572
+  SelectRunDir             off= 2204 len=  200 lines 585-641
+  MoveObj                  off= 2404 len=  389 lines 659-757
+  DropItem                 off= 2830 len=  147 lines 778-803
+  KillActor                off= 2977 len=  767 lines 815-964
+  DamageActor              off= 3780 len=  269 lines 981-1040
+  CheckLine                off= 4067 len=  621 lines 1061-1191
+  CheckSight               off= 4688 len=  179 lines 1211-1262
+  FirstSighting            off= 4881 len=  566 lines 1277-1407
+  SightPlayer              off= 5483 len=  250 lines 1425-1499
+== WL_AGENT funcs 33
+  CheckWeaponChange        off=    6 len=  246 lines 119-176
+  ControlMovement          off=  252 len=  732 lines 194-333
+  StatusDrawPic            off=  984 len=   87 lines 352-378
+  DrawFace                 off= 1071 len=  120 lines 389-409
+  UpdateFace               off= 1191 len=  129 lines 426-454
+  LatchNumber              off= 1320 len=  135 lines 468-492
+  DrawHealth               off= 1455 len=   51 lines 503-507
+  TakeDamage               off= 1506 len=  144 lines 515-569
+  HealSelf                 off= 1650 len=   39 lines 580-589
+  DrawLevel                off= 1689 len=   30 lines 603-611
+  DrawLives                off= 1719 len=   28 lines 624-627
+  GiveExtraMan             off= 1747 len=   30 lines 638-644
+  DrawScore                off= 1777 len=   25 lines 656-659
+  GivePoints               off= 1802 len=   44 lines 669-678
+  DrawWeapon               off= 1846 len=   53 lines 690-698
+  DrawKeys                 off= 1899 len=  125 lines 709-727
+  GiveWeapon               off= 2024 len=   58 lines 739-751
+  DrawAmmo                 off= 2082 len=  114 lines 764-778
+  GiveAmmo                 off= 2196 len=   54 lines 789-814
+  GiveKey                  off= 2250 len=   21 lines 826-830
+  GetBonus                 off= 2271 len= 1052 lines 850-1045
+  TryMove                  off= 3371 len=  602 lines 1058-1125
+  ClipMove                 off= 3973 len=  530 lines 1136-1187
+  VictoryTile              off= 4503 len=   31 lines 1199-1211
+  Thrust                   off= 4534 len=  221 lines 1222-1257
+  Cmd_Fire                 off= 4755 len=   82 lines 1277-1290
+  Cmd_Use                  off= 4837 len=  323 lines 1302-1374
+  SpawnPlayer              off= 5160 len=  158 lines 1394-1412
+  KnifeAttack              off= 5318 len=  125 lines 1427-1458
+  GunAttack                off= 5443 len=  442 lines 1462-1568
+  VictorySpin              off= 5893 len=  159 lines 1580-1605
+  T_Attack                 off= 6052 len=  494 lines 1618-1744
+  T_Player                 off= 6560 len=  148 lines 1756-1786
+== WL_ACT1 funcs 17
+  InitStaticList           off=    4 len=   11 lines 139-142
+  SpawnStatic              off=   15 len=  157 lines 154-205
+  PlaceItemType            off=  226 len=  138 lines 220-261
+  RecursiveConnect         off=  364 len=   76 lines 314-326
+  ConnectAreas             off=  440 len=   57 lines 329-334
+  InitAreas                off=  497 len=   40 lines 337-341
+  InitDoorList             off=  537 len=   51 lines 353-360
+  SpawnDoor                off=  588 len=  245 lines 371-409
+  OpenDoor                 off=  833 len=   41 lines 421-427
+  CloseDoor                off=  874 len=  570 lines 438-505
+  OperateDoor              off= 1444 len=  107 lines 519-544
+  DoorOpen                 off= 1560 len=   46 lines 559-563
+  DoorOpening              off= 1606 len=  345 lines 575-627
+  DoorClosing              off= 1951 len=  292 lines 638-692
+  MoveDoors                off= 2243 len=   83 lines 707-729
+  PushWall                 off= 2326 len=  402 lines 753-818
+  MovePWalls               off= 2736 len=  507 lines 830-920
+== WL_ACT2 funcs 42
+  A_Smoke                  off=    3 len=   70 lines 234-253
+  ProjectileTryMove        off=   73 len=  150 lines 267-291
+  T_Projectile             off=  223 len=  458 lines 303-372
+  SpawnStand               off=  681 len=  410 lines 902-964
+  SpawnDeadGuard           off= 1110 len=   31 lines 976-980
+  SpawnBoss                off= 1141 len=   80 lines 993-1006
+  SpawnGretel              off= 1221 len=   80 lines 1040-1053
+  SpawnPatrol              off= 1301 len=  391 lines 1064-1130
+  A_DeathScream            off= 1718 len=  364 lines 1142-1242
+  SpawnGhosts              off= 2136 len=  100 lines 2000-2030
+  SpawnSchabbs             off= 2245 len=  101 lines 2221-2239
+  SpawnGift                off= 2346 len=  101 lines 2250-2268
+  SpawnFat                 off= 2447 len=  101 lines 2279-2297
+  T_SchabbThrow            off= 2548 len=  251 lines 2308-2338
+  T_GiftThrow              off= 2799 len=  251 lines 2348-2377
+  T_Schabb                 off= 3050 len=  356 lines 2389-2468
+  T_Gift                   off= 3406 len=  356 lines 2481-2560
+  T_Fat                    off= 3762 len=  356 lines 2573-2652
+  SpawnFakeHitler          off= 4118 len=  101 lines 2837-2856
+  SpawnHitler              off= 4219 len=  101 lines 2867-2886
+  SpawnMecha               off= 4320 len=   64 lines 2888-2901
+  A_HitlerMorph            off= 4384 len=   82 lines 2911-2928
+  A_MechaSound             off= 4466 len=   44 lines 2937-2941
+  A_Slurpie                off= 4510 len=   15 lines 2945-2948
+  T_MechaFire              off= 4525 len=  251 lines 2950-2979
+  T_FakeFire               off= 4776 len=  251 lines 2990-3019
+  T_Fake                   off= 5027 len=  191 lines 3031-3084
+  T_Stand                  off= 5218 len=   16 lines 3104-3107
+  T_Chase                  off= 5234 len=  533 lines 3126-3252
+  T_Ghosts                 off= 5798 len=  148 lines 3263-3303
+  T_DogChase               off= 5946 len=  266 lines 3313-3375
+  SelectPathDir            off= 6212 len=   74 lines 3396-3412
+  T_Path                   off= 6286 len=  273 lines 3423-3478
+  T_Shoot                  off= 6559 len=  387 lines 3500-3573
+  T_Bite                   off= 6979 len=  155 lines 3584-3613
+  SpawnBJVictory           off= 7134 len=   75 lines 3675-3686
+  T_BJRun                  off= 7209 len=  136 lines 3698-3725
+  T_BJJump                 off= 7345 len=   37 lines 3736-3742
+  T_BJYell                 off= 7382 len=   28 lines 3753-3756
+  T_BJDone                 off= 7410 len=   11 lines 3768-3771
+  CheckPosition            off= 7421 len=  150 lines 3786-3809
+  A_StartDeathCam          off= 7571 len=  645 lines 3820-3925
+== ID_CA funcs 33
+  GRFILEPOS                off=    8 len=   70 lines 132-147
+  CA_OpenDebug             off=   78 len=   33 lines 171-175
+  CA_CloseDebug            off=  111 len=   17 lines 177-180
+  CAL_GetGrChunkLength     off=  128 len=  104 lines 195-200
+  CA_FarRead               off=  232 len=   71 lines 213-236
+  CA_FarWrite              off=  303 len=   71 lines 249-273
+  CA_ReadFile              off=  374 len=  112 lines 286-302
+  CA_WriteFile             off=  486 len=   82 lines 315-333
+  CA_LoadFile              off=  568 len=  125 lines 347-364
+  CAL_OptimizeNodes        off=  693 len=   75 lines 387-402
+  CAL_HuffExpand           off=  768 len=  348 lines 418-593
+  CAL_CarmackExpand        off= 1116 len=  279 lines 609-665
+  CA_RLEWCompress          off= 1395 len=  322 lines 677-722
+  CA_RLEWexpand            off= 1717 len=  180 lines 734-840
+  CAL_SetupGrFile          off= 1897 len=  542 lines 861-929
+  CAL_SetupMapFile         off= 2439 len=  429 lines 942-1012
+  CAL_SetupAudioFile       off= 2868 len=  305 lines 1026-1068
+  CA_Startup               off= 3173 len=   33 lines 1083-1098
+  CA_Shutdown              off= 3206 len=   41 lines 1113-1122
+  CA_CacheAudioChunk       off= 3247 len=  150 lines 1134-1194
+  CA_LoadAllSounds         off= 3397 len=  129 lines 1208-1246
+  CAL_ExpandGrChunk        off= 3526 len=  187 lines 1261-1305
+  CA_CacheGrChunk          off= 3713 len=  304 lines 1318-1365
+  CA_CacheScreen           off= 4017 len=  236 lines 1381-1414
+  CA_CacheMap              off= 4253 len=  317 lines 1428-1491
+  CA_UpLevel               off= 4570 len=   66 lines 1506-1518
+  CA_DownLevel             off= 4636 len=   38 lines 1533-1540
+  CA_ClearMarks            off= 4674 len=   33 lines 1554-1560
+  CA_ClearAllMarks         off= 4707 len=   35 lines 1575-1580
+  CA_SetGrPurge            off= 4742 len=   44 lines 1595-1607
+  CA_SetAllPurge           off= 4786 len=   44 lines 1621-1637
+  CA_CacheMarks            off= 4830 len=  704 lines 1651-1758
+  CA_CannotOpen            off= 5534 len=   95 lines 1760-1768
+== ID_IN funcs 30
+  INL_KeyService           off=   13 len=  276 lines 143-209
+  INL_GetMouseDelta        off=  289 len=   24 lines 218-223
+  INL_GetMouseButtons      off=  313 len=   19 lines 232-239
+  IN_GetJoyAbs             off=  332 len=  153 lines 247-316
+  INL_GetJoyDelta          off=  485 len=  317 lines 324-381
+  INL_GetJoyButtons        off=  802 len=   37 lines 390-399
+  IN_GetJoyButtonsDB       off=  839 len=   59 lines 408-422
+  INL_StartKbd             off=  898 len=   52 lines 430-438
+  INL_ShutKbd              off=  950 len=   41 lines 446-451
+  INL_StartMouse           off=  991 len=   59 lines 459-482
+  INL_ShutMouse            off= 1050 len=    5 lines 490-492
+  INL_SetJoyScale          off= 1055 len=  115 lines 498-507
+  IN_SetupJoy              off= 1170 len=  128 lines 516-538
+  INL_StartJoy             off= 1298 len=   87 lines 547-564
+  INL_ShutJoy              off= 1385 len=   16 lines 572-575
+  IN_Startup               off= 1401 len=  158 lines 584-614
+  IN_Default               off= 1559 len=   63 lines 622-633
+  IN_Shutdown              off= 1622 len=   44 lines 641-654
+  IN_SetKeyHook            off= 1666 len=   13 lines 663-666
+  IN_ClearKeysDown         off= 1679 len=   31 lines 674-681
+  IN_ReadControl           off= 1710 len=  782 lines 691-813
+  IN_SetControlType        off= 2502 len=   17 lines 822-826
+  IN_WaitForKey            off= 2519 len=   28 lines 835-843
+  IN_WaitForASCII          off= 2547 len=   27 lines 852-860
+  IN_StartAck              off= 2574 len=   79 lines 871-888
+  IN_CheckAck              off= 2653 len=   89 lines 891-915
+  IN_Ack                   off= 2742 len=   17 lines 918-924
+  IN_UserInput             off= 2759 len=   49 lines 935-947
+  IN_MouseButtons          off= 2808 len=   23 lines 959-968
+  IN_JoyButtons            off= 2831 len=   21 lines 979-988
+== ID_MM funcs 17
+  MML_CheckForXMS          off=    4 len=   27 lines 129-143
+  MML_SetupXMS             off=   31 len=  108 lines 156-197
+  MML_ShutdownXMS          off=  139 len=   47 lines 208-221
+  MML_UseSpace             off=  186 len=  302 lines 237-284
+  MML_ClearBlock           off=  488 len=   86 lines 298-315
+  MM_Startup               off=  574 len=  433 lines 333-399
+  MM_Shutdown              off= 1007 len=   37 lines 413-421
+  MM_GetPtr                off= 1044 len=  545 lines 435-545
+  MM_FreePtr               off= 1589 len=  152 lines 559-581
+  MM_SetPurge              off= 1741 len=  101 lines 594-616
+  MM_SetLock               off= 1842 len=  105 lines 630-652
+  MM_SortMem               off= 1947 len=  390 lines 666-759
+  MM_ShowMemory            off= 2337 len=  306 lines 772-810
+  MM_DumpData              off= 2643 len=  260 lines 822-874
+  MM_UnusedMemory          off= 2903 len=   89 lines 889-904
+  MM_TotalFree             off= 2992 len=  112 lines 919-936
+  MM_BombOnError           off= 3104 len=   11 lines 948-951
+== ID_PM funcs 29
+  PML_MapEMS               off=   11 len=   34 lines 58-68
+  PML_StartupEMS           off=   45 len=  272 lines 82-166
+  PML_ShutdownEMS          off=  317 len=   35 lines 172-182
+  PML_StartupXMS           off=  352 len=  114 lines 197-237
+  PML_XMSCopy              off=  466 len=  151 lines 244-273
+  PML_ShutdownXMS          off=  617 len=   37 lines 304-313
+  PM_SetMainMemPurge       off=  654 len=   41 lines 327-334
+  PM_CheckMainMem          off=  695 len=  237 lines 350-410
+  PML_StartupMainMem       off=  932 len=  120 lines 419-441
+  PML_ShutdownMainMem      off= 1052 len=   39 lines 448-457
+  PML_ReadFromFile         off= 1091 len=  123 lines 469-479
+  PML_OpenPageFile         off= 1214 len=  438 lines 485-529
+  PML_ClosePageFile        off= 1652 len=   55 lines 535-544
+  PML_GetEMSAddress        off= 1707 len=  184 lines 562-605
+  PM_GetPageAddress        off= 1891 len=   83 lines 628-639
+  PML_GiveLRUPage          off= 1974 len=  132 lines 646-670
+  PML_GiveLRUXMSPage       off= 2106 len=   85 lines 678-698
+  PML_PutPageInXMS         off= 2191 len=  168 lines 705-728
+  PML_TransferPageSpace    off= 2359 len=  205 lines 735-769
+  PML_GetAPageBuffer       off= 2564 len=  262 lines 780-820
+  PML_GetPageFromXMS       off= 2826 len=  128 lines 832-851
+  PML_LoadPage             off= 2954 len=   75 lines 859-867
+  PM_GetPage               off= 3029 len=  176 lines 877-923
+  PM_SetPageLock           off= 3205 len=   47 lines 934-940
+  PM_Preload               off= 3252 len=  589 lines 948-1055
+  PM_NextFrame             off= 3841 len=  103 lines 1073-1108
+  PM_Reset                 off= 3944 len=  103 lines 1114-1136
+  PM_Startup               off= 4047 len=  173 lines 1142-1182
+  PM_Shutdown              off= 4220 len=   28 lines 1188-1199
+== ID_SD funcs 61
+  SDL_SetTimer0            off=    8 len=   59 lines 180-199
+  SDL_SetIntsPerSec        off=   67 len=   35 lines 208-212
+  SDL_SetTimerSpeed        off=  102 len=  120 lines 215-246
+  SDL_SBStopSample         off=  222 len=   97 lines 263-286
+  SDL_SBPlaySeg            off=  319 len=  255 lines 296-338
+  SDL_SBService            off=  574 len=  155 lines 346-370
+  SDL_SBPlaySample         off=  729 len=  157 lines 383-411
+  SDL_PositionSBP          off=  886 len=   78 lines 421-439
+  SDL_CheckSB              off=  964 len=  116 lines 448-488
+  SDL_DetectSoundBlaster   off= 1080 len=  112 lines 499-525
+  SDL_SBSetDMA             off= 1192 len=   57 lines 534-543
+  SDL_StartSB              off= 1249 len=  219 lines 551-599
+  SDL_ShutSB               off= 1468 len=   78 lines 607-623
+  SDL_SSStopSample         off= 1546 len=   17 lines 637-645
+  SDL_SSService            off= 1563 len=   96 lines 653-690
+  SDL_SSPlaySample         off= 1659 len=   24 lines 702-711
+  SDL_StartSS              off= 1683 len=   84 lines 719-737
+  SDL_ShutSS               off= 1767 len=   13 lines 745-748
+  SDL_CheckSS              off= 1780 len=  100 lines 757-805
+  SDL_DetectSoundSource    off= 1880 len=   39 lines 808-814
+  SDL_PCPlaySample         off= 1919 len=   34 lines 830-841
+  SDL_PCStopSample         off= 1953 len=   33 lines 853-867
+  SDL_PCPlaySound          off= 1986 len=   40 lines 879-889
+  SDL_PCStopSound          off= 2026 len=   23 lines 901-913
+  SDL_ShutPC               off= 2049 len=   23 lines 977-989
+  SDL_LoadDigiSegment      off= 2072 len=   49 lines 995-1025
+  SDL_PlayDigiSegment      off= 2121 len=   83 lines 1028-1042
+  SD_StopDigitized         off= 2204 len=  161 lines 1045-1081
+  SD_Poll                  off= 2365 len=  140 lines 1084-1106
+  SD_SetPosition           off= 2505 len=   71 lines 1109-1127
+  SD_PlayDigitized         off= 2576 len=  192 lines 1130-1162
+  SDL_DigitizedDone        off= 2768 len=  106 lines 1165-1190
+  SD_SetDigiDevice         off= 2874 len=  100 lines 1193-1232
+  SDL_SetupDigi            off= 2974 len=  216 lines 1235-1262
+  alOut                    off= 3190 len=   62 lines 1272-1331
+  SDL_ALStopSound          off= 3252 len=   29 lines 1389-1398
+  SDL_AlSetFXInst          off= 3281 len=  241 lines 1401-1421
+  SDL_ALPlaySound          off= 3522 len=  166 lines 1433-1461
+  SDL_ShutAL               off= 3688 len=   52 lines 1532-1543
+  SDL_CleanAL              off= 3740 len=   53 lines 1551-1563
+  SDL_StartAL              off= 3793 len=   36 lines 1571-1576
+  SDL_DetectAdLib          off= 3829 len=  178 lines 1585-1621
+  SDL_ShutDevice           off= 4007 len=   36 lines 1723-1735
+  SDL_CleanDevice          off= 4043 len=   23 lines 1743-1747
+  SDL_StartDevice          off= 4066 len=   25 lines 1755-1764
+  SD_SetSoundMode          off= 4091 len=  142 lines 1774-1822
+  SD_SetMusicMode          off= 4233 len=   82 lines 1830-1859
+  SD_Startup               off= 4315 len=  777 lines 1868-2003
+  SD_Default               off= 5108 len=  111 lines 2012-2054
+  SD_Shutdown              off= 5219 len=   85 lines 2063-2089
+  SD_SetUserHook           off= 5304 len=   13 lines 2098-2101
+  SD_PositionSound         off= 5317 len=   23 lines 2110-2115
+  SD_PlaySound             off= 5340 len=  409 lines 2123-2202
+  SD_SoundPlaying          off= 5749 len=   69 lines 2211-2229
+  SD_StopSound             off= 5818 len=   55 lines 2237-2255
+  SD_WaitSoundDone         off= 5873 len=   13 lines 2263-2267
+  SD_MusicOn               off= 5886 len=   11 lines 2275-2278
+  SD_MusicOff              off= 5897 len=   73 lines 2286-2301
+  SD_StartMusic            off= 5970 len=   76 lines 2309-2325
+  SD_FadeOutMusic          off= 6046 len=   17 lines 2334-2343
+  SD_MusicPlaying          off= 6063 len=   21 lines 2352-2367
+== ID_SD_A funcs 3
+  SDL_t0ExtremeAsmService  off=   31 len=  122 lines 283-341
+  SDL_t0FastAsmService     off=  153 len=  562 lines 354-477
+  SDL_t0SlowAsmService     off=  715 len=  299 lines 500-522
+== ID_US_1 funcs 19
+  USL_HardError            off=    6 len=  299 lines 81-158
+  US_Startup               off=  305 len=  208 lines 169-212
+  US_Shutdown              off=  513 len=   18 lines 221-227
+  US_CheckParm             off=  531 len=  166 lines 237-262
+  US_SetPrintRoutines      off=  697 len=   21 lines 275-279
+  US_Print                 off=  718 len=  152 lines 288-317
+  US_PrintUnsigned         off=  870 len=   35 lines 325-330
+  US_PrintSigned           off=  905 len=   35 lines 338-343
+  USL_PrintInCenter        off=  940 len=   90 lines 351-363
+  US_PrintCentered         off= 1030 len=   64 lines 371-381
+  US_CPrintLine            off= 1094 len=   89 lines 390-402
+  US_CPrint                off= 1183 len=   95 lines 411-431
+  US_ClearWindow           off= 1278 len=   43 lines 440-445
+  US_DrawWindow            off= 1321 len=  278 lines 453-480
+  US_CenterWindow          off= 1599 len=   36 lines 489-492
+  US_SaveWindow            off= 1635 len=   45 lines 501-510
+  US_RestoreWindow         off= 1680 len=   45 lines 519-528
+  USL_XORICursor           off= 1725 len=  149 lines 538-561
+  US_LineInput             off= 1874 len= 1057 lines 574-755
+== ID_US_A funcs 1
+  US_InitRndT              off=    4 len=   40 lines 57-74
+== ID_VL funcs 28
+  VL_Startup               off=    7 len=   90 lines 71-89
+  VL_Shutdown              off=   97 len=   10 lines 101-104
+  VL_SetVGAPlaneMode       off=  107 len=   35 lines 115-122
+  VL_SetTextMode           off=  142 len=   10 lines 133-137
+  VL_ClearVideo            off=  152 len=   42 lines 151-172
+  VL_DePlaneVGA            off=  194 len=   87 lines 192-232
+  VL_SetLineWidth          off=  281 len=   52 lines 246-267
+  VL_SetSplitScreen        off=  333 len=   76 lines 277-287
+  VL_FillPalette           off=  409 len=   37 lines 309-320
+  VL_SetColor              off=  446 len=   27 lines 332-338
+  VL_GetColor              off=  473 len=   43 lines 350-356
+  VL_SetPalette            off=  516 len=   50 lines 371-412
+  VL_GetPalette            off=  566 len=   33 lines 428-435
+  VL_FadeOut               off=  599 len=  286 lines 450-489
+  VL_FadeIn                off=  885 len=  212 lines 500-531
+  VL_TestPaletteSet        off= 1097 len=   91 lines 546-558
+  VL_ColorBorder           off= 1188 len=   20 lines 569-576
+  VL_Plot                  off= 1208 len=   75 lines 601-609
+  VL_Hlin                  off= 1283 len=  217 lines 620-654
+  VL_Vlin                  off= 1500 len=  103 lines 665-681
+  VL_Bar                   off= 1603 len=  257 lines 692-734
+  VL_MemToLatch            off= 1860 len=   83 lines 752-775
+  VL_MemToScreen           off= 1943 len=  147 lines 791-811
+  VL_MaskedToScreen        off= 2090 len=  134 lines 826-849
+  VL_LatchToScreen         off= 2224 len=  105 lines 861-894
+  VL_DrawTile8String       off= 2329 len=  285 lines 960-993
+  VL_DrawLatch8String      off= 2614 len=  172 lines 1005-1060
+  VL_SizeTile8String       off= 2786 len=   41 lines 1071-1075
+== ID_VH funcs 19
+  VW_DrawPropString        off=   11 len=  284 lines 40-93
+  VW_DrawColorPropString   off=  295 len=  292 lines 96-156
+  VL_MungePic              off=  587 len=  187 lines 170-204
+  VWL_MeasureString        off=  774 len=   64 lines 206-212
+  VW_MeasurePropString     off=  838 len=   32 lines 214-217
+  VW_MeasureMPropString    off=  870 len=   32 lines 219-222
+  VW_MarkUpdateBlock       off=  902 len=  187 lines 246-289
+  VWB_DrawTile8            off= 1089 len=   69 lines 291-295
+  VWB_DrawTile8M           off= 1158 len=   71 lines 297-301
+  VWB_DrawPic              off= 1229 len=  108 lines 304-316
+  VWB_DrawPropString       off= 1337 len=   53 lines 320-326
+  VWB_Bar                  off= 1390 len=   60 lines 329-333
+  VWB_Plot                 off= 1450 len=   43 lines 335-339
+  VWB_Hlin                 off= 1493 len=   52 lines 341-345
+  VWB_Vlin                 off= 1545 len=   52 lines 347-351
+  VW_UpdateScreen          off= 1597 len=   10 lines 353-356
+  LatchDrawPic             off= 1607 len=   88 lines 375-384
+  LoadLatchMem             off= 1695 len=  282 lines 397-455
+  FizzleFade               off= 1977 len=  319 lines 471-547
+== ID_VL_A funcs 4
+  VL_WaitVBL               off=    8 len=   23 lines 32-54
+  VL_SetCRTC               off=   31 len=   36 lines 74-107
+  VL_SetScreen             off=   67 len=  109 lines 125-219
+  VL_ScreenToScreen        off=  176 len=   80 lines 241-287
+== ID_VH_A funcs 1
+  VH_UpdateScreen          off=   12 len=  502 lines 37-104
