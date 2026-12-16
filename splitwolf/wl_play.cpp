@@ -468,6 +468,9 @@ void PollMouseMove (void)
 {
     int mousexmove, mouseymove;
 
+    if (!IN_IsWindowFocused())
+        return;                     // alt-tabbed out: ignore the mouse
+
     SDL_GetMouseState(&mousexmove, &mouseymove);
     if(IN_IsInputGrabbed())
         IN_CenterMouse();

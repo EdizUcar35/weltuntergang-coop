@@ -307,7 +307,9 @@ void VL_Flip()
         static int flips = 0;
         const char *shot = getenv("WELT_SHOT");
         const char *n = getenv("WELT_FRAMES");
-        if (shot && n && ++flips >= atoi(n))
+        const char *ms = getenv("WELT_SHOT_MS");
+        ++flips;
+        if (shot && ((n && flips >= atoi(n)) || (ms && (int)SDL_GetTicks() >= atoi(ms))))
         {
             SDL_SaveBMP(screen, shot);
             printf("WELT_TEST: saved %s after %d frames\n", shot, flips);

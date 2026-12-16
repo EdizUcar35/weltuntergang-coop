@@ -1911,7 +1911,11 @@ void CheckParameters(int argc, char *argv[])
         char *arg = argv[i];
         IFARG("--goobers")
             param_debugmode = true;
-        IFARG("--debugmode")
+#ifdef WELT
+        else IFARG("--kuki")        // Weltuntergang's own debug switch
+            param_debugmode = true;
+#endif
+        else IFARG("--debugmode")   // (was missing 'else': --goobers fell through to "unknown argument")
             param_debugmode = true;
         else IFARG("--baby")
             param_difficulty = 0;

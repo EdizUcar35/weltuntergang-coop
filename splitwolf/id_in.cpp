@@ -298,6 +298,8 @@ boolean IN_JoyPresent(int joyIndex)
     return (joyIndex <= 4) && (GameControllers[joyIndex] != NULL || Joysticks[joyIndex] != NULL);
 }
 
+static boolean WindowFocused = true;
+
 static void processEvent(SDL_Event *event)
 {
     switch (event->type)
@@ -305,6 +307,24 @@ static void processEvent(SDL_Event *event)
         // exit if the window is closed
         case SDL_QUIT:
             Quit(NULL);
+
+        // alt-tab: give the mouse back to Windows, take it again on return
+        case SDL_WINDOWEVENT:
+            if (event->window.event == SDL_WINDOWEVENT_FOCUS_LOST)
+            {
+                WindowFocused = false;
+                SDL_SetWindowGrab(window, SDL_FALSE);
+                SDL_ShowCursor(SDL_ENABLE);
+            }
+            else if (event->window.event == SDL_WINDOWEVENT_FOCUS_GAINED)
+            {
+                WindowFocused = true;
+                if (GrabInput)
+                    SDL_SetWindowGrab(window, SDL_TRUE);
+                SDL_ShowCursor(SDL_DISABLE);
+                IN_CenterMouse();
+            }
+            return;
 
         // check for keypresses
         case SDL_KEYDOWN:
@@ -426,10 +446,52 @@ void IN_WaitAndProcessEvents()
     while(SDL_PollEvent(&event));
 }
 
+#ifdef WELT_TEST
+// Test builds only: WELT_KEYS="ms:key,ms:key" injects key presses
+// (key = SDL keycode number) at the given milliseconds after start.
+static void WeltTestInjectKeys()
+{
+    static int next = 0;
+    static int upKey = 0, upAt = 0;
+    const char *spec = getenv("WELT_KEYS");
+    if (!spec) return;
+    if (upKey && (int)SDL_GetTicks() >= upAt)
+    {
+        SDL_Event e; memset(&e, 0, sizeof(e));
+        e.type = SDL_KEYUP; e.key.keysym.sym = upKey; e.key.state = SDL_RELEASED;
+        SDL_PushEvent(&e);
+        upKey = 0;
+    }
+    int idx = 0; const char *p = spec;
+    while (*p)
+    {
+        int ms = 0, key = 0;
+        if (sscanf(p, "%d:%d", &ms, &key) != 2) return;
+        if (idx == next && (int)SDL_GetTicks() >= ms)
+        {
+            SDL_Event e; memset(&e, 0, sizeof(e));
+            e.type = SDL_KEYDOWN; e.key.keysym.sym = key; e.key.state = SDL_PRESSED;
+            SDL_PushEvent(&e);
+            upKey = key; upAt = ms + 150;          // hold the key for 150 ms
+            printf("WELT_TEST: key %d at %d ms\n", key, ms); fflush(stdout);
+            next++;
+            return;
+        }
+        idx++;
+        p = strchr(p, ',');
+        if (!p) return;
+        p++;
+    }
+}
+#endif
+
 void IN_ProcessEvents()
 {
     SDL_Event event;
 
+#ifdef WELT_TEST
+    WeltTestInjectKeys();
+#endif
     while (SDL_PollEvent(&event))
     {
         processEvent(&event);
@@ -760,10 +822,17 @@ int IN_MouseButtons (void)
 
 bool IN_IsInputGrabbed()
 {
-    return GrabInput;
+    return GrabInput && WindowFocused;
+}
+
+bool IN_IsWindowFocused()
+{
+    return WindowFocused;
 }
 
 void IN_CenterMouse()
 {
+    if (!WindowFocused)
+        return;
     SDL_WarpMouseInWindow(window, LWMP_GetPhysicalScreenWidth() / 2, LWMP_GetPhysicalScreenHeight() / 2);
 }

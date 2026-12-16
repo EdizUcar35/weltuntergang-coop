@@ -194,6 +194,19 @@ CP_itemtype NewEmenu[] = {
     {3, "Episodio 5\n" "Huellas del Loco", 0},
     {0, "", 0},
     {3, "Episodio 6\n" "Confrontacion", 0}
+#elif defined(WELT)
+    // Kuki's episode names (WOLF3D.EXE data segment)
+    {1, "Episode 1\n" "Blutigbeil Factory", 0},
+    {0, "", 0},
+    {3, "Episode 2\n" "Castle Of Death", 0},
+    {0, "", 0},
+    {3, "Episode 3\n" "The Mad Scientist", 0},
+    {0, "", 0},
+    {3, "Episode 4\n" "Back From The Hell", 0},
+    {0, "", 0},
+    {3, "Episode 5\n" "The Russian Union", 0},
+    {0, "", 0},
+    {3, "Episode 6\n" "Deadly Weapon", 0}
 #else
     {1, "Episode 1\n" "Escape from Wolfenstein", 0},
     {0, "", 0},
@@ -217,6 +230,13 @@ CP_itemtype NewMenu[] = {
     {1, "", 0},
     {1, "", 0},
     {1, "", 0},
+    {1, "", 0}
+#elif defined(WELT)
+    // Kuki: three named levels; the 4th line is blank but selectable
+    // (difficulty 3) exactly as in the original mod.
+    {1, "Frightened Weakling", 0},
+    {1, "Experienced Soldier", 0},
+    {1, "Killing Machine", 0},
     {1, "", 0}
 #else
     {1, STR_DADDY, 0},
@@ -1322,7 +1342,11 @@ DrawNewGame (void)
 void
 DrawNewGameDiff (int w)
 {
+#ifdef WELT
+    VWB_DrawPic (265, 105, w + C_BABYMODEPIC);      // Kuki's position
+#else
     VWB_DrawPic (NM_X + 185, NM_Y + 7, w + C_BABYMODEPIC);
+#endif
 }
 
 
@@ -4453,7 +4477,11 @@ HandleMenu (CP_iteminfo * item_i, CP_itemtype * items, void (*routine) (int w))
             lastBlinkTime = GetTimeCount ();
             if (shape == C_CURSOR1PIC)
             {
+#ifdef WELT
+                shape = C_CURSOR1PIC;   // Kuki's HandleMenu: both branches use chunk 11
+#else
                 shape = C_CURSOR2PIC;
+#endif
                 timer = 8;
             }
             else

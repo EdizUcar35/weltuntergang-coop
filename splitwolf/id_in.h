@@ -205,6 +205,7 @@ void    IN_GetJoyDelta(int *dx,int *dy,int joyIndex,SDL_GameControllerAxis xaxis
 void    IN_StartAck(void);
 boolean IN_CheckAck (void);
 bool    IN_IsInputGrabbed();
+bool    IN_IsWindowFocused();
 void    IN_CenterMouse();
 
 #endif
