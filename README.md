@@ -73,8 +73,9 @@ This port was developed with AI assistance. Ediz Uçar directed the project,
 played and compared every build against the original mod in DOSBox and
 reported the differences; the reverse engineering, code, tools and
 documentation were written with Claude (Anthropic) as the coding assistant;
-commits authored "Claude" are AI-written. Every change was tested in game before it was kept, but expect rough edges and
-please open an issue if you find one. The most useful bug reports name the
+commits authored "Claude" are AI-written. Every build was smoke-tested on all
+60 levels and played in co-op, but not every change has been checked in game
+yet, so expect rough edges and please open an issue if you find one. The most useful bug reports name the
 level (e.g. B6K10) and include a screenshot from both versions.
 
 ## Legal
