@@ -64,7 +64,7 @@ How the port works and how to change it: [docs/MODDING.md](docs/MODDING.md).
 - **id Software** – Wolfenstein 3D and its released source code.
 - **Ripper and contributors** – Wolf4SDL.
 - **linuxwolf** – SplitWolf (https://bitbucket.org/linuxwolf6/splitwolf).
-- Port: Ediz Uçar (EdizUcar35) – project lead, testing and comparison with
+- Port: EdizUcar35 – project lead, testing and comparison with
   the original in DOSBox.
 
 ## How this port was made
