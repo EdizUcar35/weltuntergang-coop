@@ -904,6 +904,10 @@ void ScaleShape (int xcenter, int shapenum, unsigned height, uint32_t flags)
     }
 }
 
+#ifdef WELT
+static int weltScaleCenterX = -1;   // >= 0: draw the hands centred here
+#endif
+
 void SimpleScaleShape (int shapenum)
 {
     t_compshape   *shape;
@@ -924,6 +928,10 @@ void SimpleScaleShape (int shapenum)
     scale = LWMP_MIN(vh(viewheight_mp), vw(viewwidth_mp)) * 40 / 100;
     pixheight = scale * SPRITESCALEFACTOR;
     actx = vw(viewwidth_mp) / 2 - scale;
+#ifdef WELT
+    if (weltScaleCenterX >= 0)
+        actx = weltScaleCenterX - scale;
+#endif
     upperedge = vh(viewheight_mp) - scale * 2;
 
     cmdptr=shape->dataofs;
@@ -1005,6 +1013,9 @@ int CalcObjectShapeNum(objtype *obj, int shapenum)
     int group;
     const int weapToSpriteGroup[NUMWEAPONSEXTRA] = {
         1, 2, 0, 3, 4, 5, 6, 7, 8
+#ifdef WELT
+        , 0                 // rifle: partner sees the machinegun pose
+#endif
         };
 
     ZombieMode::remapShapeNum(shapenum);
@@ -1329,7 +1340,11 @@ void DrawScaleds (void)
 
 int weaponscale[NUMWEAPONSEXTRA] = {SPR_KNIFEREADY, SPR_PISTOLREADY,
     SPR_MACHINEGUNREADY, SPR_CHAINREADY, SPR_TANKGUNREADY, SPR_TANKWHEELREADY,
-    SPR_MG42READY, SPR_FLAGREADY, SPR_FISTSREADY};
+    SPR_MG42READY, SPR_FLAGREADY, SPR_FISTSREADY
+#ifdef WELT
+    , SPR_MUT_S_1 + 1       // Kuki's rifle: sprites 188-192 (mutant slots)
+#endif
+    };
 
 /*
 ==============
@@ -1380,6 +1395,19 @@ void DrawPlayerWeapon (void)
         if (shapenum != -1)
         {
             shapenum = LWMP_RotateSprite(0, shapenum);
+#ifdef WELT
+            // Kuki: dual chainguns at 1/3 and 2/3 of the view width
+            if (gamestate.weapon_mp == wp_chaingun && gamestate.dcgout_mp &&
+                gamestate.health_mp > 0 && Player::weapon() == wp_chaingun)
+            {
+                weltScaleCenterX = vw(viewwidth_mp) / 3;
+                SimpleScaleShape(shapenum);
+                weltScaleCenterX = vw(viewwidth_mp) / 3 * 2;
+                SimpleScaleShape(shapenum);
+                weltScaleCenterX = -1;
+            }
+            else
+#endif
             SimpleScaleShape(shapenum);
         }
 
@@ -1392,6 +1420,47 @@ void DrawPlayerWeapon (void)
     LWMP_DrawMinimap();
 }
 
+
+#ifdef WELT
+/*
+==============
+=
+= WeltDrawDarkness
+=
+= After a ladder or hatch the view of that player comes back from black
+= (Kuki faded the whole screen; in split screen only one view fades).
+=
+==============
+*/
+
+void WeltDrawDarkness (void)
+{
+    int x, y, level;
+    byte *xPtr, *yPtr;
+
+    if (gamestate.weltdark_mp <= 0)
+        return;
+
+    level = (gamestate.weltdark_mp * (WELTDARKSHIFTS - 1) + WELTDARKTICS - 1)
+        / WELTDARKTICS;
+    if (level > WELTDARKSHIFTS - 1)
+        level = WELTDARKSHIFTS - 1;
+
+    gamestate.weltdark_mp -= tics;
+    if (gamestate.weltdark_mp < 0)
+        gamestate.weltdark_mp = 0;
+
+    yPtr = vbuf;
+    for (y = 0; y < vh(viewheight_mp); y++, yPtr += vbufPitch)
+    {
+        xPtr = yPtr;
+        for (x = 0; x < vw(viewwidth_mp); x++, xPtr++)
+        {
+            *xPtr = shadeTableWeltDark[level][*xPtr];
+        }
+    }
+}
+#endif
 
 #ifdef USE_SPLITBONUSFLASH
 /*
@@ -2047,6 +2116,9 @@ void ThreeDRefresh(void)
     DrawPlayerWeapon ();    // draw player's hands
 #ifdef USE_SPLITBONUSFLASH
     DrawDamageFlash ();
+#endif
+#ifdef WELT
+    WeltDrawDarkness ();
 #endif
 
     if(Keyboard[sc_Tab] && viewsize == 21 && gamestate.weapon_mp != -1)

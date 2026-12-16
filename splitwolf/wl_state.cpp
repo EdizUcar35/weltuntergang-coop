@@ -890,6 +890,11 @@ void KillActor (objtype *ob)
         return;
     }
 
+#ifdef WELT
+    if (ob->obclass == ghostobj)        // Kuki: scenery ghosts can't die
+        return;
+#endif
+
     tilex = ob->tilex = (word)(ob->x >> TILESHIFT);         // drop item on center
     tiley = ob->tiley = (word)(ob->y >> TILESHIFT);
 
@@ -1123,6 +1128,14 @@ bool DamageActor (objtype *ob, unsigned damage)
     {
         return false;
     }
+
+#ifdef WELT
+    if (ob->obclass == ghostobj)    // Kuki: scenery ghosts soak up shots
+    {
+        madenoise_mp = true;
+        return false;
+    }
+#endif
 
     switch (ob->obclass)
     {

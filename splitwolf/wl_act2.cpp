@@ -2476,6 +2476,14 @@ void SpawnGhosts (int which, int tilex, int tiley)
     }
 
     newobj->obclass = ghostobj;
+#ifdef WELT
+    // Kuki reuses the ghost slots for scenery (electric arc, flame, computer,
+    // bloodied man). His SpawnGhosts only sets the class and FL_SHOOTABLE:
+    // speed stays 0 so T_Ghosts never moves them (and never reaches the
+    // contact damage in MoveObj), no ambush flag, not counted as kills.
+    newobj->flags |= FL_SHOOTABLE;
+    return;
+#endif
     newobj->speed = SPDDOG;
 
     newobj->dir = east;

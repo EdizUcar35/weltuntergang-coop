@@ -389,6 +389,12 @@ void NewGame (int difficulty,int episode,GameMode::e mode)
     }
     gamestate.nextextra = EXTRAPOINTS;
     gamestate.episode=episode;
+#ifdef WELT
+    for (LWMP_REPEAT(c))
+    {
+        WeltResetPlayer ();
+    }
+#endif
 
     startgame = true;
 }

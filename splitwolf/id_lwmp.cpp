@@ -11,6 +11,9 @@
 #include "wl_shade.h"
 #include "vec.h"
 #include "fixedptc.h"
+#ifdef WELT
+#include "welt_art.h"
+#endif
 
 #define LWMP_MAX_ROT_FRAMES 9
 
@@ -2076,6 +2079,13 @@ static LWMP_Sprite_t *LWMP_GetSprite(int shapenum, int rot_frames)
     SDL_Surface *surf;
     char path[256];
 
+#ifdef WELT
+    // Kuki redrew this sprite (weapons, items, enemies...): keep his art.
+    // Rotated frames (the co-op partner's BJ) still come from lwmp/.
+    if (rot_frames == LWMP_REPLACEMENT_FRAME && WeltKukiDrewSprite(shapenum))
+        return NULL;
+#endif
+
     spriteId = LWMP_GenSpriteId(shapenum, rot_frames);
 
     if (!LWEX_Hash_Valid(lwmp.spriteHash))
@@ -2121,6 +2131,11 @@ static LWMP_ChunkPic_t *LWMP_GetChunkPic(int chunknum)
     LWMP_ChunkPic_t *chunkPic = NULL;
     SDL_Surface *surf;
     char path[256];
+
+#ifdef WELT
+    if (WeltKukiDrewChunk(chunknum))    // Kuki's status bar, faces, digits...
+        return NULL;
+#endif
 
     if (!LWEX_Hash_Valid(lwmp.chunkPicHash))
     {

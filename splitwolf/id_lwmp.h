@@ -62,6 +62,14 @@ do { \
 #define joyadjustment_mp LWMP_VAR(joyadjustment)
 #define lives_mp LWMP_VAR(lives)
 #define health_mp LWMP_VAR(health)
+#ifdef WELT
+#define armor_mp LWMP_VAR(armor)
+#define superammo_mp LWMP_VAR(superammo)
+#define gotdcg_mp LWMP_VAR(gotdcg)
+#define dcgout_mp LWMP_VAR(dcgout)
+#define hasrifle_mp LWMP_VAR(hasrifle)
+#define weltdark_mp LWMP_VAR(weltdark)
+#endif
 #define ammo_mp LWMP_VAR(ammo)
 #define keys_mp LWMP_VAR(keys)
 #define bestweapon_mp LWMP_VAR(bestweapon)

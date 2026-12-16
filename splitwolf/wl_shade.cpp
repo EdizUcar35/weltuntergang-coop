@@ -20,6 +20,10 @@ shadedef_t shadeDefs[] = {
 uint8_t shadetable[SHADE_COUNT][256];
 int LSHADE_flag;
 
+#ifdef WELT
+uint8_t shadeTableWeltDark[WELTDARKSHIFTS][256];
+#endif
+
 #if defined(USE_SHADING_LW) && defined(USE_SPLITBONUSFLASH)
 uint8_t shadeTableDamageFlash[NUMREDSHIFTS][256];
 uint8_t shadeTableBonusFlash[NUMWHITESHIFTS][256];
@@ -173,6 +177,10 @@ void InitLevelShadeTable()
 {
 #ifdef USE_SHADING_LW
     GenerateShadeTable(0, 0, 0, gamepal, 0, shadetable);
+#ifdef WELT
+    GenerateColorShiftTable(0, 0, 0, gamepal, WELTDARKSHIFTS,
+        WELTDARKSHIFTS - 1, shadeTableWeltDark);
+#endif
 #ifdef USE_SPLITBONUSFLASH
     GenerateColorShiftTable(255, 0, 0, gamepal, NUMREDSHIFTS, REDSTEPS, shadeTableDamageFlash);
     GenerateColorShiftTable(255, 248, 0, gamepal, NUMWHITESHIFTS, WHITESTEPS, shadeTableBonusFlash);

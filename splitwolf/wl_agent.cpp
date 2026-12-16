@@ -82,7 +82,114 @@ struct atkinf
     { {6,0,1},{6,1,2},{6,4,3},{6,-1,4} }, // wp_mg42
     { {6,0,1},{6,2,2},{6,0,3},{6,-1,4} }, // wp_flag
     { {6,0,1},{6,2,2},{6,0,3},{6,-1,4} }, // wp_fists
+#ifdef WELT
+    { {6,0,1},{6,1,2},{6,0,3},{6,-1,4} }, // wp_weltrifle (Kuki: weapon 4)
+#endif
 };
+
+#ifdef WELT
+#define WELT_AMMOFULL (gamestate.ammo_mp >= WELT_MAXAMMO)
+void LatchNumber (int x, int y, unsigned width, int32_t number);
+
+/*
+=============================================================================
+
+                    PROJECT: WELTUNTERGANG ADDITIONS
+
+  Reconstructed from Kuki's WOLF3D.EXE (2002). Kuki kept one set of these
+  values; here every player has their own.
+
+=============================================================================
+*/
+
+// Motorcycle levels: floor 9 of episodes 5 and 6 (B5K9, B6K9).
+bool WeltBikeLevel (void)
+{
+    return gamestate.mapon == 8 &&
+        (gamestate.episode == 4 || gamestate.episode == 5);
+}
+
+// Called wherever SplitWolf resets a player's weapons (Kuki: Died/NewGame).
+void WeltResetPlayer (void)
+{
+    gamestate.armor_mp = 0;
+    gamestate.superammo_mp = 0;
+    gamestate.gotdcg_mp = false;
+    gamestate.dcgout_mp = false;
+    gamestate.hasrifle_mp = false;
+    gamestate.weltdark_mp = 0;
+
+    // Kuki: "Deadly Weapon" (episode 6) starts with an empty pistol
+    if (gamestate.mapon == 0 && gamestate.episode == 5)
+    {
+        gamestate.ammo_mp = 0;
+        gamestate.weapon_mp = wp_knife;
+    }
+}
+
+// Kuki draws the armor with LatchNumber(40,20,2,armor): x=40 runs off the
+// right edge of the 320 pixel latch line and lands at x=0 of line 21, which
+// is the small box at the bottom left of his status bar.
+void WeltDrawArmor (void)
+{
+    if (viewsize == 21 && ingame)
+    {
+        return;
+    }
+
+    LatchNumber (0,21,2,gamestate.armor_mp);
+}
+
+static void WeltGiveShells (void)
+{
+    gamestate.superammo_mp += 4;
+    if (gamestate.superammo_mp > WELT_MAXSHELLS)
+        gamestate.superammo_mp = WELT_MAXSHELLS;
+
+    // the rifle ran dry earlier and the knife came out: take it back
+    if (gamestate.chosenweapon_mp == wp_weltrifle &&
+        gamestate.weapon_mp == wp_knife && !gamestate.attackframe_mp)
+    {
+        gamestate.weapon_mp = wp_weltrifle;
+        sb(DrawWeapon ());
+    }
+    sb(DrawAmmo ());
+}
+
+// Kuki: GiveWeapon(4) = four shells, and the first rifle is put in hand.
+static void WeltGiveRifle (void)
+{
+    if (!gamestate.hasrifle_mp)
+    {
+        gamestate.hasrifle_mp = true;
+        gamestate.weapon_mp = gamestate.chosenweapon_mp = wp_weltrifle;
+    }
+    WeltGiveShells ();
+    sb(DrawWeapon ());
+}
+
+// Kuki's ladders and hatches: noclip on, 9 x Thrust(angle, max) = about 6.2
+// tiles, noclip back. His full screen fade would blind both players, so the
+// fade runs only in the view of the player who climbed.
+static void WeltTeleport (int angle)
+{
+    const boolean oldnoclip = noclip;
+    const vec3fixed_t oldthrust = thrustvector_mp;
+
+    noclip = true;
+    for (int i = 1; i < 10; i++)
+    {
+        Thrust (angle, 0xf4240);
+    }
+    noclip = oldnoclip;
+    thrustvector_mp = oldthrust;
+
+    plux_mp = (word) (player_mp->x >> UNSIGNEDSHIFT);
+    pluy_mp = (word) (player_mp->y >> UNSIGNEDSHIFT);
+    player_mp->allowclip = 1;       // may land on the other player
+    gamestate.weltdark_mp = WELTDARKTICS;
+}
+#endif
 
 //===========================================================================
 
@@ -436,6 +543,9 @@ void DrawHealth (void)
     }
 
     LatchNumber (21,16,3,hp);
+#ifdef WELT
+    WeltDrawArmor ();
+#endif
 }
 
 /*
@@ -459,10 +569,12 @@ void TakeDamage (int points, objtype *attacker)
 
     if (gamestate.health_mp <= 0 || gamestate.victoryflag)
         return;
+#ifndef WELT     // Kuki removed the baby mode damage reduction
     if (gamestate.difficulty==gd_baby)
     {
         points = (points > 0 ? std::max(points >> 2, 1) : 0);
     }
+#endif
 
     //if (attacker != NULL && attacker->obclass == bjmutantobj)
     //{
@@ -476,6 +588,21 @@ void TakeDamage (int points, objtype *attacker)
 
     if (!godmode)
     {
+#ifdef WELT
+        // Kuki: the armor soaks up a random part (0-42) of every hit
+        if (gamestate.armor_mp > 0)
+        {
+            int absorb = US_RndT () / 6;
+            if (absorb > gamestate.armor_mp)
+                absorb = gamestate.armor_mp;
+            if (absorb > points)
+                absorb = points;
+            if (absorb < 0)
+                absorb = 0;
+            points -= absorb;
+            gamestate.armor_mp -= absorb;
+        }
+#endif
         gamestate.health_mp -= points;
 
         SD_PlaySound(REALTAKEDMGSND);
@@ -498,6 +625,10 @@ void TakeDamage (int points, objtype *attacker)
     if (gamestate.health_mp<=0)
     {
         gamestate.health_mp = 0;
+#ifdef WELT
+        gamestate.gotdcg_mp = false;        // Kuki: the second chaingun is lost
+        gamestate.dcgout_mp = false;
+#endif
 
         if ((LWMP_NUM_PLAYERS > 1 || InstagibMode::enabled()) &&
             (InfiniteLivesMode::enabled() || gamestate.lives_mp > 0))
@@ -702,6 +833,11 @@ void DrawWeapon (void)
     const weapontype weapon = (player_mp != NULL ?
         Player::weapon() : wp_knife);
 
+#ifdef WELT
+    if (WeltBikeLevel ())
+        return;
+#endif
+
     switch (weapon)
     {
     case wp_knife:
@@ -725,6 +861,11 @@ void DrawWeapon (void)
     case wp_fists:
         StatusDrawPic (32,8,FISTSPIC);
         break;
+#ifdef WELT
+    case wp_weltrifle:
+        StatusDrawPic (32,8,KNIFEPIC + 4);  // Kuki's rifle pic (NOKEYPIC slot)
+        break;
+#endif
     }
 }
 
@@ -808,7 +949,13 @@ void DrawAmmo (void)
     }
     else
     {
+#ifdef WELT
+        if (WeltBikeLevel ())
+            return;
+        LatchNumber (27,16,3,Player::displayAmmo());    // Kuki: 3 digits
+#else
         LatchNumber (27,16,2,Player::displayAmmo());
+#endif
     }
 }
 
@@ -830,8 +977,13 @@ void GiveAmmo (int ammo_val)
         }
     }
     gamestate.ammo_mp += ammo_val;
+#ifdef WELT
+    if (gamestate.ammo_mp > WELT_MAXAMMO)
+        gamestate.ammo_mp = WELT_MAXAMMO;
+#else
     if (gamestate.ammo_mp > 99)
         gamestate.ammo_mp = 99;
+#endif
     sb(DrawAmmo ());
 }
 
@@ -949,7 +1101,11 @@ void GetBonus (statobj_t *check)
 
         case    bo_clip:
             {
+#ifdef WELT
+                if (WELT_AMMOFULL)
+#else
                 if (gamestate.ammo_mp == 99)
+#endif
                     return;
 
                 SD_PlaySound (GETAMMOSND);
@@ -969,7 +1125,11 @@ void GetBonus (statobj_t *check)
             }
             else
             {
+#ifdef WELT
+                if (WELT_AMMOFULL)
+#else
                 if (gamestate.ammo_mp == 99)
+#endif
                     return;
 
                 SD_PlaySound (GETAMMOSND);
@@ -986,7 +1146,11 @@ void GetBonus (statobj_t *check)
 
 #if defined(SPEAR) || defined(WELT)
         case    bo_25clip:
+#ifdef WELT
+            if (WELT_AMMOFULL)
+#else
             if (gamestate.ammo_mp == 99)
+#endif
                 return;
 
 #ifdef WELT
@@ -1003,6 +1167,14 @@ void GetBonus (statobj_t *check)
             GiveWeapon (wp_machinegun);
             break;
         case    bo_chaingun:
+#ifdef WELT
+            // Kuki: a second chaingun gives dual chainguns (key 5)
+            if (gamestate.bestweapon_mp >= wp_chaingun && WELT_AMMOFULL &&
+                gamestate.gotdcg_mp)
+                return;
+            if (gamestate.bestweapon_mp >= wp_chaingun && !gamestate.gotdcg_mp)
+                gamestate.gotdcg_mp = true;
+#endif
             SD_PlaySound (GETGATLINGSND);
             facetimes_mp = 38;
             GiveWeapon (wp_chaingun);
@@ -1174,12 +1346,38 @@ void GetBonus (statobj_t *check)
         case    bo_welt_lamp:                       // no effect, stays
             return;
 
-        // TODO (M2): shells, armor, dual chainguns, ladder/hatch teleport.
-        case    bo_shells:
+        case    bo_shells:                      // Kuki: crown slot
+            if (gamestate.superammo_mp >= WELT_MAXSHELLS)
+                return;
+
+            SD_PlaySound (GETAMMOSND);
+            WeltGiveShells ();
+            break;
+
         case    bo_armor:
-        case    bo_hatch:
+            if (gamestate.armor_mp >= 50)
+                return;
+
+            SD_PlaySound (GETMACHINESND);       // Kuki: sound 0x1e
+            gamestate.armor_mp = 50;
+            sb(DrawHealth ());
+            break;
+
+        case    bo_weltgun:                     // Kuki: bo_gun, the rifle
+            if (gamestate.hasrifle_mp &&
+                gamestate.superammo_mp >= WELT_MAXSHELLS)
+                return;
+
+            SD_PlaySound (GETGATLINGSND);       // Kuki: sound 0x26
+            WeltGiveRifle ();
+            break;
+
+        case    bo_hatch:                       // stays, no flash
+            WeltTeleport (1);
+            return;
+
         case    bo_ladder:
-        case    bo_dualgun:
+            WeltTeleport (180);
             return;
 #endif
 
@@ -2027,6 +2225,9 @@ void RespawnPlayer (objtype *ob)
     }
     gamestate.attackframe_mp = gamestate.attackcount_mp =
         gamestate.attacktics_mp = gamestate.weaponframe_mp = 0;
+#ifdef WELT
+    WeltResetPlayer ();
+#endif
     player_mp->allowclip = 1;
 
     PL_ResetHurtAnim();
@@ -2183,6 +2384,11 @@ void    GunAttack (objtype *ob)
         case wp_mg42:
             SD_PlaySound (ATKMG42SND);
             break;
+#ifdef WELT
+        case wp_weltrifle:
+            SD_PlaySound (FLAMETHROWERSND);     // Kuki: sound 0x45 = rifle shot
+            break;
+#endif
     }
 
     madenoise_mp = true;
@@ -2234,6 +2440,19 @@ nexthit:
     dx = ABS(closest->tilex - player_mp->tilex);
     dy = ABS(closest->tiley - player_mp->tiley);
     dist = dx>dy ? dx:dy;
+#ifdef WELT
+    if (Player::weapon() == wp_weltrifle)
+    {
+        // Kuki's rifle never misses and hits hard at any range
+        if (dist<2)
+            damage = US_RndT() * 3 / 4 + 5;
+        else if (dist<4)
+            damage = US_RndT() * 4 / 6 + 8;
+        else
+            damage = US_RndT() * 4 / 6 + 10;
+    }
+    else
+#endif
     if (dist<2)
         damage = US_RndT() / 4;
     else if (dist<4)
@@ -2244,6 +2463,11 @@ nexthit:
             return;
         damage = US_RndT() / 6;
     }
+
+#ifdef WELT
+    if (Player::weapon() == wp_chaingun && gamestate.dcgout_mp)
+        damage <<= 1;                           // Kuki: dual chainguns
+#endif
 
     if (!firstHit)
     {
@@ -2376,6 +2600,18 @@ void    T_Attack (objtype *ob)
                 }
                 if (!Player::ammo())
                 {
+#ifdef WELT
+                    // out of shells: back to the best bullet weapon if any
+                    if (gamestate.weapon_mp == wp_weltrifle &&
+                        gamestate.ammo_mp > 0)
+                    {
+                        gamestate.weapon_mp = gamestate.chosenweapon_mp =
+                            gamestate.bestweapon_mp;
+                        sb(DrawWeapon ());
+                        sb(DrawAmmo ());
+                        return;
+                    }
+#endif
                     gamestate.weapon_mp = wp_knife;
                     sb(DrawWeapon ());
                 }
@@ -2402,7 +2638,15 @@ void    T_Attack (objtype *ob)
                 }
                 GunAttack (ob);
                 if (!ammocheat && !InfiniteAmmoMode::enabled())
+                {
                     Player::ammo()--;
+#ifdef WELT
+                    // Kuki: dual chainguns eat two bullets per shot
+                    if (gamestate.weapon_mp == wp_chaingun &&
+                        gamestate.dcgout_mp && Player::ammo() > 0)
+                        Player::ammo()--;
+#endif
+                }
                 sb(DrawAmmo ());
                 break;
 
@@ -2437,6 +2681,42 @@ void    T_Attack (objtype *ob)
 
 void    T_Player (objtype *ob)
 {
+#if defined(WELT) && defined(WELT_TEST)
+    // Test builds only. WELT_POS="x,y,angle" puts player 1 on a tile,
+    // WELT_GIVE=slot gives every Kuki item and selects weapon slot 0-5.
+    {
+        static bool done[LWMP_MAX_PLAYERS];
+        const int me = LWMP_GetInstance();
+        if (!done[me])
+        {
+            done[me] = true;
+            const char *pos = getenv("WELT_POS");
+            int x, y, a;
+            if (me == 0 && pos && sscanf(pos, "%d,%d,%d", &x, &y, &a) == 3)
+            {
+                ob->x = ((int32_t)x << TILESHIFT) + TILEGLOBAL/2;
+                ob->y = ((int32_t)y << TILESHIFT) + TILEGLOBAL/2;
+                ob->tilex = x; ob->tiley = y; ob->angle = a;
+            }
+            const char *give = getenv("WELT_GIVE");
+            if (give)
+            {
+                GiveWeapon (wp_chaingun);
+                gamestate.gotdcg_mp = true;
+                gamestate.ammo_mp = 120;
+                gamestate.armor_mp = 50;
+                WeltGiveRifle ();
+                gamestate.superammo_mp = 37;
+                int slot = atoi(give);
+                gamestate.dcgout_mp = (slot == 4);
+                gamestate.weapon_mp = gamestate.chosenweapon_mp =
+                    slot == 5 ? wp_weltrifle : slot == 4 ? wp_chaingun :
+                    (weapontype) slot;
+                sb(DrawHealth ()); sb(DrawAmmo ()); sb(DrawWeapon ());
+            }
+        }
+    }
+#endif
     if (gamestate.victoryflag)              // watching the BJ actor
     {
         VictorySpin ();
@@ -2492,6 +2772,12 @@ namespace Player
         {
             return Mg42::ammo();
         }
+#ifdef WELT
+        if (gamestate.weapon_mp == wp_weltrifle)
+        {
+            return gamestate.superammo_mp;
+        }
+#endif
         
         return gamestate.ammo_mp;
     }
@@ -2506,6 +2792,12 @@ namespace Player
         {
             return Mg42::displayAmmo();
         }
+#ifdef WELT
+        if (player_mp != NULL && gamestate.weapon_mp == wp_weltrifle)
+        {
+            return gamestate.superammo_mp;
+        }
+#endif
         
         return gamestate.ammo_mp;
     }
@@ -2551,6 +2843,98 @@ namespace Player
             CtfFlag::objIsCarrier(player_mp);
     }
 
+#ifdef WELT
+    // Kuki's slots: 1-4 as usual, 5 = dual chainguns (after a second
+    // chaingun), 6 = rifle (needs shells). Next/previous weapon (pad) walks
+    // the same six slots and skips the ones that are not available.
+    static bool weltSlotAvailable(int slot)
+    {
+        switch (slot)
+        {
+            case 0:
+                return true;
+            case 1:
+            case 2:
+            case 3:
+                return slot <= gamestate.bestweapon_mp && gamestate.ammo_mp > 0;
+            case 4:
+                return gamestate.bestweapon_mp >= wp_chaingun &&
+                    gamestate.ammo_mp > 0 && gamestate.gotdcg_mp;
+            case 5:
+                return gamestate.hasrifle_mp && gamestate.superammo_mp > 0;
+        }
+        return false;
+    }
+
+    static int weltCurrentSlot(void)
+    {
+        if (gamestate.weapon_mp == wp_weltrifle)
+            return 5;
+        if (gamestate.weapon_mp == wp_chaingun && gamestate.dcgout_mp)
+            return 4;
+        return gamestate.weapon_mp;
+    }
+
+    static void weltCheckWeaponChange(void)
+    {
+        int newSlot = -1;
+        const int cur = weltCurrentSlot();
+
+        if (WeltBikeLevel())
+            return;
+
+        if (buttonstate_mp[bt_nextweapon] && !buttonheld_mp[bt_nextweapon])
+        {
+            for (int k = 1; k <= 6 && newSlot == -1; k++)
+                if (weltSlotAvailable((cur + k) % 6))
+                    newSlot = (cur + k) % 6;
+        }
+        else if (buttonstate_mp[bt_prevweapon] && !buttonheld_mp[bt_prevweapon])
+        {
+            for (int k = 1; k <= 6 && newSlot == -1; k++)
+                if (weltSlotAvailable((cur - k + 6) % 6))
+                    newSlot = (cur - k + 6) % 6;
+        }
+        else
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (buttonstate_mp[bt_readyknife + i] && weltSlotAvailable(i))
+                    newSlot = i;
+            }
+            // keys 5 and 6 go to the player whose 1-4 are the number keys
+            if (buttonscan_mp[bt_readyknife] == sc_1)
+            {
+                if (Keyboard[sc_5] && weltSlotAvailable(4))
+                    newSlot = 4;
+                if (Keyboard[sc_6] && weltSlotAvailable(5))
+                    newSlot = 5;
+            }
+        }
+
+        if (newSlot == -1 || newSlot == cur)
+            return;
+
+        if (newSlot == 5)
+        {
+            gamestate.weapon_mp = gamestate.chosenweapon_mp = wp_weltrifle;
+        }
+        else if (newSlot == 4)
+        {
+            gamestate.weapon_mp = gamestate.chosenweapon_mp = wp_chaingun;
+            gamestate.dcgout_mp = true;
+        }
+        else
+        {
+            gamestate.weapon_mp = gamestate.chosenweapon_mp =
+                (weapontype) newSlot;
+            gamestate.dcgout_mp = false;
+        }
+        sb(DrawWeapon());
+        sb(DrawAmmo());
+    }
+#endif
+
     void checkWeaponChange(void)
     {
         int newWeapon = -1;
@@ -2568,6 +2952,11 @@ namespace Player
         {
             return;
         }
+
+#ifdef WELT
+        weltCheckWeaponChange();
+        return;
+#endif
 
         if (!gamestate.ammo_mp)
             return;

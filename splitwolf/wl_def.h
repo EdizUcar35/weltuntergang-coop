@@ -897,11 +897,11 @@ typedef enum {
     bo_welt_lamp,       // Kuki: bo_lamp - bonus flag, no pickup effect
     bo_plama,           // green puddle: 1 damage, stays
     bo_mine,            // Kuki: bo_fullheal slot - random damage
-    bo_shells,          // Kuki: bo_crown slot - special ammo (TODO M2)
-    bo_armor,           // armor (TODO M2)
-    bo_hatch,           // Kuki: bo_question - teleport (TODO M2)
-    bo_ladder,          // Kuki: bo_drabina - teleport (TODO M2)
-    bo_dualgun,         // Kuki: bo_gun - dual chainguns (TODO M2)
+    bo_shells,          // Kuki: bo_crown slot - rifle shells (+4, max 50)
+    bo_armor,           // armor (50)
+    bo_hatch,           // Kuki: bo_question - teleport ~6 tiles east
+    bo_ladder,          // Kuki: bo_drabina - teleport ~6 tiles west
+    bo_weltgun,         // Kuki: bo_gun - sniper rifle (weapon 6)
 #endif
 } wl_stat_t;
 
@@ -998,7 +998,11 @@ typedef struct doorstruct
 } doorobj_t;
 
 #define NUMWEAPONS      4
+#ifdef WELT
+#define NUMWEAPONSEXTRA 10
+#else
 #define NUMWEAPONSEXTRA 9
+#endif
 
 typedef enum
 {
@@ -1013,6 +1017,9 @@ typedef enum
     wp_mg42 = wp_tankmax,
     wp_flag,
     wp_fists,
+#ifdef WELT
+    wp_weltrifle,       // Kuki's weapon 4: sniper rifle, fires shells (key 6)
+#endif
 } weapontype;
 
 #define MAX_BACKPACKS 30
@@ -1219,6 +1226,16 @@ typedef struct
     byte        harvestermodedata[192];
     byte        LWMP_DECL(rampageplayerdata)[8];
     int32_t     LWMP_DECL(moveanimtics);
+#ifdef WELT
+    // Kuki's additions to gamestate (armor 0x4a30, superammo 0x4a32,
+    // gotdcg 0x4a36, dcgout 0x4a38), kept per player.
+    short       LWMP_DECL(armor);
+    short       LWMP_DECL(superammo);       // rifle shells
+    boolean     LWMP_DECL(gotdcg);          // second chaingun picked up
+    boolean     LWMP_DECL(dcgout);          // dual chainguns in hand
+    boolean     LWMP_DECL(hasrifle);        // Kuki: bestweapon == 4
+    short       LWMP_DECL(weltdark);        // tics left of the teleport fade
+#endif
 } gametype;
 
 
@@ -1577,6 +1594,18 @@ int CalcObjectAngle(objtype *ob);
 int CalcRotate(objtype *ob);
 
 extern int weaponscale[NUMWEAPONSEXTRA];
+
+#ifdef WELT
+#define WELT_MAXAMMO    150     // Kuki: bullets go up to 150
+#define WELT_MAXSHELLS  50
+#define WELTDARKSHIFTS  9       // teleport fade: 0 = normal .. 8 = black
+#define WELTDARKTICS    42
+extern  uint8_t shadeTableWeltDark[WELTDARKSHIFTS][256];
+bool    WeltBikeLevel (void);
+void    WeltResetPlayer (void);
+void    WeltDrawArmor (void);
+void    WeltDrawDarkness (void);
+#endif
 
 int CalcPlayerWeaponShapeNum(void);
 

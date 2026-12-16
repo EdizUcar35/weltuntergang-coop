@@ -62,7 +62,7 @@ statinfo_t statinfo[] =
     {SPR_STAT_34,bo_plama},              // kod 57  (Kuki: bo_plama)
     {SPR_STAT_35,block},                 // kod 58  (Kuki: block)
     {SPR_STAT_36,block},                 // kod 59  (Kuki: block)
-    {SPR_STAT_37,bo_dualgun},            // kod 60  (Kuki: bo_gun)
+    {SPR_STAT_37,bo_weltgun},            // kod 60  (Kuki: bo_gun)
     {SPR_STAT_38,bo_gibs},               // kod 61  (Kuki: bo_gibs)
     {SPR_STAT_39,block},                 // kod 62  (Kuki: block)
     {SPR_STAT_40,bo_armor},              // kod 63  (Kuki: bo_armor)
@@ -277,6 +277,18 @@ void SpawnStatic (int tilex, int tiley, int type)
         case    bo_puddle:
         case    bo_kitchen:
         case    bo_rampageclip:
+#ifdef WELT
+        // Kuki's SpawnStatic: everything except clip2 is a bonus (lamps and
+        // puddles too: GetBonus decides what happens to them).
+        case    bo_welt_lamp:
+        case    bo_plama:
+        case    bo_mine:
+        case    bo_shells:
+        case    bo_armor:
+        case    bo_hatch:
+        case    bo_ladder:
+        case    bo_weltgun:
+#endif
             laststatobj->flags = FL_BONUS;
             laststatobj->itemnumber = statinfo[type].type;
             break;

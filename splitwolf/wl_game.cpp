@@ -1531,6 +1531,9 @@ void Died (void)
             gamestate.keys_mp = 0;
             gamestate.attackframe_mp = gamestate.attackcount_mp =
                 gamestate.attacktics_mp = gamestate.weaponframe_mp = 0;
+#ifdef WELT
+            WeltResetPlayer ();
+#endif
 
             PL_ResetHurtAnim();
             InitPlayerColor();
