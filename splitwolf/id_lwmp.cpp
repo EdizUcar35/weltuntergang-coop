@@ -4107,6 +4107,12 @@ void LWMP_GibPreKillActor(objtype *ob, objtype *attacker, bool forceRocketGib)
         return;
     }
 
+#ifdef WELT
+    // Kuki's mod has no gibs, and SplitWolf's gib sprites are drawn in the
+    // original Wolf3D colours (blue SS etc.), so leave them out entirely.
+    return;
+#endif
+
     if (ObjectIsPlayer(attacker) && InstagibMode::enabled())
     {
         forceRocketGib = true;

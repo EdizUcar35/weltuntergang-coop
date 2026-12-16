@@ -902,6 +902,13 @@ void DrawKeys (void)
 #else
         StatusDrawPic (30,20,NOKEYPIC);
 #endif
+
+#ifdef WELT
+    // Kuki's third key: StatusDrawPic(40,3,...) runs off the right edge of
+    // the latch line and lands at x=0 of line 4 (top left box).
+    StatusDrawPic (0,4,(gamestate.keys_mp & 4) ? (graphicnums) 132 :
+        (graphicnums) 133);
+#endif
 }
 
 /*
@@ -999,8 +1006,17 @@ void GiveAmmo (int ammo_val)
 
 void GiveKey (int key)
 {
+#ifdef WELT
+    int c;
+    for (LWMP_REPEAT(c))        // co-op: keys are shared by everyone
+    {
+        gamestate.keys_mp |= (1<<key);
+        sb(DrawKeys ());
+    }
+#else
     gamestate.keys_mp |= (1<<key);
     sb(DrawKeys ());
+#endif
 
     Autoplay_GotKey();
 }
@@ -1015,8 +1031,17 @@ void GiveKey (int key)
 
 void GiveKeys (int keys)
 {
+#ifdef WELT
+    int c;
+    for (LWMP_REPEAT(c))
+    {
+        gamestate.keys_mp |= keys;
+        sb(DrawKeys ());
+    }
+#else
     gamestate.keys_mp |= keys;
     sb(DrawKeys ());
+#endif
 }
 
 
@@ -2223,6 +2248,17 @@ void RespawnPlayer (objtype *ob)
     {
         gamestate.keys_mp = 0;
     }
+#ifdef WELT
+    {
+        // shared keys: a respawning player gets the team's keys back
+        int c, keys = 0;
+        for (LWMP_REPEAT(c))
+        {
+            keys |= gamestate.keys_mp;
+        }
+        gamestate.keys_mp = keys;
+    }
+#endif
     gamestate.attackframe_mp = gamestate.attackcount_mp =
         gamestate.attacktics_mp = gamestate.weaponframe_mp = 0;
 #ifdef WELT

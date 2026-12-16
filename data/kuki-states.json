@@ -1,0 +1,2450 @@
+{
+ "s_player": {
+  "rotate": 0,
+  "shape": 0,
+  "tics": 0,
+  "think": "T_Player",
+  "action": null,
+  "next": null
+ },
+ "s_attack": {
+  "rotate": 0,
+  "shape": 0,
+  "tics": 0,
+  "think": "T_Attack",
+  "action": null,
+  "next": null
+ },
+ "s_rocket": {
+  "rotate": 1,
+  "shape": 370,
+  "tics": 3,
+  "think": "T_Projectile",
+  "action": "A_Smoke",
+  "next": "s_rocket"
+ },
+ "s_smoke1": {
+  "rotate": 0,
+  "shape": 378,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_smoke2"
+ },
+ "s_smoke2": {
+  "rotate": 0,
+  "shape": 379,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_smoke3"
+ },
+ "s_smoke3": {
+  "rotate": 0,
+  "shape": 380,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_smoke4"
+ },
+ "s_smoke4": {
+  "rotate": 0,
+  "shape": 381,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": null
+ },
+ "s_boom1": {
+  "rotate": 0,
+  "shape": 382,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_boom2"
+ },
+ "s_boom2": {
+  "rotate": 0,
+  "shape": 383,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_boom3"
+ },
+ "s_boom3": {
+  "rotate": 0,
+  "shape": 384,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": null
+ },
+ "s_grdstand": {
+  "rotate": 1,
+  "shape": 50,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_grdstand"
+ },
+ "s_grdpath1": {
+  "rotate": 1,
+  "shape": 58,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_grdpath1s"
+ },
+ "s_grdpath1s": {
+  "rotate": 1,
+  "shape": 58,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_grdpath2"
+ },
+ "s_grdpath2": {
+  "rotate": 1,
+  "shape": 66,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_grdpath3"
+ },
+ "s_grdpath3": {
+  "rotate": 1,
+  "shape": 74,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_grdpath3s"
+ },
+ "s_grdpath3s": {
+  "rotate": 1,
+  "shape": 74,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_grdpath4"
+ },
+ "s_grdpath4": {
+  "rotate": 1,
+  "shape": 82,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_grdpath1"
+ },
+ "s_grdpain": {
+  "rotate": 2,
+  "shape": 90,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_grdchase1"
+ },
+ "s_grdpain1": {
+  "rotate": 2,
+  "shape": 94,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_grdchase1"
+ },
+ "s_grdshoot1": {
+  "rotate": 0,
+  "shape": 96,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_grdshoot2"
+ },
+ "s_grdshoot2": {
+  "rotate": 0,
+  "shape": 97,
+  "tics": 20,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_grdshoot3"
+ },
+ "s_grdshoot3": {
+  "rotate": 0,
+  "shape": 98,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_grdchase1"
+ },
+ "s_grdchase1": {
+  "rotate": 1,
+  "shape": 58,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_grdchase1s"
+ },
+ "s_grdchase1s": {
+  "rotate": 1,
+  "shape": 58,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_grdchase2"
+ },
+ "s_grdchase2": {
+  "rotate": 1,
+  "shape": 66,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_grdchase3"
+ },
+ "s_grdchase3": {
+  "rotate": 1,
+  "shape": 74,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_grdchase3s"
+ },
+ "s_grdchase3s": {
+  "rotate": 1,
+  "shape": 74,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_grdchase4"
+ },
+ "s_grdchase4": {
+  "rotate": 1,
+  "shape": 82,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_grdchase1"
+ },
+ "s_grddie1": {
+  "rotate": 0,
+  "shape": 91,
+  "tics": 15,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_grddie2"
+ },
+ "s_grddie2": {
+  "rotate": 0,
+  "shape": 92,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_grddie3"
+ },
+ "s_grddie3": {
+  "rotate": 0,
+  "shape": 93,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_grddie4"
+ },
+ "s_grddie4": {
+  "rotate": 0,
+  "shape": 95,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_grddie4"
+ },
+ "s_blinkychase1": {
+  "rotate": 0,
+  "shape": 288,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_blinkychase2"
+ },
+ "s_blinkychase2": {
+  "rotate": 0,
+  "shape": 289,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_blinkychase1"
+ },
+ "s_inkychase1": {
+  "rotate": 0,
+  "shape": 294,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_inkychase2"
+ },
+ "s_inkychase2": {
+  "rotate": 0,
+  "shape": 295,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_inkychase1"
+ },
+ "s_pinkychase1": {
+  "rotate": 0,
+  "shape": 290,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_pinkychase2"
+ },
+ "s_pinkychase2": {
+  "rotate": 0,
+  "shape": 291,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_pinkychase1"
+ },
+ "s_clydechase1": {
+  "rotate": 0,
+  "shape": 292,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_clydechase2"
+ },
+ "s_clydechase2": {
+  "rotate": 0,
+  "shape": 293,
+  "tics": 10,
+  "think": "T_Ghosts",
+  "action": null,
+  "next": "s_clydechase1"
+ },
+ "s_dogpath1": {
+  "rotate": 1,
+  "shape": 99,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_dogpath1s"
+ },
+ "s_dogpath1s": {
+  "rotate": 1,
+  "shape": 99,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_dogpath2"
+ },
+ "s_dogpath2": {
+  "rotate": 1,
+  "shape": 107,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_dogpath3"
+ },
+ "s_dogpath3": {
+  "rotate": 1,
+  "shape": 115,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_dogpath3s"
+ },
+ "s_dogpath3s": {
+  "rotate": 1,
+  "shape": 115,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_dogpath4"
+ },
+ "s_dogpath4": {
+  "rotate": 1,
+  "shape": 123,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_dogpath1"
+ },
+ "s_dogjump1": {
+  "rotate": 0,
+  "shape": 135,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_dogjump2"
+ },
+ "s_dogjump2": {
+  "rotate": 0,
+  "shape": 136,
+  "tics": 10,
+  "think": null,
+  "action": "T_Bite",
+  "next": "s_dogjump3"
+ },
+ "s_dogjump3": {
+  "rotate": 0,
+  "shape": 137,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_dogjump4"
+ },
+ "s_dogjump4": {
+  "rotate": 0,
+  "shape": 135,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_dogjump5"
+ },
+ "s_dogjump5": {
+  "rotate": 0,
+  "shape": 99,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_dogchase1"
+ },
+ "s_dogchase1": {
+  "rotate": 1,
+  "shape": 99,
+  "tics": 10,
+  "think": "T_DogChase",
+  "action": null,
+  "next": "s_dogchase1s"
+ },
+ "s_dogchase1s": {
+  "rotate": 1,
+  "shape": 99,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_dogchase2"
+ },
+ "s_dogchase2": {
+  "rotate": 1,
+  "shape": 107,
+  "tics": 8,
+  "think": "T_DogChase",
+  "action": null,
+  "next": "s_dogchase3"
+ },
+ "s_dogchase3": {
+  "rotate": 1,
+  "shape": 115,
+  "tics": 10,
+  "think": "T_DogChase",
+  "action": null,
+  "next": "s_dogchase3s"
+ },
+ "s_dogchase3s": {
+  "rotate": 1,
+  "shape": 115,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_dogchase4"
+ },
+ "s_dogchase4": {
+  "rotate": 1,
+  "shape": 123,
+  "tics": 8,
+  "think": "T_DogChase",
+  "action": null,
+  "next": "s_dogchase1"
+ },
+ "s_dogdie1": {
+  "rotate": 0,
+  "shape": 131,
+  "tics": 15,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_dogdie2"
+ },
+ "s_dogdie2": {
+  "rotate": 0,
+  "shape": 132,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_dogdie3"
+ },
+ "s_dogdie3": {
+  "rotate": 0,
+  "shape": 133,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_dogdead"
+ },
+ "s_dogdead": {
+  "rotate": 0,
+  "shape": 134,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_dogdead"
+ },
+ "s_ofcstand": {
+  "rotate": 1,
+  "shape": 238,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_ofcstand"
+ },
+ "s_ofcpath1": {
+  "rotate": 1,
+  "shape": 246,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_ofcpath1s"
+ },
+ "s_ofcpath1s": {
+  "rotate": 1,
+  "shape": 246,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_ofcpath2"
+ },
+ "s_ofcpath2": {
+  "rotate": 1,
+  "shape": 254,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_ofcpath3"
+ },
+ "s_ofcpath3": {
+  "rotate": 1,
+  "shape": 262,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_ofcpath3s"
+ },
+ "s_ofcpath3s": {
+  "rotate": 1,
+  "shape": 262,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_ofcpath4"
+ },
+ "s_ofcpath4": {
+  "rotate": 1,
+  "shape": 270,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_ofcpath1"
+ },
+ "s_ofcpain": {
+  "rotate": 2,
+  "shape": 278,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ofcchase1"
+ },
+ "s_ofcpain1": {
+  "rotate": 2,
+  "shape": 282,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ofcchase1"
+ },
+ "s_ofcshoot1": {
+  "rotate": 0,
+  "shape": 285,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_ofcshoot2"
+ },
+ "s_ofcshoot2": {
+  "rotate": 0,
+  "shape": 286,
+  "tics": 20,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_ofcshoot3"
+ },
+ "s_ofcshoot3": {
+  "rotate": 0,
+  "shape": 287,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ofcchase1"
+ },
+ "s_ofcchase1": {
+  "rotate": 1,
+  "shape": 246,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_ofcchase1s"
+ },
+ "s_ofcchase1s": {
+  "rotate": 1,
+  "shape": 246,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_ofcchase2"
+ },
+ "s_ofcchase2": {
+  "rotate": 1,
+  "shape": 254,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_ofcchase3"
+ },
+ "s_ofcchase3": {
+  "rotate": 1,
+  "shape": 262,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_ofcchase3s"
+ },
+ "s_ofcchase3s": {
+  "rotate": 1,
+  "shape": 262,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_ofcchase4"
+ },
+ "s_ofcchase4": {
+  "rotate": 1,
+  "shape": 270,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_ofcchase1"
+ },
+ "s_ofcdie1": {
+  "rotate": 0,
+  "shape": 279,
+  "tics": 11,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_ofcdie2"
+ },
+ "s_ofcdie2": {
+  "rotate": 0,
+  "shape": 280,
+  "tics": 11,
+  "think": null,
+  "action": null,
+  "next": "s_ofcdie3"
+ },
+ "s_ofcdie3": {
+  "rotate": 0,
+  "shape": 281,
+  "tics": 11,
+  "think": null,
+  "action": null,
+  "next": "s_ofcdie4"
+ },
+ "s_ofcdie4": {
+  "rotate": 0,
+  "shape": 283,
+  "tics": 11,
+  "think": null,
+  "action": null,
+  "next": "s_ofcdie5"
+ },
+ "s_ofcdie5": {
+  "rotate": 0,
+  "shape": 284,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_ofcdie5"
+ },
+ "s_mutstand": {
+  "rotate": 0,
+  "shape": 187,
+  "tics": 21,
+  "think": null,
+  "action": null,
+  "next": "s_mutshoot3"
+ },
+ "s_mutpath1": {
+  "rotate": 1,
+  "shape": 195,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_mutpath1s"
+ },
+ "s_mutpath1s": {
+  "rotate": 1,
+  "shape": 195,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_mutpath2"
+ },
+ "s_mutpath2": {
+  "rotate": 1,
+  "shape": 203,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_mutpath3"
+ },
+ "s_mutpath3": {
+  "rotate": 1,
+  "shape": 211,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_mutpath3s"
+ },
+ "s_mutpath3s": {
+  "rotate": 1,
+  "shape": 211,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_mutpath4"
+ },
+ "s_mutpath4": {
+  "rotate": 1,
+  "shape": 219,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_mutpath1"
+ },
+ "s_mutpain": {
+  "rotate": 2,
+  "shape": 227,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_mutchase1"
+ },
+ "s_mutpain1": {
+  "rotate": 2,
+  "shape": 231,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_mutchase1"
+ },
+ "s_mutshoot1": {
+  "rotate": 0,
+  "shape": 234,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_mutshoot2"
+ },
+ "s_mutshoot2": {
+  "rotate": 0,
+  "shape": 235,
+  "tics": 20,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_mutchase1"
+ },
+ "s_mutshoot3": {
+  "rotate": 0,
+  "shape": 236,
+  "tics": 12,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_mutstand"
+ },
+ "s_mutshoot4": {
+  "rotate": 0,
+  "shape": 237,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_mutgiveup"
+ },
+ "s_mutchase1": {
+  "rotate": 1,
+  "shape": 195,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_mutchase1s"
+ },
+ "s_mutchase1s": {
+  "rotate": 1,
+  "shape": 195,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_mutchase2"
+ },
+ "s_mutchase2": {
+  "rotate": 1,
+  "shape": 203,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_mutchase3"
+ },
+ "s_mutchase3": {
+  "rotate": 1,
+  "shape": 211,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_mutchase3s"
+ },
+ "s_mutchase3s": {
+  "rotate": 1,
+  "shape": 211,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_mutchase4"
+ },
+ "s_mutchase4": {
+  "rotate": 1,
+  "shape": 219,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_mutchase1"
+ },
+ "s_mutdie1": {
+  "rotate": 0,
+  "shape": 228,
+  "tics": 7,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_mutdie2"
+ },
+ "s_mutdie2": {
+  "rotate": 0,
+  "shape": 229,
+  "tics": 7,
+  "think": null,
+  "action": null,
+  "next": "s_mutdie3"
+ },
+ "s_mutdie3": {
+  "rotate": 0,
+  "shape": 230,
+  "tics": 7,
+  "think": null,
+  "action": null,
+  "next": "s_mutdie5"
+ },
+ "s_mutdie4": {
+  "rotate": 0,
+  "shape": 232,
+  "tics": 7,
+  "think": null,
+  "action": null,
+  "next": "s_mutshoot4"
+ },
+ "s_mutdie5": {
+  "rotate": 0,
+  "shape": 233,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_mutdie5"
+ },
+ "s_mutgiveup": {
+  "rotate": 0,
+  "shape": 451,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_mutgiveup"
+ },
+ "s_ssstand": {
+  "rotate": 1,
+  "shape": 138,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_ssstand"
+ },
+ "s_sspath1": {
+  "rotate": 1,
+  "shape": 146,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_sspath1s"
+ },
+ "s_sspath1s": {
+  "rotate": 1,
+  "shape": 146,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_sspath2"
+ },
+ "s_sspath2": {
+  "rotate": 1,
+  "shape": 154,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_sspath3"
+ },
+ "s_sspath3": {
+  "rotate": 1,
+  "shape": 162,
+  "tics": 20,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_sspath3s"
+ },
+ "s_sspath3s": {
+  "rotate": 1,
+  "shape": 162,
+  "tics": 5,
+  "think": null,
+  "action": null,
+  "next": "s_sspath4"
+ },
+ "s_sspath4": {
+  "rotate": 1,
+  "shape": 170,
+  "tics": 15,
+  "think": "T_Path",
+  "action": null,
+  "next": "s_sspath1"
+ },
+ "s_sspain": {
+  "rotate": 2,
+  "shape": 178,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_sschase1"
+ },
+ "s_sspain1": {
+  "rotate": 2,
+  "shape": 182,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_sschase1"
+ },
+ "s_ssshoot1": {
+  "rotate": 0,
+  "shape": 184,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_ssshoot2"
+ },
+ "s_ssshoot2": {
+  "rotate": 0,
+  "shape": 185,
+  "tics": 20,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_ssshoot3"
+ },
+ "s_ssshoot3": {
+  "rotate": 0,
+  "shape": 186,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ssshoot4"
+ },
+ "s_ssshoot4": {
+  "rotate": 0,
+  "shape": 185,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_ssshoot5"
+ },
+ "s_ssshoot5": {
+  "rotate": 0,
+  "shape": 186,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ssshoot6"
+ },
+ "s_ssshoot6": {
+  "rotate": 0,
+  "shape": 185,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_ssshoot7"
+ },
+ "s_ssshoot7": {
+  "rotate": 0,
+  "shape": 186,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_ssshoot8"
+ },
+ "s_ssshoot8": {
+  "rotate": 0,
+  "shape": 185,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_ssshoot9"
+ },
+ "s_ssshoot9": {
+  "rotate": 0,
+  "shape": 186,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_sschase1"
+ },
+ "s_sschase1": {
+  "rotate": 1,
+  "shape": 146,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_sschase1s"
+ },
+ "s_sschase1s": {
+  "rotate": 1,
+  "shape": 146,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_sschase2"
+ },
+ "s_sschase2": {
+  "rotate": 1,
+  "shape": 154,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_sschase3"
+ },
+ "s_sschase3": {
+  "rotate": 1,
+  "shape": 162,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_sschase3s"
+ },
+ "s_sschase3s": {
+  "rotate": 1,
+  "shape": 162,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_sschase4"
+ },
+ "s_sschase4": {
+  "rotate": 1,
+  "shape": 170,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_sschase1"
+ },
+ "s_ssdie1": {
+  "rotate": 0,
+  "shape": 179,
+  "tics": 15,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_ssdie2"
+ },
+ "s_ssdie2": {
+  "rotate": 0,
+  "shape": 180,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_ssdie3"
+ },
+ "s_ssdie3": {
+  "rotate": 0,
+  "shape": 181,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_ssdie4"
+ },
+ "s_ssdie4": {
+  "rotate": 0,
+  "shape": 183,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_ssdie4"
+ },
+ "s_bossstand": {
+  "rotate": 0,
+  "shape": 296,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_bossstand"
+ },
+ "s_bosschase1": {
+  "rotate": 0,
+  "shape": 296,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_bosschase1s"
+ },
+ "s_bosschase1s": {
+  "rotate": 0,
+  "shape": 296,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_bosschase2"
+ },
+ "s_bosschase2": {
+  "rotate": 0,
+  "shape": 297,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_bosschase3"
+ },
+ "s_bosschase3": {
+  "rotate": 0,
+  "shape": 298,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_bosschase3s"
+ },
+ "s_bosschase3s": {
+  "rotate": 0,
+  "shape": 298,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_bosschase4"
+ },
+ "s_bosschase4": {
+  "rotate": 0,
+  "shape": 299,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_bosschase1"
+ },
+ "s_bossdie1": {
+  "rotate": 0,
+  "shape": 304,
+  "tics": 15,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_bossdie2"
+ },
+ "s_bossdie2": {
+  "rotate": 0,
+  "shape": 305,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_bossdie3"
+ },
+ "s_bossdie3": {
+  "rotate": 0,
+  "shape": 306,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_bossdie4"
+ },
+ "s_bossdie4": {
+  "rotate": 0,
+  "shape": 303,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_bossdie4"
+ },
+ "s_bossshoot1": {
+  "rotate": 0,
+  "shape": 300,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_bossshoot2"
+ },
+ "s_bossshoot2": {
+  "rotate": 0,
+  "shape": 301,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot3"
+ },
+ "s_bossshoot3": {
+  "rotate": 0,
+  "shape": 302,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot4"
+ },
+ "s_bossshoot4": {
+  "rotate": 0,
+  "shape": 301,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot5"
+ },
+ "s_bossshoot5": {
+  "rotate": 0,
+  "shape": 302,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot6"
+ },
+ "s_bossshoot6": {
+  "rotate": 0,
+  "shape": 301,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot7"
+ },
+ "s_bossshoot7": {
+  "rotate": 0,
+  "shape": 302,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_bossshoot8"
+ },
+ "s_bossshoot8": {
+  "rotate": 0,
+  "shape": 300,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_bosschase1"
+ },
+ "s_gretelstand": {
+  "rotate": 0,
+  "shape": 385,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_gretelstand"
+ },
+ "s_gretelchase1": {
+  "rotate": 0,
+  "shape": 385,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_gretelchase1s"
+ },
+ "s_gretelchase1s": {
+  "rotate": 0,
+  "shape": 385,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_gretelchase2"
+ },
+ "s_gretelchase2": {
+  "rotate": 0,
+  "shape": 386,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_gretelchase3"
+ },
+ "s_gretelchase3": {
+  "rotate": 0,
+  "shape": 387,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_gretelchase3s"
+ },
+ "s_gretelchase3s": {
+  "rotate": 0,
+  "shape": 387,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_gretelchase4"
+ },
+ "s_gretelchase4": {
+  "rotate": 0,
+  "shape": 388,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_gretelchase1"
+ },
+ "s_greteldie1": {
+  "rotate": 0,
+  "shape": 393,
+  "tics": 15,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_greteldie2"
+ },
+ "s_greteldie2": {
+  "rotate": 0,
+  "shape": 394,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_greteldie3"
+ },
+ "s_greteldie3": {
+  "rotate": 0,
+  "shape": 395,
+  "tics": 15,
+  "think": null,
+  "action": null,
+  "next": "s_greteldie4"
+ },
+ "s_greteldie4": {
+  "rotate": 0,
+  "shape": 392,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_greteldie4"
+ },
+ "s_gretelshoot1": {
+  "rotate": 0,
+  "shape": 389,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_gretelshoot2"
+ },
+ "s_gretelshoot2": {
+  "rotate": 0,
+  "shape": 390,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot3"
+ },
+ "s_gretelshoot3": {
+  "rotate": 0,
+  "shape": 391,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot4"
+ },
+ "s_gretelshoot4": {
+  "rotate": 0,
+  "shape": 390,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot5"
+ },
+ "s_gretelshoot5": {
+  "rotate": 0,
+  "shape": 391,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot6"
+ },
+ "s_gretelshoot6": {
+  "rotate": 0,
+  "shape": 390,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot7"
+ },
+ "s_gretelshoot7": {
+  "rotate": 0,
+  "shape": 391,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_gretelshoot8"
+ },
+ "s_gretelshoot8": {
+  "rotate": 0,
+  "shape": 389,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_gretelchase1"
+ },
+ "s_schabbstand": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_schabbstand"
+ },
+ "s_schabbchase1": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 10,
+  "think": "T_Schabb",
+  "action": null,
+  "next": "s_schabbchase1s"
+ },
+ "s_schabbchase1s": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_schabbchase2"
+ },
+ "s_schabbchase2": {
+  "rotate": 0,
+  "shape": 308,
+  "tics": 8,
+  "think": "T_Schabb",
+  "action": null,
+  "next": "s_schabbchase3"
+ },
+ "s_schabbchase3": {
+  "rotate": 0,
+  "shape": 309,
+  "tics": 10,
+  "think": "T_Schabb",
+  "action": null,
+  "next": "s_schabbchase3s"
+ },
+ "s_schabbchase3s": {
+  "rotate": 0,
+  "shape": 309,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_schabbchase4"
+ },
+ "s_schabbchase4": {
+  "rotate": 0,
+  "shape": 310,
+  "tics": 8,
+  "think": "T_Schabb",
+  "action": null,
+  "next": "s_schabbchase1"
+ },
+ "s_schabbdeathcam": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 1,
+  "think": null,
+  "action": null,
+  "next": "s_schabbdie1"
+ },
+ "s_schabbdie1": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 10,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_schabbdie2"
+ },
+ "s_schabbdie2": {
+  "rotate": 0,
+  "shape": 307,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_schabbdie3"
+ },
+ "s_schabbdie3": {
+  "rotate": 0,
+  "shape": 313,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_schabbdie4"
+ },
+ "s_schabbdie4": {
+  "rotate": 0,
+  "shape": 314,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_schabbdie5"
+ },
+ "s_schabbdie5": {
+  "rotate": 0,
+  "shape": 315,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_schabbdie6"
+ },
+ "s_schabbdie6": {
+  "rotate": 0,
+  "shape": 316,
+  "tics": 20,
+  "think": null,
+  "action": "A_StartDeathCam",
+  "next": "s_schabbdie6"
+ },
+ "s_schabbshoot1": {
+  "rotate": 0,
+  "shape": 311,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_schabbshoot2"
+ },
+ "s_schabbshoot2": {
+  "rotate": 0,
+  "shape": 312,
+  "tics": 10,
+  "think": null,
+  "action": "T_SchabbThrow",
+  "next": "s_schabbchase1"
+ },
+ "s_needle1": {
+  "rotate": 0,
+  "shape": 317,
+  "tics": 6,
+  "think": "T_Projectile",
+  "action": null,
+  "next": "s_needle2"
+ },
+ "s_needle2": {
+  "rotate": 0,
+  "shape": 318,
+  "tics": 6,
+  "think": "T_Projectile",
+  "action": null,
+  "next": "s_needle3"
+ },
+ "s_needle3": {
+  "rotate": 0,
+  "shape": 319,
+  "tics": 6,
+  "think": "T_Projectile",
+  "action": null,
+  "next": "s_needle4"
+ },
+ "s_needle4": {
+  "rotate": 0,
+  "shape": 320,
+  "tics": 6,
+  "think": "T_Projectile",
+  "action": null,
+  "next": "s_needle1"
+ },
+ "s_giftstand": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_giftstand"
+ },
+ "s_giftchase1": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 10,
+  "think": "T_Gift",
+  "action": null,
+  "next": "s_giftchase1s"
+ },
+ "s_giftchase1s": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_giftchase2"
+ },
+ "s_giftchase2": {
+  "rotate": 0,
+  "shape": 361,
+  "tics": 8,
+  "think": "T_Gift",
+  "action": null,
+  "next": "s_giftchase3"
+ },
+ "s_giftchase3": {
+  "rotate": 0,
+  "shape": 362,
+  "tics": 10,
+  "think": "T_Gift",
+  "action": null,
+  "next": "s_giftchase3s"
+ },
+ "s_giftchase3s": {
+  "rotate": 0,
+  "shape": 362,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_giftchase4"
+ },
+ "s_giftchase4": {
+  "rotate": 0,
+  "shape": 363,
+  "tics": 8,
+  "think": "T_Gift",
+  "action": null,
+  "next": "s_giftchase1"
+ },
+ "s_giftdeathcam": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 1,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie1"
+ },
+ "s_giftdie1": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 1,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_giftdie2"
+ },
+ "s_giftdie2": {
+  "rotate": 0,
+  "shape": 360,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie3"
+ },
+ "s_giftdie3": {
+  "rotate": 0,
+  "shape": 366,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie4"
+ },
+ "s_giftdie4": {
+  "rotate": 0,
+  "shape": 367,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie5"
+ },
+ "s_giftdie5": {
+  "rotate": 0,
+  "shape": 368,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie6"
+ },
+ "s_giftdie6": {
+  "rotate": 0,
+  "shape": 369,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_giftdie6"
+ },
+ "s_giftshoot1": {
+  "rotate": 0,
+  "shape": 364,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_giftshoot2"
+ },
+ "s_giftshoot2": {
+  "rotate": 0,
+  "shape": 365,
+  "tics": 10,
+  "think": null,
+  "action": "T_GiftThrow",
+  "next": "s_giftchase1"
+ },
+ "s_fatstand": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_fatstand"
+ },
+ "s_fatchase1": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 10,
+  "think": "T_Fat",
+  "action": null,
+  "next": "s_fatchase1s"
+ },
+ "s_fatchase1s": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_fatchase2"
+ },
+ "s_fatchase2": {
+  "rotate": 0,
+  "shape": 397,
+  "tics": 8,
+  "think": "T_Fat",
+  "action": null,
+  "next": "s_fatchase3"
+ },
+ "s_fatchase3": {
+  "rotate": 0,
+  "shape": 398,
+  "tics": 10,
+  "think": "T_Fat",
+  "action": null,
+  "next": "s_fatchase3s"
+ },
+ "s_fatchase3s": {
+  "rotate": 0,
+  "shape": 398,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_fatchase4"
+ },
+ "s_fatchase4": {
+  "rotate": 0,
+  "shape": 399,
+  "tics": 8,
+  "think": "T_Fat",
+  "action": null,
+  "next": "s_fatchase1"
+ },
+ "s_fatdeathcam": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 1,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie1"
+ },
+ "s_fatdie1": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 1,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_fatdie2"
+ },
+ "s_fatdie2": {
+  "rotate": 0,
+  "shape": 396,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie3"
+ },
+ "s_fatdie3": {
+  "rotate": 0,
+  "shape": 404,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie4"
+ },
+ "s_fatdie4": {
+  "rotate": 0,
+  "shape": 405,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie5"
+ },
+ "s_fatdie5": {
+  "rotate": 0,
+  "shape": 406,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie6"
+ },
+ "s_fatdie6": {
+  "rotate": 0,
+  "shape": 407,
+  "tics": 20,
+  "think": null,
+  "action": null,
+  "next": "s_fatdie6"
+ },
+ "s_fatshoot1": {
+  "rotate": 0,
+  "shape": 400,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_fatshoot2"
+ },
+ "s_fatshoot2": {
+  "rotate": 0,
+  "shape": 401,
+  "tics": 10,
+  "think": null,
+  "action": "T_GiftThrow",
+  "next": "s_fatshoot3"
+ },
+ "s_fatshoot3": {
+  "rotate": 0,
+  "shape": 402,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_fatshoot4"
+ },
+ "s_fatshoot4": {
+  "rotate": 0,
+  "shape": 403,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_fatshoot5"
+ },
+ "s_fatshoot5": {
+  "rotate": 0,
+  "shape": 402,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_fatshoot6"
+ },
+ "s_fatshoot6": {
+  "rotate": 0,
+  "shape": 403,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_fatchase1"
+ },
+ "s_fakestand": {
+  "rotate": 0,
+  "shape": 321,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_fakestand"
+ },
+ "s_fakechase1": {
+  "rotate": 0,
+  "shape": 321,
+  "tics": 10,
+  "think": "T_Fake",
+  "action": null,
+  "next": "s_fakechase1s"
+ },
+ "s_fakechase1s": {
+  "rotate": 0,
+  "shape": 321,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_fakechase2"
+ },
+ "s_fakechase2": {
+  "rotate": 0,
+  "shape": 322,
+  "tics": 8,
+  "think": "T_Fake",
+  "action": null,
+  "next": "s_fakechase3"
+ },
+ "s_fakechase3": {
+  "rotate": 0,
+  "shape": 323,
+  "tics": 10,
+  "think": "T_Fake",
+  "action": null,
+  "next": "s_fakechase3s"
+ },
+ "s_fakechase3s": {
+  "rotate": 0,
+  "shape": 323,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_fakechase4"
+ },
+ "s_fakechase4": {
+  "rotate": 0,
+  "shape": 324,
+  "tics": 8,
+  "think": "T_Fake",
+  "action": null,
+  "next": "s_fakechase1"
+ },
+ "s_fakedie1": {
+  "rotate": 0,
+  "shape": 328,
+  "tics": 10,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_fakedie2"
+ },
+ "s_fakedie2": {
+  "rotate": 0,
+  "shape": 329,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fakedie3"
+ },
+ "s_fakedie3": {
+  "rotate": 0,
+  "shape": 330,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fakedie4"
+ },
+ "s_fakedie4": {
+  "rotate": 0,
+  "shape": 331,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fakedie5"
+ },
+ "s_fakedie5": {
+  "rotate": 0,
+  "shape": 332,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_fakedie6"
+ },
+ "s_fakedie6": {
+  "rotate": 0,
+  "shape": 333,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_fakedie6"
+ },
+ "s_fakeshoot1": {
+  "rotate": 0,
+  "shape": 325,
+  "tics": 8,
+  "think": null,
+  "action": "T_FakeFire",
+  "next": "s_fakeshoot2"
+ },
+ "s_fakeshoot2": {
+  "rotate": 0,
+  "shape": 321,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot3"
+ },
+ "s_fakeshoot3": {
+  "rotate": 0,
+  "shape": 322,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot4"
+ },
+ "s_fakeshoot4": {
+  "rotate": 0,
+  "shape": 323,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot5"
+ },
+ "s_fakeshoot5": {
+  "rotate": 0,
+  "shape": 324,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot6"
+ },
+ "s_fakeshoot6": {
+  "rotate": 0,
+  "shape": 321,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot7"
+ },
+ "s_fakeshoot7": {
+  "rotate": 0,
+  "shape": 322,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot8"
+ },
+ "s_fakeshoot8": {
+  "rotate": 0,
+  "shape": 323,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakeshoot9"
+ },
+ "s_fakeshoot9": {
+  "rotate": 0,
+  "shape": 324,
+  "tics": 8,
+  "think": null,
+  "action": null,
+  "next": "s_fakechase1"
+ },
+ "s_fire1": {
+  "rotate": 0,
+  "shape": 326,
+  "tics": 6,
+  "think": null,
+  "action": "T_Projectile",
+  "next": "s_fire2"
+ },
+ "s_fire2": {
+  "rotate": 0,
+  "shape": 327,
+  "tics": 6,
+  "think": null,
+  "action": "T_Projectile",
+  "next": "s_fire1"
+ },
+ "s_mechastand": {
+  "rotate": 0,
+  "shape": 334,
+  "tics": 0,
+  "think": "T_Stand",
+  "action": null,
+  "next": "s_mechastand"
+ },
+ "s_mechachase1": {
+  "rotate": 0,
+  "shape": 334,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": "A_MechaSound",
+  "next": "s_mechachase1s"
+ },
+ "s_mechachase1s": {
+  "rotate": 0,
+  "shape": 334,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_mechachase2"
+ },
+ "s_mechachase2": {
+  "rotate": 0,
+  "shape": 335,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_mechachase3"
+ },
+ "s_mechachase3": {
+  "rotate": 0,
+  "shape": 336,
+  "tics": 10,
+  "think": "T_Chase",
+  "action": "A_MechaSound",
+  "next": "s_mechachase3s"
+ },
+ "s_mechachase3s": {
+  "rotate": 0,
+  "shape": 336,
+  "tics": 6,
+  "think": null,
+  "action": null,
+  "next": "s_mechachase4"
+ },
+ "s_mechachase4": {
+  "rotate": 0,
+  "shape": 337,
+  "tics": 8,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_mechachase1"
+ },
+ "s_mechadie1": {
+  "rotate": 0,
+  "shape": 342,
+  "tics": 10,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_mechadie2"
+ },
+ "s_mechadie2": {
+  "rotate": 0,
+  "shape": 343,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_mechadie3"
+ },
+ "s_mechadie3": {
+  "rotate": 0,
+  "shape": 344,
+  "tics": 10,
+  "think": null,
+  "action": "A_HitlerMorph",
+  "next": "s_mechadie4"
+ },
+ "s_mechadie4": {
+  "rotate": 0,
+  "shape": 341,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": "s_mechadie4"
+ },
+ "s_mechashoot1": {
+  "rotate": 0,
+  "shape": 338,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_mechashoot2"
+ },
+ "s_mechashoot2": {
+  "rotate": 0,
+  "shape": 339,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_mechashoot3"
+ },
+ "s_mechashoot3": {
+  "rotate": 0,
+  "shape": 340,
+  "tics": 10,
+  "think": null,
+  "action": "T_MechaFire",
+  "next": "s_mechashoot4"
+ },
+ "s_mechashoot4": {
+  "rotate": 0,
+  "shape": 339,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_mechashoot5"
+ },
+ "s_mechashoot5": {
+  "rotate": 0,
+  "shape": 340,
+  "tics": 10,
+  "think": null,
+  "action": "T_MechaFire",
+  "next": "s_mechashoot6"
+ },
+ "s_mechashoot6": {
+  "rotate": 0,
+  "shape": 339,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_mechachase1"
+ },
+ "s_hitlerchase1": {
+  "rotate": 0,
+  "shape": 345,
+  "tics": 6,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_hitlerchase1s"
+ },
+ "s_hitlerchase1s": {
+  "rotate": 0,
+  "shape": 345,
+  "tics": 4,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerchase2"
+ },
+ "s_hitlerchase2": {
+  "rotate": 0,
+  "shape": 346,
+  "tics": 2,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_hitlerchase3"
+ },
+ "s_hitlerchase3": {
+  "rotate": 0,
+  "shape": 347,
+  "tics": 6,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_hitlerchase3s"
+ },
+ "s_hitlerchase3s": {
+  "rotate": 0,
+  "shape": 347,
+  "tics": 4,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerchase4"
+ },
+ "s_hitlerchase4": {
+  "rotate": 0,
+  "shape": 348,
+  "tics": 2,
+  "think": "T_Chase",
+  "action": null,
+  "next": "s_hitlerchase1"
+ },
+ "s_hitlerdeathcam": {
+  "rotate": 0,
+  "shape": 345,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie1"
+ },
+ "s_hitlerdie1": {
+  "rotate": 0,
+  "shape": 345,
+  "tics": 1,
+  "think": null,
+  "action": "A_DeathScream",
+  "next": "s_hitlerdie2"
+ },
+ "s_hitlerdie2": {
+  "rotate": 0,
+  "shape": 345,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie3"
+ },
+ "s_hitlerdie3": {
+  "rotate": 0,
+  "shape": 353,
+  "tics": 10,
+  "think": null,
+  "action": "A_Slurpie",
+  "next": "s_hitlerdie4"
+ },
+ "s_hitlerdie4": {
+  "rotate": 0,
+  "shape": 354,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie5"
+ },
+ "s_hitlerdie5": {
+  "rotate": 0,
+  "shape": 355,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie6"
+ },
+ "s_hitlerdie6": {
+  "rotate": 0,
+  "shape": 356,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie7"
+ },
+ "s_hitlerdie7": {
+  "rotate": 0,
+  "shape": 357,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie8"
+ },
+ "s_hitlerdie8": {
+  "rotate": 0,
+  "shape": 358,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie9"
+ },
+ "s_hitlerdie9": {
+  "rotate": 0,
+  "shape": 359,
+  "tics": 10,
+  "think": null,
+  "action": null,
+  "next": "s_hitlerdie10"
+ },
+ "s_hitlerdie10": {
+  "rotate": 0,
+  "shape": 352,
+  "tics": 20,
+  "think": null,
+  "action": "A_StartDeathCam",
+  "next": "s_hitlerdie10"
+ },
+ "s_hitlershoot1": {
+  "rotate": 0,
+  "shape": 349,
+  "tics": 30,
+  "think": null,
+  "action": null,
+  "next": "s_hitlershoot2"
+ },
+ "s_hitlershoot2": {
+  "rotate": 0,
+  "shape": 350,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_hitlershoot3"
+ },
+ "s_hitlershoot3": {
+  "rotate": 0,
+  "shape": 351,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_hitlershoot4"
+ },
+ "s_hitlershoot4": {
+  "rotate": 0,
+  "shape": 350,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_hitlershoot5"
+ },
+ "s_hitlershoot5": {
+  "rotate": 0,
+  "shape": 351,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_hitlershoot6"
+ },
+ "s_hitlershoot6": {
+  "rotate": 0,
+  "shape": 350,
+  "tics": 10,
+  "think": null,
+  "action": "T_Shoot",
+  "next": "s_hitlerchase1"
+ },
+ "s_bjrun1": {
+  "rotate": 0,
+  "shape": 408,
+  "tics": 12,
+  "think": "T_BJRun",
+  "action": null,
+  "next": "s_bjrun1s"
+ },
+ "s_bjrun1s": {
+  "rotate": 0,
+  "shape": 408,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_bjrun2"
+ },
+ "s_bjrun2": {
+  "rotate": 0,
+  "shape": 409,
+  "tics": 8,
+  "think": "T_BJRun",
+  "action": null,
+  "next": "s_bjrun3"
+ },
+ "s_bjrun3": {
+  "rotate": 0,
+  "shape": 410,
+  "tics": 12,
+  "think": "T_BJRun",
+  "action": null,
+  "next": "s_bjrun3s"
+ },
+ "s_bjrun3s": {
+  "rotate": 0,
+  "shape": 410,
+  "tics": 3,
+  "think": null,
+  "action": null,
+  "next": "s_bjrun4"
+ },
+ "s_bjrun4": {
+  "rotate": 0,
+  "shape": 411,
+  "tics": 8,
+  "think": "T_BJRun",
+  "action": null,
+  "next": "s_bjrun1"
+ },
+ "s_bjjump1": {
+  "rotate": 0,
+  "shape": 412,
+  "tics": 14,
+  "think": "T_BJJump",
+  "action": null,
+  "next": "s_bjjump2"
+ },
+ "s_bjjump2": {
+  "rotate": 0,
+  "shape": 413,
+  "tics": 14,
+  "think": "T_BJJump",
+  "action": "T_BJYell",
+  "next": "s_bjjump3"
+ },
+ "s_bjjump3": {
+  "rotate": 0,
+  "shape": 414,
+  "tics": 14,
+  "think": "T_BJJump",
+  "action": null,
+  "next": "s_bjjump4"
+ },
+ "s_bjjump4": {
+  "rotate": 0,
+  "shape": 415,
+  "tics": 300,
+  "think": null,
+  "action": "T_BJDone",
+  "next": "s_bjjump4"
+ },
+ "s_deathcam": {
+  "rotate": 0,
+  "shape": 0,
+  "tics": 0,
+  "think": null,
+  "action": null,
+  "next": null
+ }
+}

@@ -1371,6 +1371,9 @@ void DoJukebox(void)
 static void InitGame()
 {
     int c;
+#ifdef WELT
+    WeltPatchStates ();     // Kuki's enemy states and hit points
+#endif
     Uint32 sdlFlags = SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_JOYSTICK;
 
     if (param_nosound)

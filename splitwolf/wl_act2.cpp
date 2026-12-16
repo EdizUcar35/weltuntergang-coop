@@ -3344,6 +3344,19 @@ void SpawnHitler (int tilex, int tiley)
     else
         s_hitlerdie2.tictime = 5;
 
+#ifdef WELT
+    // Kuki: code 178 is the tank commander on foot, no mecha suit
+    SpawnNewObj (tilex,tiley,&s_hitlerchase1);
+    newobj->speed = 0x384;
+    newobj->obclass = realhitlerobj;
+    newobj->hitpoints = starthitpoints[gamestate.difficulty][en_hitler] *
+        LWMP_BOSSHPFACTOR;
+    newobj->dir = south;
+    newobj->flags |= FL_SHOOTABLE|FL_AMBUSH;
+    if (!loadedgame)
+        gamestate.killtotal++;
+    return;
+#endif
 
     SpawnNewObj (tilex,tiley,&s_mechastand);
     newobj->speed = SPDPATROL;
@@ -9043,7 +9056,11 @@ namespace InfiniteLivesMode
 {
     bool enabled(void)
     {
+#ifdef WELT
+        return false;       // co-op keeps the usual lives counter
+#else
         return LWMP_NUM_PLAYERS > 1 && !InstagibMode::enabled();
+#endif
     }
 }
 
@@ -9167,3 +9184,68 @@ namespace Object
         ob->tiley = (short)(ob->y >> TILESHIFT);
     }
 }
+
+#ifdef WELT
+/*
+=============================================================================
+
+                    PROJECT: WELTUNTERGANG ENEMIES
+
+=============================================================================
+*/
+
+// Kuki's tank (map code 106): the mecha states with his tank sprites,
+// 450 hit points; the commander climbs out when it dies (A_HitlerMorph).
+void SpawnMecha (int tilex, int tiley)
+{
+    if (DigiMode != sds_Off)
+        s_hitlerdie2.tictime = 140;
+    else
+        s_hitlerdie2.tictime = 5;
+
+    SpawnNewObj (tilex,tiley,&s_mechastand);
+    newobj->speed = 0x200;
+    newobj->obclass = mechahitlerobj;
+    newobj->hitpoints = 450 * LWMP_BOSSHPFACTOR;
+    newobj->dir = south;
+    newobj->flags |= FL_SHOOTABLE|FL_AMBUSH;
+    if (!loadedgame)
+        gamestate.killtotal++;
+}
+
+// Kuki's tank shell: T_FakeFire with a faster flame (0x2500).
+void T_MechaFire (objtype *ob)
+{
+    int32_t deltax,deltay;
+    float   angle;
+    int     iangle;
+
+    if (!objfreelist)       // over MAXACTORS: skip the shot
+        return;
+
+    deltax = player_mp->x - ob->x;
+    deltay = ob->y - player_mp->y;
+    angle = (float) atan2((float) deltay, (float) deltax);
+    if (angle<0)
+        angle = (float)(M_PI*2+angle);
+    iangle = (int) (angle/(M_PI*2)*ANGLES);
+
+    GetNewActor ();
+    newobj->state = &s_fire1;
+    newobj->ticcount = 1;
+    newobj->tilex = ob->tilex;
+    newobj->tiley = ob->tiley;
+    newobj->x = ob->x;
+    newobj->y = ob->y;
+    newobj->dir = nodir;
+    newobj->angle = iangle;
+    newobj->obclass = fireobj;
+    newobj->speed = 0x2500l;
+    newobj->flags = FL_NEVERMARK;
+    newobj->active = ac_yes;
+
+    PlaySoundLocActor (FLAMETHROWERSND,newobj);
+}
+
+#include "welt_states.inc"
+#endif

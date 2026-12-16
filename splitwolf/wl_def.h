@@ -1957,6 +1957,10 @@ void SpawnGift (int tilex, int tiley);
 void SpawnFat (int tilex, int tiley);
 void SpawnFakeHitler (int tilex, int tiley);
 void SpawnHitler (int tilex, int tiley);
+#ifdef WELT
+void SpawnMecha (int tilex, int tiley);
+void WeltPatchStates (void);
+#endif
 
 void A_DeathScream (objtype *ob);
 void SpawnBJVictory (void);

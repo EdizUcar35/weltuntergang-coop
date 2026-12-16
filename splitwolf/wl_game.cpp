@@ -606,6 +606,11 @@ static void ScanInfoPlane(void)
                 case 178:
                     SpawnHitler (x,y);
                     break;
+#ifdef WELT
+                case 106:
+                    SpawnMecha (x,y);   // Kuki's tank
+                    break;
+#endif
 #else
                 case 106:
                     SpawnSpectre (x,y);
@@ -1505,7 +1510,13 @@ void Died (void)
         gamestate.lives_mp--;
     }
 
+#ifdef WELT
+    // Co-op: dying players respawn while they have lives (TakeDamage). We
+    // only get here when someone died with no lives left: game over.
+    if (LWMP_NUM_PLAYERS == 1 && gamestate.lives_mp > -1)
+#else
     if (LWMP_NUM_PLAYERS > 1 || gamestate.lives_mp > -1)
+#endif
     {
         for (LWMP_REPEAT(c))
         {
