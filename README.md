@@ -76,6 +76,15 @@ every build against the original mod and reported the differences. Commits
 authored "Claude" are AI-written. Expect the code to need human review like any
 other fan project.
 
+## How this port was made
+
+This is an AI-assisted project. The reverse engineering, the code changes and
+the documentation were written with Anthropic's Claude, working from the
+original executable and data. The project lead directed the work and tested
+every build in co-op against the original DOS version, side by side. Expect
+the kind of mistakes such a process can leave; bug reports with a level
+(e.g. B6K10) and a screenshot from both versions are the most useful.
+
 ## Legal
 
 The engine code is SplitWolf / Wolf4SDL and stays under the licences shipped
