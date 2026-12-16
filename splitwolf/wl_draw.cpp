@@ -633,7 +633,15 @@ void HitVertDoor (void)
 
 byte vgaCeiling[]=
 {
-#ifndef SPEAR
+#if defined(WELT)
+ // Kuki's ceiling colours (vgaCeiling in his exe)
+ 0x4e,0x3f,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x7c,
+ 0x00,0xdd,0x4e,0x8f,0x13,0x4a,0x4d,0x2d,0x1d,0xcf,
+ 0x7c,0x00,0x1d,0x1d,0x1d,0x1d,0xdd,0x2b,0x1d,0xdd,
+ 0x1d,0x1c,0x1c,0xdd,0xdd,0x1c,0x7d,0x1d,0x1d,0x38,
+ 0xdc,0xdc,0x2d,0x2d,0x00,0xd7,0x1d,0xdc,0x00,0x00,
+ 0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x9d,0x00,0x1d,
+#elif !defined(SPEAR)
  0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0x1d,0xbf,
  0x4e,0x4e,0x4e,0x1d,0x8d,0x4e,0x1d,0x2d,0x1d,0x8d,
  0x1d,0x1d,0x1d,0x1d,0x1d,0x2d,0xdd,0x1d,0x1d,0x98,
@@ -655,9 +663,30 @@ byte vgaCeiling[]=
 =====================
 */
 
+#ifdef WELT
+// Kuki's VGAClearScreen picks a floor colour for a few levels.
+static byte WeltFloorColor (void)
+{
+    const int m = mapon, e = gamestate.episode;
+    if ((m == 9 && e == 0) || (m == 0 && e == 2) || (m == 8 && e == 4) ||
+        (m == 8 && e == 5))
+        return 0x6e;
+    if ((m == 0 && e == 1) || (m == 1 && e == 2) || (m == 4 && e == 4) ||
+        (m == 9 && e == 4))
+        return 0x00;
+    if (m == 9 && e == 1)
+        return 0xd2;
+    return 0x19;
+}
+#define FLOORCOLOR WeltFloorColor()
+#else
+#define FLOORCOLOR 0x19
+#endif
+
 void VGAClearScreen (void)
 {
     byte ceiling=vgaCeiling[gamestate.episode*10+mapon];
+    const byte floorcolor = FLOORCOLOR;
 
     int y;
     byte *ptr = vbuf;
@@ -665,12 +694,12 @@ void VGAClearScreen (void)
     for(y = 0; y < vh(viewheight_mp) / 2; y++, ptr += vbufPitch)
         memset(ptr, shadetable[GetShade((vh(viewheight_mp) / 2 - y) << 3)][ceiling], vw(viewwidth_mp));
     for(; y < vh(viewheight_mp); y++, ptr += vbufPitch)
-        memset(ptr, shadetable[GetShade((y - vh(viewheight_mp) / 2) << 3)][0x19], vw(viewwidth_mp));
+        memset(ptr, shadetable[GetShade((y - vh(viewheight_mp) / 2) << 3)][floorcolor], vw(viewwidth_mp));
 #else
     for(y = 0; y < vh(viewheight_mp) / 2; y++, ptr += vbufPitch)
         memset(ptr, ceiling, vw(viewwidth_mp));
     for(; y < vh(viewheight_mp); y++, ptr += vbufPitch)
-        memset(ptr, 0x19, vw(viewwidth_mp));
+        memset(ptr, floorcolor, vw(viewwidth_mp));
 #endif
 }
 

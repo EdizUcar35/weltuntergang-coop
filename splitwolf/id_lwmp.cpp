@@ -2080,9 +2080,11 @@ static LWMP_Sprite_t *LWMP_GetSprite(int shapenum, int rot_frames)
     char path[256];
 
 #ifdef WELT
-    // Kuki redrew this sprite (weapons, items, enemies...): keep his art.
-    // Rotated frames (the co-op partner's BJ) still come from lwmp/.
-    if (rot_frames == LWMP_REPLACEMENT_FRAME && WeltKukiDrewSprite(shapenum))
+    // Kuki redrew this sprite (weapons, items, enemies...): keep his art,
+    // and do not use SplitWolf's 8-direction versions of it either (those
+    // turned Kuki's rocket soldier back into fake Hitler, etc.). The co-op
+    // partner uses SplitWolf's own SPR_BJ_M* sprites, which are not Kuki's.
+    if (WeltKukiDrewSprite(shapenum))
         return NULL;
 #endif
 
