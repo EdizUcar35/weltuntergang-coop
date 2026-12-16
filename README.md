@@ -85,6 +85,15 @@ every build in co-op against the original DOS version, side by side. Expect
 the kind of mistakes such a process can leave; bug reports with a level
 (e.g. B6K10) and a screenshot from both versions are the most useful.
 
+## How this was made
+
+This port was developed with AI assistance. Ediz Uçar directed the project,
+played and compared every build against the original mod in DOSBox and
+reported the differences; the reverse engineering, code, tools and
+documentation were written with Claude (Anthropic) as the coding assistant.
+Every change was tested in game before it was kept, but expect rough edges and
+please open an issue if you find one.
+
 ## Legal
 
 The engine code is SplitWolf / Wolf4SDL and stays under the licences shipped
