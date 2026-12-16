@@ -1522,18 +1522,24 @@ void Died (void)
 
 #ifdef WELT
     // Co-op: dying players respawn while they have lives (TakeDamage). We
-    // only get here when someone died with no lives left: game over.
-    if (LWMP_NUM_PLAYERS == 1 && gamestate.lives_mp > -1)
+    // only get here when someone died with no lives left (game over), or
+    // when B6K9's time limit ran out (WeltTimeUp decided already).
+    const bool weltRestart = (LWMP_NUM_PLAYERS == 1) ?
+        gamestate.lives_mp > -1 : weltRestartLevel;
+    weltRestartLevel = false;
+    if (weltRestart)
 #else
     if (LWMP_NUM_PLAYERS > 1 || gamestate.lives_mp > -1)
 #endif
     {
         for (LWMP_REPEAT(c))
         {
+#ifndef WELT
             if (LWMP_NUM_PLAYERS > 1)
             {
                 gamestate.lives_mp = 3;
             }
+#endif
             gamestate.health_mp = 100;
             gamestate.weapon_mp = gamestate.bestweapon_mp
                 = gamestate.chosenweapon_mp = wp_pistol;

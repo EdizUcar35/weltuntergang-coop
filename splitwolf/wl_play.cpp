@@ -234,7 +234,15 @@ objtype dummyobj;
 // LIST OF SONGS FOR EACH VERSION
 //
 int songs[] = {
-#ifndef SPEAR
+#if defined(WELT)
+    // Kuki's music table (songs[] in his exe), musicnames numbers
+    3, 18, 17, 20, 6, 11, 9, 12, 19, 15,  // episode 1
+    8, 18, 20, 8, 11, 18, 9, 1, 0, 1,  // episode 2
+    6, 20, 22, 0, 6, 21, 20, 12, 19, 15,  // episode 3
+    3, 11, 9, 12, 21, 4, 22, 12, 2, 0,  // episode 4
+    8, 18, 17, 3, 6, 19, 17, 20, 15, 1,  // episode 5
+    21, 20, 22, 21, 6, 20, 22, 25, 21, 26,  // episode 6
+#elif !defined(SPEAR)
     //
     // Episode One
     //
@@ -780,6 +788,43 @@ void CheckKeys (void)
     //
     // SECRET CHEAT CODE: 'MLI'
     //
+#ifdef WELT
+    // Kuki turned MLI into a trap: it takes everything away.
+    if (Keyboard[sc_M] && Keyboard[sc_L] && Keyboard[sc_I])
+    {
+        for (LWMP_REPEAT(c))
+        {
+            gamestate.health_mp = 1;
+            gamestate.ammo_mp = 1;
+            gamestate.superammo_mp = 1;
+            gamestate.keys_mp = 0;
+            gamestate.armor_mp = 0;
+            sb(DrawWeapon ());
+            sb(DrawHealth ());
+            sb(DrawKeys ());
+            sb(DrawAmmo ());
+            sb(DrawScore ());
+        }
+        gamestate.TimeCount += 42000L;
+        gamestate.score = 0;
+
+        ClearMemory ();
+        CA_CacheGrChunk (STARTFONT + 1);
+        ClearSplitVWB ();
+        for (LWMP_NONSPLIT(c))
+        {
+            Message ("You have just: \nLost your health\nEaten your ammo\n"
+                "Destroyed your keys\nLost your score\n"
+                "And now stop cheating!!!");
+        }
+        UNCACHEGRCHUNK (STARTFONT + 1);
+        IN_ClearKeysDown ();
+        IN_Ack ();
+
+        DrawPlayScreen();
+    }
+    else
+#endif
     if (Keyboard[sc_M] && Keyboard[sc_L] && Keyboard[sc_I])
     {
         for (LWMP_REPEAT(c))

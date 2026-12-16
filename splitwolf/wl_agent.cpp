@@ -456,8 +456,43 @@ void DrawFace (void)
 int LWMP_DECL_VAR(facecount, 0);
 int LWMP_DECL_VAR(facetimes, 0);
 
+#ifdef WELT
+bool weltRestartLevel = false;
+
+// Kuki's UpdateFace: on B6K9 (second motorcycle level) you have 60 seconds;
+// when they run out you die. In co-op everybody loses a life and the level
+// restarts, unless someone had no lives left.
+static void WeltCheckTimeLimit (void)
+{
+    int c;
+    bool restart = true;
+
+    if (gamestate.mapon != 8 || gamestate.episode != 5 ||
+        gamestate.TimeCount / 70 < 60 || playstate != ex_stillplaying)
+        return;
+
+    for (LWMP_REPEAT(c))
+    {
+        gamestate.health_mp = 0;
+        gamestate.gotdcg_mp = false;
+        if (LWMP_NUM_PLAYERS > 1)
+        {
+            gamestate.lives_mp--;
+            if (gamestate.lives_mp < 0)
+                restart = false;
+        }
+    }
+    weltRestartLevel = restart;
+    playstate = ex_died;
+    killerobj = NULL;
+}
+#endif
+
 void UpdateFace (void)
 {
+#ifdef WELT
+    WeltCheckTimeLimit ();
+#endif
     // don't make demo depend on sound playback
     if(demoplayback || demorecord)
     {

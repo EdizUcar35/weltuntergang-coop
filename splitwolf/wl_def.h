@@ -1605,6 +1605,7 @@ extern int weaponscale[NUMWEAPONSEXTRA];
 #define WELTDARKTICS    42
 extern  uint8_t shadeTableWeltDark[WELTDARKSHIFTS][256];
 bool    WeltBikeLevel (void);
+extern  bool weltRestartLevel;
 void    WeltResetPlayer (void);
 void    WeltDrawArmor (void);
 void    WeltDrawDarkness (void);

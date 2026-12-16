@@ -600,12 +600,20 @@ int DebugKeys (void)
 
         sb(GivePoints (100000));
 
+#ifdef WELT
+        gamestate.armor_mp = 50;                // Kuki: armor too
+#endif
         HealSelf (99);
         if (gamestate.bestweapon_mp<wp_chaingun)
             GiveWeapon (gamestate.bestweapon_mp+1);
         gamestate.ammo_mp += 50;
+#ifdef WELT
+        if (gamestate.ammo_mp > WELT_MAXAMMO)
+            gamestate.ammo_mp = WELT_MAXAMMO;
+#else
         if (gamestate.ammo_mp > 99)
             gamestate.ammo_mp = 99;
+#endif
         sb(DrawAmmo ());
         IN_Ack ();
         return 1;
