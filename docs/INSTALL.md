@@ -53,8 +53,8 @@ or WSL. No Visual Studio needed.
 
 ```bash
 pip install ziglang
-git clone https://github.com/EdizUcar35/weltuntergang-port
-cd weltuntergang-port
+git clone https://github.com/EdizUcar35/weltuntergang-coop
+cd weltuntergang-coop
 tools/build-win.sh VERSION_WELT splitwolf-welt
 # -> build/splitwolf-welt.exe, build/SDL2.dll, build/SDL2_mixer.dll
 ```
