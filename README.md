@@ -64,7 +64,17 @@ How the port works and how to change it: [docs/MODDING.md](docs/MODDING.md).
 - **id Software** – Wolfenstein 3D and its released source code.
 - **Ripper and contributors** – Wolf4SDL.
 - **linuxwolf** – SplitWolf (https://bitbucket.org/linuxwolf6/splitwolf).
-- Port: reverse engineering and co-op adaptation in this repository.
+- Port: Ediz Uçar (EdizUcar35) – project lead, testing and comparison with
+  the original in DOSBox.
+
+## How this port was made
+
+This project was developed with AI assistance. The reverse engineering of
+Kuki's executable, the analysis tools and the port code were written by
+Claude (Anthropic), working step by step with the project lead, who tested
+every build against the original mod and reported the differences. Commits
+authored "Claude" are AI-written. Expect the code to need human review like any
+other fan project.
 
 ## Legal
 
