@@ -45,8 +45,18 @@ static inline byte *PM_GetTexture(int wallpic)
     return PM_GetPage(wallpic);
 }
 
+#ifdef WELT
+extern int PM_WeltSpriteFirst;      // = SPR_WELT_FIRST, set in wl_act1.cpp
+#define WELT_VSWAP_FIRST_NEW_SPRITE 436
+#define WELT_NUM_NEW_SPRITES 16
+#endif
+
 static inline uint16_t *PM_GetSprite(int shapenum)
 {
+#ifdef WELT
+    if (shapenum >= PM_WeltSpriteFirst && shapenum < PM_WeltSpriteFirst + WELT_NUM_NEW_SPRITES)
+        shapenum = WELT_VSWAP_FIRST_NEW_SPRITE + (shapenum - PM_WeltSpriteFirst);
+#endif
     if (shapenum >= PMSpriteTotal)
     {
         shapenum = 0;

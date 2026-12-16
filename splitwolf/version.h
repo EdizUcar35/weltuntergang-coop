@@ -28,6 +28,10 @@
     #define CARMACIZED
     #define SPEAR
     #define SPEARDEMO
+#elif defined(VERSION_WELT)            // Project: Weltuntergang (Kuki, 2002)
+    #define GOODTIMES
+    #define CARMACIZED
+    #define WELT
 #else // VERSION_WOLF3D
     #define GOODTIMES
     #define CARMACIZED

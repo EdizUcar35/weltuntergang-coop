@@ -626,6 +626,16 @@ static void ScanInfoPlane(void)
                     SpawnDeath (x,y);
                     break;
 #endif
+#ifdef WELT
+                // Weltuntergang: barrels stay plain statics (no SplitWolf
+                // exploding barrels), plus Kuki's new statics 73-86.
+                case 58:
+                case 24:
+                case 73: case 74: case 75: case 76: case 77: case 78: case 79:
+                case 80: case 81: case 82: case 83: case 84: case 85: case 86:
+                    SpawnStatic(x,y,tile-23);
+                    break;
+#else
                 case 58:
                     SpawnWbarrel (x,y);
                     break;
@@ -639,6 +649,7 @@ static void ScanInfoPlane(void)
                         SpawnTbarrel (x,y);
                     }
                     break;
+#endif // WELT
                 case 49:
                     if (RampageMode::enabled())
                     {

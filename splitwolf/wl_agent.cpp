@@ -747,12 +747,20 @@ void DrawKeys (void)
     if (gamestate.keys_mp & 1)
         StatusDrawPic (30,4,GOLDKEYPIC);
     else
+#ifdef WELT
+        StatusDrawPic (30,4,PAUSEDPIC);         // Kuki: empty key = chunk 133
+#else
         StatusDrawPic (30,4,NOKEYPIC);
+#endif
 
     if (gamestate.keys_mp & 2)
         StatusDrawPic (30,20,SILVERKEYPIC);
     else
+#ifdef WELT
+        StatusDrawPic (30,20,PAUSEDPIC);
+#else
         StatusDrawPic (30,20,NOKEYPIC);
+#endif
 }
 
 /*
@@ -976,12 +984,16 @@ void GetBonus (statobj_t *check)
             }
             break;
 
-#ifdef SPEAR
+#if defined(SPEAR) || defined(WELT)
         case    bo_25clip:
             if (gamestate.ammo_mp == 99)
                 return;
 
+#ifdef WELT
+            SD_PlaySound (GETAMMOSND);              // Kuki: sound 0x1f
+#else
             SD_PlaySound (GETAMMOBOXSND);
+#endif
             GiveAmmo (25);
             break;
 #endif
@@ -1141,6 +1153,35 @@ void GetBonus (statobj_t *check)
                 return;
             }
             break;
+
+#ifdef WELT
+        // Reconstructed from Kuki's GetBonus (WL_AGENT.C line ~946-1043).
+        case    bo_mine:
+            SD_PlaySound (DIESND);                  // Kuki: sound 0x35
+            TakeDamage (US_RndT () / 4, NULL);      // 0-63 damage
+            if (gamestate.mapon == 8 &&
+                (gamestate.episode == 4 || gamestate.episode == 5))
+            {
+                // motorcycle levels: practically certain death
+                TakeDamage (US_RndT () * 5, NULL);
+            }
+            break;
+
+        case    bo_plama:
+            TakeDamage (1, NULL);                   // puddle stays, no flash
+            return;
+
+        case    bo_welt_lamp:                       // no effect, stays
+            return;
+
+        // TODO (M2): shells, armor, dual chainguns, ladder/hatch teleport.
+        case    bo_shells:
+        case    bo_armor:
+        case    bo_hatch:
+        case    bo_ladder:
+        case    bo_dualgun:
+            return;
+#endif
 
         case    bo_rampageclip:
             if (gamestate.ammo_mp == 99)

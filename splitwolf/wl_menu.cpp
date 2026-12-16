@@ -1263,8 +1263,13 @@ DrawNewEpisode (void)
     SETFONTCOLOR (TEXTCOLOR, BKGDCOLOR);
     DrawMenu (&NewEitems, &NewEmenu[0]);
 
+#ifdef WELT
+    for (i = 0; i < 6; i++)
+        VWB_DrawPic (NE_X + 32, NE_Y + i * 26, (i % 2) ? C_BABYMODEPIC : C_EPISODE1PIC);
+#else
     for (i = 0; i < 6; i++)
         VWB_DrawPic (NE_X + 32, NE_Y + i * 26, C_EPISODE1PIC + i);
+#endif
 
     VW_UpdateScreen ();
     MenuFadeIn ();
@@ -3779,7 +3784,11 @@ SplitScreenSettings (int)
             cursorLastBlinkTime = timer;
             if (mpCursorShape == C_CURSOR1PIC)
             {
+#ifdef WELT
+                mpCursorShape = C_CURSOR1PIC;
+#else
                 mpCursorShape = C_CURSOR2PIC;
+#endif
                 cursorBlinkTimer = 8;
             }
             else

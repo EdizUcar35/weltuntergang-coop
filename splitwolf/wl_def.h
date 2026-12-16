@@ -764,6 +764,16 @@ enum
 
     SPR_RAMPAGEAMMO,
 
+#ifdef WELT
+    // Weltuntergang: VSWAP sprites 436-451 (see PM_GetSprite remap)
+    SPR_WELT_FIRST,
+    SPR_WELT_RADBARREL = SPR_WELT_FIRST, SPR_WELT_ROCKET, SPR_WELT_PALM,
+    SPR_WELT_BULB, SPR_WELT_TOILET, SPR_WELT_BARREL, SPR_WELT_AMMOBOX,
+    SPR_WELT_PILLAR1, SPR_WELT_PILLAR2, SPR_WELT_COLUMN, SPR_WELT_REDLAMP,
+    SPR_WELT_TRUCK, SPR_WELT_TABLELAMP, SPR_WELT_KEY3, SPR_WELT_REDTABLE,
+    SPR_WELT_SANDBAGS,
+#endif
+
     SPR_NUMSPRITES,
 
     SPR_BJ_NUMSPRITES = SPR_BJ_PAIN_2 - SPR_BJ_STAND + 1,
@@ -883,6 +893,16 @@ typedef enum {
     bo_puddle,
     bo_kitchen,
     bo_rampageclip,
+#ifdef WELT
+    bo_welt_lamp,       // Kuki: bo_lamp - bonus flag, no pickup effect
+    bo_plama,           // green puddle: 1 damage, stays
+    bo_mine,            // Kuki: bo_fullheal slot - random damage
+    bo_shells,          // Kuki: bo_crown slot - special ammo (TODO M2)
+    bo_armor,           // armor (TODO M2)
+    bo_hatch,           // Kuki: bo_question - teleport (TODO M2)
+    bo_ladder,          // Kuki: bo_drabina - teleport (TODO M2)
+    bo_dualgun,         // Kuki: bo_gun - dual chainguns (TODO M2)
+#endif
 } wl_stat_t;
 
 typedef enum {
@@ -1276,7 +1296,7 @@ extern  unsigned LWMP_DECL(screenofs);
 extern  boolean  startgame;
 extern  char     str[80];
 extern  char     configdir[256];
-extern  char     configname[13];
+extern  char     configname[32];
 extern  char     sounddir[256];
 
 //

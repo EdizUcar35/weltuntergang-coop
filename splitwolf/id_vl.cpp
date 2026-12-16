@@ -2,6 +2,15 @@
 
 #include <string.h>
 #include "wl_def.h"
+
+#ifdef WELT
+// Weltuntergang resized some pictures. Instead of asserting (crash) on an
+// out-of-bounds draw, skip it and report once per call site.
+#define WELT_DRAW_GUARD(cond, what) \
+    if (!(cond)) { static bool reported = false; \
+        if (!reported) { reported = true; printf("WELT: skipped out-of-bounds draw in %s\n", what); } \
+        return; }
+#endif
 #pragma hdrstop
 
 // Uncomment the following line, if you get destination out of bounds
@@ -108,7 +117,11 @@ void	VL_SetVGAPlaneMode (void)
         exit(1);
     }
 
+#ifdef WELT_TEST
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_SOFTWARE);   // headless tests
+#else
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_PRESENTVSYNC | SDL_RENDERER_ACCELERATED);
+#endif
     if(!renderer)
     {
         printf("Unable to create renderer: %s\n", SDL_GetError());
@@ -287,6 +300,22 @@ void VL_Flip()
 
     SDL_RenderCopy(renderer, texture, NULL, NULL);
     SDL_RenderPresent(renderer);
+
+#ifdef WELT_TEST
+    // Headless test hook (test builds only): save the N-th frame and exit.
+    {
+        static int flips = 0;
+        const char *shot = getenv("WELT_SHOT");
+        const char *n = getenv("WELT_FRAMES");
+        if (shot && n && ++flips >= atoi(n))
+        {
+            SDL_SaveBMP(screen, shot);
+            printf("WELT_TEST: saved %s after %d frames\n", shot, flips);
+            fflush(stdout);
+            exit(0);
+        }
+    }
+#endif
 }
 
 //===========================================================================
@@ -659,9 +688,13 @@ void VL_MemToScreenScaledCoord (byte *source, int width, int height, int destx, 
     int sci, scj;
     LWMP_Frac_t i, j;
 
+    #ifdef WELT
+    WELT_DRAW_GUARD(destx >= 0 && destx + width <= MaxX && desty >= 0 && desty + height <= MaxY, "VL_MemToScreenScaledCoord");
+#else
     assert(destx >= 0 && destx + width <= MaxX
             && desty >= 0 && desty + height <= MaxY
             && "VL_MemToScreenScaledCoord: Destination rectangle out of bounds!");
+#endif
 
     VL_LockSurface(screenBuffer);
     vbuf = (byte *) screenBuffer->pixels;
@@ -703,9 +736,13 @@ void VL_MemToScreenScaledCoord (byte *source, int origwidth, int origheight, int
     LWMP_Frac_t i, j;
     int sci, scj;
 
+    #ifdef WELT
+    WELT_DRAW_GUARD(destx >= 0 && destx + width <= MaxX && desty >= 0 && desty + height <= MaxY, "VL_MemToScreenScaledCoord");
+#else
     assert(destx >= 0 && destx + width <= MaxX
             && desty >= 0 && desty + height <= MaxY
             && "VL_MemToScreenScaledCoord: Destination rectangle out of bounds!");
+#endif
 
     VL_LockSurface(screenBuffer);
     vbuf = (byte *) screenBuffer->pixels;
@@ -744,9 +781,13 @@ void VL_LatchToScreenScaledCoord(SDL_Surface *source, int xsrc, int ysrc,
     LWMP_Frac_t i, j;
     int sci, scj;
 
+    #ifdef WELT
+    WELT_DRAW_GUARD(scxdest >= 0 && scxdest + width <= MaxX && scydest >= 0 && scydest + height <= MaxY, "VL_LatchToScreenScaledCoord");
+#else
     assert(scxdest >= 0 && scxdest + width <= MaxX
         && scydest >= 0 && scydest + height <= MaxY
         && "VL_LatchToScreenScaledCoordSDL: Destination rectangle out of bounds!");
+#endif
 
     VL_LockSurface(source);
     byte *src = (byte *) source->pixels;

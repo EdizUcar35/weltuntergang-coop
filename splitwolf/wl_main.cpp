@@ -74,7 +74,7 @@ boolean loadedgame;
 int     mouseadjustment;
 
 char    configdir[256] = "";
-char    configname[13] = "config-sw.";
+char    configname[32] = "config-sw.";
 char    sounddir[256] = "";
 
 //
@@ -1768,8 +1768,10 @@ static void DemoLoop(void)
         StartCPMusic(INTROSONG);
 
         #ifndef JAPAN
+            #ifndef WELT
             if (!param_nowait)
                 PG13 ();
+            #endif
         #endif
     #endif
 
