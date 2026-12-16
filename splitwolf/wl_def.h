@@ -806,6 +806,9 @@ typedef enum {
     dr_lock3,
     dr_lock4,
     dr_elevator,
+#ifdef WELT
+    dr_welt6,           // Kuki's door codes 102/103: no key, own texture
+#endif
     dr_max
 } door_t;
 
@@ -1913,6 +1916,11 @@ extern  statetype s_ofcpain1;
 extern  statetype s_sspain;
 extern  statetype s_sspain1;
 extern  statetype s_mutpain;
+#ifdef WELT
+extern  statetype s_mutstand;
+extern  statetype s_mutshoot3;
+extern  statetype s_mutshoot4;
+#endif
 extern  statetype s_mutpain1;
 
 extern  statetype s_deathcam;

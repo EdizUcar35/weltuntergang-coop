@@ -552,8 +552,17 @@ void HitHorizDoor (void)
             doorpage = DOORWALL+6;
             break;
         case dr_elevator:
+#ifdef WELT
+            doorpage = DOORWALL+5;      // Kuki: elevator door page 5
+#else
             doorpage = DOORWALL+4;
+#endif
             break;
+#ifdef WELT
+        case dr_welt6:
+            doorpage = DOORWALL+4;      // Kuki's new door (102/103)
+            break;
+#endif
     }
 
     postsource = PM_GetTexture(doorpage) + texture;
@@ -617,8 +626,13 @@ void HitVertDoor (void)
             doorpage = DOORWALL+7;
             break;
         case dr_elevator:
-            doorpage = DOORWALL+5;
+            doorpage = DOORWALL+5;      // Kuki: same page both sides
             break;
+#ifdef WELT
+        case dr_welt6:
+            doorpage = DOORWALL+4;
+            break;
+#endif
     }
 
     postsource = PM_GetTexture(doorpage) + texture;

@@ -2644,8 +2644,17 @@ static void LWMP_PrepareMinimapPix(LWMP_MinimapDraw_t *draw, int mipmap)
                             doorpage = LWMP_DOORWALL + 6;
                             break;
                         case dr_elevator:
+#ifdef WELT
+                            doorpage = LWMP_DOORWALL + 5;
+#else
+                            doorpage = LWMP_DOORWALL + 4;
+#endif
+                            break;
+#ifdef WELT
+                        case dr_welt6:
                             doorpage = LWMP_DOORWALL + 4;
                             break;
+#endif
                     }
 
                     dt->source = LWMP_GetWallMipmap(doorpage, mipmap);

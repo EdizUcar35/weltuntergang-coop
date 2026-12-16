@@ -836,7 +836,11 @@ void SetupGameLevel (void)
         for (x=0;x<mapwidth;x++)
         {
             tile = *map++;
+#ifdef WELT
+            if (tile >= 90 && tile <= 103)  // Kuki added doors 102/103
+#else
             if (tile >= 90 && tile <= 101)
+#endif
             {
                 // door
                 switch (tile)
@@ -847,6 +851,9 @@ void SetupGameLevel (void)
                     case 96:
                     case 98:
                     case 100:
+#ifdef WELT
+                    case 102:
+#endif
                         SpawnDoor (x,y,1,(tile-90)/2);
                         break;
                     case 91:
@@ -855,6 +862,9 @@ void SetupGameLevel (void)
                     case 97:
                     case 99:
                     case 101:
+#ifdef WELT
+                    case 103:
+#endif
                         SpawnDoor (x,y,0,(tile-91)/2);
                         break;
                 }

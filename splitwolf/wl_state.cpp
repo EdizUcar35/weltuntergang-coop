@@ -913,6 +913,17 @@ void KillActor (objtype *ob)
             break;
 
         case mutantobj:
+#ifdef WELT
+            // Kuki: the sandbag soldier is worth 1000, leaves the sandbags
+            // (s_mutshoot4 -> s_mutgiveup) and drops an ammo box
+            if (ob->state == &s_mutstand || ob->state == &s_mutshoot3)
+            {
+                sb(GivePoints (1000));
+                NewState (ob,&s_mutshoot4);
+                PlaceItemType (bo_25clip,tilex,tiley);
+                break;
+            }
+#endif
             sb(GivePoints (700));
             NewState (ob,&s_mutdie1);
             Enemy::dropAmmo(ob);
@@ -922,6 +933,10 @@ void KillActor (objtype *ob)
             sb(GivePoints (500));
             NewState (ob,&s_ssdie1);
 
+#ifdef WELT
+            PlaceItemType (bo_machinegun,tilex,tiley);  // Kuki: always
+            break;
+#endif
             if (CheckPlayerMissingWeapon(wp_machinegun) &&
                 !RampageMode::enabled())
             {
@@ -969,39 +984,74 @@ void KillActor (objtype *ob)
 
 #ifndef SPEAR
         case bossobj:
+#ifdef WELT
+            sb(GivePoints (10000));
+            NewState (ob,&s_bossdie1);
+            PlaceItemType (bo_key1,tilex,tiley);
+            PlaceItemType (bo_chaingun,tilex,tiley);    // Kuki
+            break;
+#endif
             sb(GivePoints (5000));
             NewState (ob,&s_bossdie1);
             PlaceItemType (bo_key1,tilex,tiley);
             break;
 
         case gretelobj:
+#ifdef WELT
+            sb(GivePoints (10000));
+            NewState (ob,&s_greteldie1);
+            PlaceItemType (bo_key1,tilex,tiley);
+            PlaceItemType (bo_chaingun,tilex,tiley);    // Kuki
+            break;
+#endif
             sb(GivePoints (5000));
             NewState (ob,&s_greteldie1);
             PlaceItemType (bo_key1,tilex,tiley);
             break;
 
         case giftobj:
+#ifdef WELT
+            sb(GivePoints (10000));     // Kuki
+#else
             sb(GivePoints (5000));
+#endif
             gamestate.killx = player_mp->x;
             gamestate.killy = player_mp->y;
             gamestate.killby = LWMP_GetInstance();
             NewState (ob,&s_giftdie1);
+#ifdef WELT
+            PlaceItemType (bo_key2,tilex,tiley);
+#endif
             break;
 
         case fatobj:
+#ifdef WELT
+            sb(GivePoints (10000));     // Kuki
+#else
             sb(GivePoints (5000));
+#endif
             gamestate.killx = player_mp->x;
             gamestate.killy = player_mp->y;
             gamestate.killby = LWMP_GetInstance();
             NewState (ob,&s_fatdie1);
+#ifdef WELT
+            PlaceItemType (bo_key1,tilex,tiley);
+            PlaceItemType (bo_chaingun,tilex,tiley);
+#endif
             break;
 
         case schabbobj:
+#ifdef WELT
+            sb(GivePoints (10000));     // Kuki
+#else
             sb(GivePoints (5000));
+#endif
             gamestate.killx = player_mp->x;
             gamestate.killy = player_mp->y;
             gamestate.killby = LWMP_GetInstance();
             NewState (ob,&s_schabbdie1);
+#ifdef WELT
+#endif
             break;
         case fakeobj:
             sb(GivePoints (2000));
@@ -1013,11 +1063,17 @@ void KillActor (objtype *ob)
             NewState (ob,&s_mechadie1);
             break;
         case realhitlerobj:
+#ifdef WELT
+            sb(GivePoints (10000));     // Kuki
+#else
             sb(GivePoints (5000));
+#endif
             gamestate.killx = player_mp->x;
             gamestate.killy = player_mp->y;
             gamestate.killby = LWMP_GetInstance();
             NewState (ob,&s_hitlerdie1);
+#ifdef WELT
+#endif
             break;
 #else
         case spectreobj:
@@ -1197,8 +1253,18 @@ bool DamageActor (objtype *ob, unsigned damage)
     }
     else
     {
+#ifdef WELT
+        // Kuki: a hit only wakes up the walking mutant-slot enemies
+        // (professors); the sandbag soldier stays behind his sandbags.
+        // Everyone else reacts through the pain state and gun noise.
+        madenoise_mp = true;
+        if (! (ob->flags & FL_ATTACKMODE) && ob->obclass == mutantobj &&
+            ob->state != &s_mutstand && ob->state != &s_mutshoot3)
+            FirstSighting (ob);
+#else
         if (! (ob->flags & FL_ATTACKMODE) )
             FirstSighting (ob);             // put into combat mode
+#endif
 
         switch (ob->obclass)                // dogs only have one hit point
         {
@@ -1221,6 +1287,10 @@ bool DamageActor (objtype *ob, unsigned damage)
                 break;
 
             case mutantobj:
+#ifdef WELT
+                if (ob->state == &s_mutstand || ob->state == &s_mutshoot3)
+                    break;                  // Kuki: no pain behind sandbags
+#endif
                 ob->shooting = false;
                 ob->attackingPlayer = LWMP_GetInstance() + 1;
                 if (ob->hitpoints&1)
