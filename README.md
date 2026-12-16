@@ -73,3 +73,8 @@ in `splitwolf/` (`license-id.txt`, `license-mame.txt`). Wolfenstein 3D is a
 trademark of its owners. Project: Weltuntergang belongs to Kuki; this
 repository holds no part of its data files, only code that reads them. It is a
 non-commercial fan project.
+
+Kuki released the mod as freeware ("You may distribute it freely") but has not
+endorsed this port; he left the modding community in the mid-2000s. Get the
+mod data from its original release. If Kuki or someone speaking for him asks
+for this repository to be taken down, it will be.
