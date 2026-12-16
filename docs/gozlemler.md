@@ -26,10 +26,15 @@ DOSBox "auto" ayarında Wolf3D'yi 3000 cycle'da çalıştırıyordu, kasmanın s
 | 224-227 | `SpawnGhosts` | Pac-Man hayaletlerinin yerine: elektrik arkı, alev, bilgisayar, yaralı adam | Sprite 288-295 |
 | 178 | `SpawnHitler` | Yeşil üniformalı subay (Hitler slotu yeniden çizilmiş) | Sprite 345-359 |
 | 197 | `SpawnGretel` | Beyaz üniformalı ağır silahlı subay | Sprite 385-395 |
-| 78 | `SpawnStatic` (`bo_25clip`) | B1K7'deki "pompalı mermisi"ne benzeyen mermi | Sprite 442 |
+| 55 | `SpawnStatic` (`bo_crown`) | B1K7'deki pompalı mermileri. Orijinalde taç; artık puan değil mermi veriyor | Sprite 34 (4 kırmızı fişek), GetBonus'ta GiveAmmo |
+| 78 | `SpawnStatic` (`bo_25clip`) | Yeşil mermi kasası, mermi veriyor | Sprite 442 |
+| 56 | `SpawnStatic` (`bo_fullheal`) | **Mayın.** Orijinalde ekstra can. Sprite 2 piksellik gri nokta. Değince `US_RndT()/4` (0–63) hasar; B5K9 ve B6K9'da (motosiklet) ek olarak `US_RndT()*5`, yani neredeyse kesin ölüm | Sprite 35, GetBonus bx=17. B1K9'da 7 adet, Ediz orada gördü |
+| 57 | `SpawnStatic` (`bo_plama`) | Yeşil birikinti, değince hasar veriyor (asit) | GetBonus bx=1: TakeDamage |
 | 85 | `SpawnStatic` (`bo_key3`) | 3. anahtar (kesinleşti) | Sprite 449 bir anahtar |
 | 41 | `SpawnStatic` (`bo_question`) | Taş kapak/kuyu görünümlü nesne. Merdivenin çıkış noktası olabilir | Sprite 20 |
 
-**Açık soru:** Mayınlar. Mutant slotundaki 188-194 numaralı sprite'lar kubbe ve patlama görüntüsünde. Mayın bunlar olabilir.
+**Merdiven ve kapak:** GetBonus'ta hem `bo_drabina` (merdiven) hem `bo_question` (kapak) ekranı karartıp (`VL_FadeOut`/`VL_FadeIn`) oyuncuyu taşıyor. Yani ışınlanma iki yönlü: merdivenden aşağı, kapaktan yukarı.
+
+**Mutant slotundaki 188-194:** kubbe ve patlama kareleri. Mayın değil; ne oldukları henüz belli değil.
 
 **Çift chaingun:** Yeni silah sprite'ı yok. `DrawPlayerWeapon`'a eklenen 24 satır chaingun'u iki kere çiziyor olmalı.
