@@ -1371,6 +1371,9 @@ void DoJukebox(void)
 static void InitGame()
 {
     int c;
+#ifdef NET_TEST
+    NetTest::Init ();
+#endif
 #ifdef WELT
     WeltPatchStates ();     // Kuki's enemy states and hit points
 #endif

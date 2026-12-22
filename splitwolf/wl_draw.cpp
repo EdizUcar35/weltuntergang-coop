@@ -1589,6 +1589,15 @@ void DrawDamageFlash (void)
 
 void CalcTics (void)
 {
+#ifdef NET_TEST
+    // lockstep/test: every loop step is exactly the same length, also in
+    // Died(), the victory spin and other loops that time themselves
+    if (NetTest::Active ())
+    {
+        NetTest::FixedTics ();
+        return;
+    }
+#endif
 //
 // calculate tics since last refresh for adaptive timing
 //

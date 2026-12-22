@@ -51,6 +51,7 @@ Co-op additions that Kuki's single-player mod did not need:
 
 Full instructions: [docs/INSTALL.md](docs/INSTALL.md).
 How the port works and how to change it: [docs/MODDING.md](docs/MODDING.md).
+Online play over the internet is being built: [docs/NETPLAY.md](docs/NETPLAY.md).
 
 ## Repository layout
 

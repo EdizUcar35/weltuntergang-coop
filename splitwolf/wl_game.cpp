@@ -4,6 +4,8 @@
 #include <math.h>
 #include <SDL_mixer.h>
 #include "wl_def.h"
+
+unsigned lwSpawnSeed = 0;   // netplay: shared seed for SplitWolf's random spawns
 #pragma hdrstop
 
 /*
@@ -773,7 +775,11 @@ void SetupGameLevel (void)
         killerobj = NULL;
     }
 
+#ifdef NET_TEST
+    if (demoplayback || demorecord || NetTest::Active ())
+#else
     if (demoplayback || demorecord)
+#endif
         US_InitRndT (false);
     else
         US_InitRndT (true);

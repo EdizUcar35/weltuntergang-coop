@@ -554,6 +554,14 @@ void PollControls (void)
 
     IN_ProcessEvents();
 
+#ifdef NET_TEST
+    if (NetTest::Active ())         // fixed tics, inputs from file/generator
+    {
+        NetTest::PollControls ();
+        return;
+    }
+#endif
+
     //
     // get timing info for last frame
     //
@@ -1782,6 +1790,11 @@ void PlayLoop (void)
             VW_FadeIn ();
 
         CheckKeys ();
+
+#ifdef NET_TEST
+        if (NetTest::Active ())
+            NetTest::EndFrame ();
+#endif
 
 //
 // debug aids

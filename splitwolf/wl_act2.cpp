@@ -6037,6 +6037,9 @@ namespace Tank
 
     bool canSpawn(void)
     {
+#ifdef WELT
+        return false;   // SplitWolf extra, not part of Kuki's mod
+#endif
         return LWMP_NUM_PLAYERS >= 2 &&
             !InstagibMode::enabled() && !DefuseMode::enabled() &&
             !VampireMode::enabled() && !CtfMode::enabled() &&
@@ -6301,6 +6304,9 @@ namespace Mg42
 
     bool canSpawn(void)
     {
+#ifdef WELT
+        return false;   // SplitWolf extra, not part of Kuki's mod
+#endif
         return LWMP_NUM_PLAYERS >= 2 &&
             !InstagibMode::enabled() && !DefuseMode::enabled() &&
             !VampireMode::enabled() && !CtfMode::enabled() &&
@@ -6568,7 +6574,11 @@ namespace SpawnSpecialObjects
             }
         }
 
-        std::srand(unsigned(std::time(0)));
+        // Netplay: every machine must place the special items in the same
+        // spots, so the shuffle seed comes from lwSpawnSeed (set by the
+        // host / test harness) instead of the clock.
+        std::srand(lwSpawnSeed ? lwSpawnSeed + gamestate.mapon * 7919u +
+            gamestate.episode : unsigned(std::time(0)));
         std::random_shuffle(areas.begin(), areas.end(), genRandom);
 
         if (HarvesterMode::enabled() || ZombieHarvesterMode::enabled())

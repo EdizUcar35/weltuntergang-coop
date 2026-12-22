@@ -1598,6 +1598,19 @@ int CalcRotate(objtype *ob);
 
 extern int weaponscale[NUMWEAPONSEXTRA];
 
+extern  unsigned lwSpawnSeed;  // 0 = clock (local play)
+
+#ifdef NET_TEST
+namespace NetTest          // lw_nettest.cpp: determinism test harness
+{
+    void Init (void);
+    bool Active (void);
+    void PollControls (void);
+    void EndFrame (void);
+    void FixedTics (void);
+}
+#endif
+
 #ifdef WELT
 #define WELT_MAXAMMO    150     // Kuki: bullets go up to 150
 #define WELT_MAXSHELLS  50
