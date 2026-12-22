@@ -546,6 +546,58 @@ void PollJoystickMove (void)
 ===================
 */
 
+byte LWMP_DECL(weltslotkeys);
+
+#include "lw_netcmd.h"
+
+NetCmd NetCmd_Capture (void)
+{
+    NetCmd cmd;
+    cmd.turn = (int16_t) controlx_mp;
+    cmd.move = (int16_t) controly_mp;
+    cmd.buttons = 0;
+    for (int i = 0; i < NUMBUTTONS; i++)
+    {
+        if (buttonstate_mp[i])
+            cmd.buttons |= 1u << i;
+    }
+    if (weltslotkeys_mp & 1)
+        cmd.buttons |= NETCMD_WELTSLOT5;
+    if (weltslotkeys_mp & 2)
+        cmd.buttons |= NETCMD_WELTSLOT6;
+    return cmd;
+}
+
+// buttonheld must already hold the previous frame's buttonstate
+void NetCmd_Apply (const NetCmd &cmd)
+{
+    for (int i = 0; i < NUMBUTTONS; i++)
+        buttonstate_mp[i] = (cmd.buttons >> i) & 1;
+    weltslotkeys_mp = ((cmd.buttons & NETCMD_WELTSLOT5) ? 1 : 0) |
+        ((cmd.buttons & NETCMD_WELTSLOT6) ? 2 : 0);
+    controlx_mp = cmd.turn;
+    controly_mp = cmd.move;
+}
+
+void NetCmd_Pack (const NetCmd &cmd, uint8_t out[NETCMD_BYTES])
+{
+    out[0] = (uint8_t) cmd.turn;
+    out[1] = (uint8_t) ((uint16_t) cmd.turn >> 8);
+    out[2] = (uint8_t) cmd.move;
+    out[3] = (uint8_t) ((uint16_t) cmd.move >> 8);
+    for (int i = 0; i < 4; i++)
+        out[4 + i] = (uint8_t) (cmd.buttons >> (8 * i));
+}
+
+NetCmd NetCmd_Unpack (const uint8_t in[NETCMD_BYTES])
+{
+    NetCmd cmd;
+    cmd.turn = (int16_t) (in[0] | (in[1] << 8));
+    cmd.move = (int16_t) (in[2] | (in[3] << 8));
+    cmd.buttons = in[4] | (in[5] << 8) | (in[6] << 16) | ((uint32_t) in[7] << 24);
+    return cmd;
+}
+
 void PollControls (void)
 {
     int max, min, i;
@@ -633,6 +685,13 @@ void PollControls (void)
     for (LWMP_REPEAT(c))
     {
         PollKeyboardButtons ();
+#ifdef WELT
+        // Kuki's weapon slots 5 and 6, for the player whose 1-4 are the
+        // number keys (read here so they travel in the net command)
+        weltslotkeys_mp = 0;
+        if (buttonscan_mp[bt_readyknife] == sc_1)
+            weltslotkeys_mp = (Keyboard[sc_5] ? 1 : 0) | (Keyboard[sc_6] ? 2 : 0);
+#endif
     }
 
     if (mouseenabled && IN_IsInputGrabbed())

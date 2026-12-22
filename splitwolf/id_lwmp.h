@@ -62,6 +62,7 @@ do { \
 #define joyadjustment_mp LWMP_VAR(joyadjustment)
 #define lives_mp LWMP_VAR(lives)
 #define health_mp LWMP_VAR(health)
+#define weltslotkeys_mp LWMP_VAR(weltslotkeys)
 #ifdef WELT
 #define armor_mp LWMP_VAR(armor)
 #define superammo_mp LWMP_VAR(superammo)
@@ -185,6 +186,7 @@ bool LWMP_Repeat(int cmd, int *count, bool doMax);
 bool LWMP_Repeat_Once(int cmd, int *count, int onceIndex);
 
 bool LWMP_NonSplit(int cmd, int *count, bool override);
+bool LWMP_IsNonSplit(void);     // a full-screen (menu, intermission) draw is active
 
 int LWMP_GetNumPlayers(void);
 

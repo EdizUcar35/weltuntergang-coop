@@ -2973,14 +2973,12 @@ namespace Player
                 if (buttonstate_mp[bt_readyknife + i] && weltSlotAvailable(i))
                     newSlot = i;
             }
-            // keys 5 and 6 go to the player whose 1-4 are the number keys
-            if (buttonscan_mp[bt_readyknife] == sc_1)
-            {
-                if (Keyboard[sc_5] && weltSlotAvailable(4))
-                    newSlot = 4;
-                if (Keyboard[sc_6] && weltSlotAvailable(5))
-                    newSlot = 5;
-            }
+            // keys 5 and 6 (polled into weltslotkeys by PollControls, so
+            // they also arrive from a remote player in netplay)
+            if ((weltslotkeys_mp & 1) && weltSlotAvailable(4))
+                newSlot = 4;
+            if ((weltslotkeys_mp & 2) && weltSlotAvailable(5))
+                newSlot = 5;
         }
 
         if (newSlot == -1 || newSlot == cur)

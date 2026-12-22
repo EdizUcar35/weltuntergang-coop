@@ -2132,6 +2132,13 @@ void CheckParameters(int argc, char *argv[])
                 }
             }
         }
+        else IFARG("--netview")      // show only this player's view (netplay test)
+        {
+            if(++i >= argc)
+                hasError = true;
+            else
+                lwNetView = atoi(argv[i]) - 1;
+        }
         else IFARG("--splitlayout")
         {
             if(++i >= argc)

@@ -18,6 +18,7 @@
 // Only compiled with -DNET_TEST (Linux test build).
 
 #include "wl_def.h"
+#include "lw_netcmd.h"
 
 #ifdef NET_TEST
 
@@ -140,35 +141,34 @@ namespace NetTest
 
         for (LWMP_REPEAT(c))
         {
-            Cmd cmd;
+            uint8_t b[NETCMD_BYTES];
+            NetCmd cmd;
             if (mode == record)
             {
-                cmd = MonkeyCmd (LWMP_GetInstance ());
-                uint8_t b[6] = { (uint8_t) cmd.turn, (uint8_t) cmd.move,
-                    (uint8_t) cmd.buttons, (uint8_t) (cmd.buttons >> 8),
-                    (uint8_t) (cmd.buttons >> 16), (uint8_t) (cmd.buttons >> 24) };
-                fwrite (b, 6, 1, inFile);
+                Cmd m = MonkeyCmd (LWMP_GetInstance ());
+                cmd.turn = (int16_t) (m.turn * tics);
+                cmd.move = (int16_t) (m.move * tics);
+                cmd.buttons = m.buttons;
+                if (monkeyRand () % 97 == 0)        // now and then keys 5/6
+                    cmd.buttons |= (monkeyRand () & 1) ? NETCMD_WELTSLOT5 :
+                        NETCMD_WELTSLOT6;
+                NetCmd_Pack (cmd, b);
+                fwrite (b, NETCMD_BYTES, 1, inFile);
             }
             else
             {
-                uint8_t b[6];
-                if (fread (b, 6, 1, inFile) != 1)
+                if (fread (b, NETCMD_BYTES, 1, inFile) != 1)
                 {
                     fprintf (stderr, "NETT: input file ended at frame %d\n", frame);
                     exit (3);
                 }
-                cmd.turn = (int8_t) b[0];
-                cmd.move = (int8_t) b[1];
-                cmd.buttons = b[2] | (b[3] << 8) | (b[4] << 16) | ((uint32_t) b[5] << 24);
+                cmd = NetCmd_Unpack (b);
             }
+            // the pause/menu buttons would leave the play loop
+            cmd.buttons &= ~((1u << bt_esc) | (1u << bt_pause));
 
             memcpy (buttonheld_mp, buttonstate_mp, sizeof (buttonstate_mp));
-            for (i = 0; i < NUMBUTTONS; i++)
-                buttonstate_mp[i] = (cmd.buttons >> i) & 1;
-            // the pause/menu buttons would leave the play loop
-            buttonstate_mp[bt_esc] = buttonstate_mp[bt_pause] = 0;
-            controlx_mp = cmd.turn * tics;
-            controly_mp = cmd.move * tics;
+            NetCmd_Apply (cmd);
         }
     }
 

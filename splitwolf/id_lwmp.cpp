@@ -3041,6 +3041,11 @@ void LWMP_SetNumPlayers(int numPlayers)
     lwmp.numPlayers = numPlayers;
 }
 
+bool LWMP_IsNonSplit(void)
+{
+    return lwmp.nonSplit > 0;
+}
+
 int LWMP_GetPhysicalScreenWidth(void)
 {
     return lwmp.resWidth;

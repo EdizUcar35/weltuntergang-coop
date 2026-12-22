@@ -286,6 +286,26 @@ void VL_GetColor	(int color, int *red, int *green, int *blue)
  =================
  */
 
+// Netplay: every machine renders all players' views at the same internal
+// size (game logic such as hitscan and pickups depends on the rendered view),
+// but shows only its own player's part of the screen, scaled to the window.
+// -1 = show the whole screen (local split screen).
+int lwNetView = -1;
+
+static bool NetViewRect (SDL_Rect *r)
+{
+    if (lwNetView < 0 || lwNetView >= LWMP_NUM_PLAYERS || LWMP_IsNonSplit ())
+        return false;
+    const int saved = LWMP_GetInstance ();
+    LWMP_SetInstance (lwNetView);
+    r->x = LWMP_GetVirtualScreenX ();
+    r->y = LWMP_GetVirtualScreenY ();
+    r->w = LWMP_GetVirtualScreenWidth ();
+    r->h = LWMP_GetVirtualScreenHeight ();
+    LWMP_SetInstance (saved);
+    return r->w > 0 && r->h > 0;
+}
+
 // IOANCH: major thanks to http://sandervanderburg.blogspot.ro/2014/05/rendering-8-bit-palettized-surfaces-in.html
 void VL_Flip()
 {
@@ -298,7 +318,21 @@ void VL_Flip()
 
     SDL_UnlockTexture(texture);
 
-    SDL_RenderCopy(renderer, texture, NULL, NULL);
+    SDL_Rect netRect;
+    if (NetViewRect (&netRect))
+    {
+        static bool resized = false;
+        if (!resized)       // window = one player's part of the screen
+        {
+            SDL_SetWindowSize (window, netRect.w, netRect.h);
+            SDL_RenderSetLogicalSize (renderer, netRect.w, netRect.h);
+            resized = true;
+        }
+        SDL_RenderClear (renderer);
+        SDL_RenderCopy (renderer, texture, &netRect, NULL);
+    }
+    else
+        SDL_RenderCopy(renderer, texture, NULL, NULL);
     SDL_RenderPresent(renderer);
 
 #ifdef WELT_TEST
@@ -311,7 +345,19 @@ void VL_Flip()
         ++flips;
         if (shot && ((n && flips >= atoi(n)) || (ms && (int)SDL_GetTicks() >= atoi(ms))))
         {
-            SDL_SaveBMP(screen, shot);
+            SDL_Rect nr;
+            if (NetViewRect (&nr))      // save what the window shows
+            {
+                SDL_Surface *part = SDL_CreateRGBSurfaceWithFormat (0, nr.w,
+                    nr.h, screen->format->BitsPerPixel, screen->format->format);
+                if (part->format->palette && screen->format->palette)
+                    SDL_SetPaletteColors (part->format->palette,
+                        screen->format->palette->colors, 0, 256);
+                SDL_BlitSurface (screen, &nr, part, NULL);
+                SDL_SaveBMP (part, shot);
+            }
+            else
+                SDL_SaveBMP(screen, shot);
             printf("WELT_TEST: saved %s after %d frames\n", shot, flips);
             fflush(stdout);
             exit(0);
