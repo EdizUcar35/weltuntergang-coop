@@ -70,8 +70,8 @@ and exported here, so both stay in sync.
 
 This project was developed with AI assistance. Ediz Uçar directed it and
 tested the builds; the code, tools and documentation were written with Claude
-(Anthropic) as the coding assistant; commits authored "Claude" are
-AI-written. Expect rough edges and please open an issue if you find one.
+(Anthropic) as the coding assistant; commits authored or co-authored by
+"Claude" contain AI-written code. Expect rough edges and please open an issue if you find one.
 
 ## Legal
 
