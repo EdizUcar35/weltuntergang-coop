@@ -149,9 +149,11 @@ namespace NetTest
                 cmd.turn = (int16_t) (m.turn * tics);
                 cmd.move = (int16_t) (m.move * tics);
                 cmd.buttons = m.buttons;
+#ifdef WELT
                 if (monkeyRand () % 97 == 0)        // now and then keys 5/6
                     cmd.buttons |= (monkeyRand () & 1) ? NETCMD_WELTSLOT5 :
                         NETCMD_WELTSLOT6;
+#endif
                 NetCmd_Pack (cmd, b);
                 fwrite (b, NETCMD_BYTES, 1, inFile);
             }

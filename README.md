@@ -14,6 +14,16 @@ gameplay change on top of SplitWolf. See
 **This repository contains no game or mod data.** You need your own copy of
 Wolfenstein 3D and the original Project: Weltuntergang release.
 
+Want plain Wolfenstein 3D / Spear of Destiny co-op without the mod? Use
+[EdizUcar35/wolf3d-online-coop](https://github.com/EdizUcar35/wolf3d-online-coop):
+the same engine with every Weltuntergang change removed.
+
+| You want | Use |
+|---|---|
+| Weltuntergang, split-screen on one PC | this repository (works now) |
+| Weltuntergang over the internet, two PCs | this repository (netplay in development, same exe) |
+| Wolfenstein 3D / Spear of Destiny co-op, split-screen or internet | [wolf3d-online-coop](https://github.com/EdizUcar35/wolf3d-online-coop) |
+
 ## Status
 
 Levels are named E*n*F*m* = episode *n*, floor *m* (E6F10 is the sixth
@@ -58,7 +68,7 @@ Online play over the internet is being built: [docs/NETPLAY.md](docs/NETPLAY.md)
 | Path | What it is |
 |---|---|
 | `splitwolf/` | SplitWolf source with the port. All port code is under `#ifdef WELT` |
-| `tools/` | Reverse-engineering and build tools (Python, bash) |
+| `tools/` | Reverse-engineering and build tools (Python, bash); `export-vanilla.sh` generates wolf3d-online-coop |
 | `data/` | Analysis output: changed-function list, Kuki's state tables |
 | `docs/` | Install guide, modding guide, reverse-engineering notes |
 

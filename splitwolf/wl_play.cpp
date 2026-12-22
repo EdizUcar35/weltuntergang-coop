@@ -546,7 +546,9 @@ void PollJoystickMove (void)
 ===================
 */
 
+#ifdef WELT
 byte LWMP_DECL(weltslotkeys);
+#endif
 
 #include "lw_netcmd.h"
 
@@ -561,10 +563,12 @@ NetCmd NetCmd_Capture (void)
         if (buttonstate_mp[i])
             cmd.buttons |= 1u << i;
     }
+#ifdef WELT
     if (weltslotkeys_mp & 1)
         cmd.buttons |= NETCMD_WELTSLOT5;
     if (weltslotkeys_mp & 2)
         cmd.buttons |= NETCMD_WELTSLOT6;
+#endif
     return cmd;
 }
 
@@ -573,8 +577,10 @@ void NetCmd_Apply (const NetCmd &cmd)
 {
     for (int i = 0; i < NUMBUTTONS; i++)
         buttonstate_mp[i] = (cmd.buttons >> i) & 1;
+#ifdef WELT
     weltslotkeys_mp = ((cmd.buttons & NETCMD_WELTSLOT5) ? 1 : 0) |
         ((cmd.buttons & NETCMD_WELTSLOT6) ? 2 : 0);
+#endif
     controlx_mp = cmd.turn;
     controly_mp = cmd.move;
 }

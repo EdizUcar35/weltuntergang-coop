@@ -62,8 +62,8 @@ do { \
 #define joyadjustment_mp LWMP_VAR(joyadjustment)
 #define lives_mp LWMP_VAR(lives)
 #define health_mp LWMP_VAR(health)
-#define weltslotkeys_mp LWMP_VAR(weltslotkeys)
 #ifdef WELT
+#define weltslotkeys_mp LWMP_VAR(weltslotkeys)
 #define armor_mp LWMP_VAR(armor)
 #define superammo_mp LWMP_VAR(superammo)
 #define gotdcg_mp LWMP_VAR(gotdcg)

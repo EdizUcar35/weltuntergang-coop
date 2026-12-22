@@ -2,8 +2,11 @@
 
 Goal: two (later more) players on different PCs and different networks, each
 with their own full screen, playing the same SplitWolf game in sync. No
-Hamachi / ZeroTier needed. Everything here also works for Weltuntergang,
-because the port is plain SplitWolf plus `#ifdef WELT` blocks.
+Hamachi / ZeroTier needed. The same code serves both repositories:
+[wolf3d-online-coop](https://github.com/EdizUcar35/wolf3d-online-coop)
+(Wolfenstein 3D, Spear of Destiny) and
+[weltuntergang-coop](https://github.com/EdizUcar35/weltuntergang-coop)
+(the Project: Weltuntergang port, whose extras sit in `#ifdef WELT` blocks).
 
 ## Model: deterministic lockstep
 
@@ -44,8 +47,8 @@ per-player input and state (`_mp` variables).
 Linux test build only (`-DNET_TEST`):
 
 ```bash
-NETT_MODE=record NETT_FILE=in.bin NETT_HASH=a.txt NETT_FRAMES=8000 welt-test --tedlevel 0 ...
-NETT_MODE=replay NETT_FILE=in.bin NETT_HASH=b.txt NETT_FRAMES=8000 welt-test --tedlevel 0 ...
+NETT_MODE=record NETT_FILE=in.bin NETT_HASH=a.txt NETT_FRAMES=8000 ./test-build --tedlevel 0 ...
+NETT_MODE=replay NETT_FILE=in.bin NETT_HASH=b.txt NETT_FRAMES=8000 ./test-build --tedlevel 0 ...
 cmp a.txt b.txt
 ```
 
@@ -64,8 +67,8 @@ Found and fixed so far:
   In lockstep `CalcTics` returns a fixed step.
 
 Result: same inputs + same settings → identical hashes on every test level
-(E1F1, E1F9, E3F1, E4F4, E5F5, E6F10; up to 8000 frames, deaths and respawns
-included).
+(Weltuntergang E1F1, E1F9, E3F1, E4F4, E5F5, E6F10 and Wolfenstein 3D levels;
+up to 8000 frames, deaths and respawns included).
 
 - **Game logic depends on the rendered view.** Hitscan (`GunAttack` uses
   `visflags`) and pickups (`GetBonus` runs from the renderer) depend on view
@@ -74,7 +77,7 @@ included).
   two players `--splitlayout 2x1 --res 1280 400`, i.e. 640x400 per player)
   and the window shows only its own player. Test: recording with
   `--netview 1` and replaying with `--netview 2` gives identical hashes.
-- **Weltuntergang keys 5/6 read the keyboard inside the game logic.** They
+- **Weltuntergang only: keys 5/6 read the keyboard inside the game logic.** They
   are now polled with the other inputs (`weltslotkeys`) and carried in the
   net command. New buttons could not be added to the button list because
   the config file stores it with a fixed size.

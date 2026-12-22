@@ -626,7 +626,7 @@ void HitVertDoor (void)
             doorpage = DOORWALL+7;
             break;
         case dr_elevator:
-            doorpage = DOORWALL+5;      // Kuki: same page both sides
+            doorpage = DOORWALL+5;
             break;
 #ifdef WELT
         case dr_welt6:

@@ -1438,7 +1438,9 @@ extern  int         LWMP_DECL(controlx),LWMP_DECL(controly);
 extern  boolean     LWMP_DECL(buttonstate)[NUMBUTTONS];
 extern  objtype     objlist[MAXACTORS];
 extern  boolean     LWMP_DECL(buttonheld)[NUMBUTTONS];
-extern  byte        LWMP_DECL(weltslotkeys);   // bit0 = key 5, bit1 = key 6 (Weltuntergang)
+#ifdef WELT
+extern  byte        LWMP_DECL(weltslotkeys);   // bit0 = key 5, bit1 = key 6
+#endif
 extern  exit_t      playstate;
 extern  int         levelcompletedby;
 extern  boolean     LWMP_DECL(madenoise);
@@ -1600,7 +1602,7 @@ int CalcRotate(objtype *ob);
 extern int weaponscale[NUMWEAPONSEXTRA];
 
 extern  unsigned lwSpawnSeed;
-extern  int lwNetView;           // netplay: local player shown, -1 = all  // 0 = clock (local play)
+extern  int lwNetView;           // netplay: local player shown, -1 = all
 
 #ifdef NET_TEST
 namespace NetTest          // lw_nettest.cpp: determinism test harness

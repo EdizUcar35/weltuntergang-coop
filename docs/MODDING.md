@@ -105,3 +105,21 @@ over `--tedlevel 0..59` with `WELT_FRAMES=500`; every run must save a frame.
   steering indicator (sprites 193/194 lean left/right, sprite 1 straight).
   Mines on these levels add `US_RndT()*5` damage; flames do ×10 on E5F9.
 - Kuki's intermission/victory text changes (`LevelCompleted`, `Victory`).
+
+## Keeping wolf3d-online-coop in sync
+
+The plain Wolfenstein 3D repository
+([wolf3d-online-coop](https://github.com/EdizUcar35/wolf3d-online-coop)) is
+generated from this one, so engine and netplay work is done here once:
+
+```bash
+tools/export-vanilla.sh ../wolf3d-online-coop   # needs unifdef
+```
+
+The script copies `splitwolf/`, removes every `#ifdef WELT` block with
+unifdef, drops `welt_art.h` / `welt_states.inc`, renames the test hooks
+(`WELT_TEST` → `SW_TEST`, `WELT_SHOT` → `SW_SHOT` …), copies the build
+scripts with Wolfenstein 3D as default variant and takes README, INSTALL and
+the start scripts from `tools/vanilla/`. It stops if any Weltuntergang
+reference is left. Rule for new code: anything only the mod needs goes under
+`#ifdef WELT`.

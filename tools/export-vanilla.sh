@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Generate the plain SplitWolf co-op tree (repository wolf3d-online-coop)
+# from this repository: every Weltuntergang block is removed with unifdef,
+# Weltuntergang-only files, reverse-engineering tools and data are left out.
+#
+# Usage: tools/export-vanilla.sh /path/to/wolf3d-online-coop
+# Needs: unifdef (https://dotat.at/prog/unifdef/)
+#
+# The destination keeps its .git folder; everything else in it is replaced.
+set -euo pipefail
+SRC=$(cd "$(dirname "$0")/.." && pwd)
+DEST=${1:?usage: export-vanilla.sh DEST}
+command -v unifdef >/dev/null || { echo "unifdef not found"; exit 1; }
+mkdir -p "$DEST"
+
+# clean destination except .git
+find "$DEST" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+
+# engine source without Weltuntergang-only files
+cp -a "$SRC/splitwolf" "$DEST/splitwolf"
+rm -f "$DEST/splitwolf/welt_art.h" "$DEST/splitwolf/welt_states.inc"
+
+# strip #ifdef WELT blocks (unifdef exit: 0 unchanged, 1 changed, 2 error)
+find "$DEST/splitwolf" -type f \( -name '*.cpp' -o -name '*.h' -o -name '*.inc' -o -name '*.c' \) -print0 |
+while IFS= read -r -d '' f; do
+  set +e; unifdef -UWELT -UVERSION_WELT -m "$f"; rc=$?; set -e
+  [ $rc -le 1 ] || { echo "unifdef failed on $f"; exit 1; }
+done
+
+# test hooks get a neutral name in the vanilla tree
+grep -rlZ 'WELT' "$DEST/splitwolf" | xargs -0 -r sed -i \
+  -e 's/WELT_TEST/SW_TEST/g' -e 's/getenv("WELT_/getenv("SW_/g' -e 's/WELT_\(KEYS\|SHOT\|POS\|GIVE\)/SW_\1/g' \
+  -e 's/ || defined(WELT)//'
+if grep -rn 'WELT\|welt' "$DEST/splitwolf" --include='*.cpp' --include='*.h' --include='*.inc'; then
+  echo "Weltuntergang references left (see above)"; exit 1
+fi
+
+# build scripts: default variant Wolf3D, neutral test define
+mkdir -p "$DEST/tools" "$DEST/docs"
+for s in build-win.sh build-linux-test.sh; do
+  sed -e 's/VARIANT=${1:-VERSION_WELT}/VARIANT=${1:-VERSION_WOLF3D}/' \
+      -e 's/OUT=${2:-splitwolf-welt}/OUT=${2:-splitwolf-wolf3d}/' \
+      -e 's/OUT=${2:-welt-test}/OUT=${2:-w3d-test}/' \
+      -e 's/-DWELT_TEST/-DSW_TEST/' \
+      -e 's#tools/build-win.sh VERSION_WELT splitwolf-welt#tools/build-win.sh VERSION_WOLF3D splitwolf-wolf3d#' \
+      "$SRC/tools/$s" > "$DEST/tools/$s"
+  chmod +x "$DEST/tools/$s"
+done
+
+# docs and repo files
+cp "$SRC/docs/NETPLAY.md" "$DEST/docs/NETPLAY.md"
+cp "$SRC/tools/vanilla/README.md" "$DEST/README.md"
+cp "$SRC/tools/vanilla/INSTALL.md" "$DEST/docs/INSTALL.md"
+mkdir -p "$DEST/play" && cp "$SRC/tools/vanilla/play/"*.bat "$DEST/play/"
+cp "$SRC/.gitignore" "$DEST/.gitignore"
+echo "exported to $DEST ($(git -C "$SRC" rev-parse --short HEAD))"

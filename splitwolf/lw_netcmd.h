@@ -19,8 +19,10 @@
 #define LW_NETCMD_H
 
 #define NETCMD_BYTES        8
-#define NETCMD_WELTSLOT5    (1u << 24)
+#ifdef WELT
+#define NETCMD_WELTSLOT5    (1u << 24)       // Weltuntergang weapon keys 5/6
 #define NETCMD_WELTSLOT6    (1u << 25)
+#endif
 
 struct NetCmd
 {
