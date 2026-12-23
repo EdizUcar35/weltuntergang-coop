@@ -594,6 +594,15 @@ US_ControlPanelNonSplit (ScanCode scancode)
                 break;
 
             case -1:
+                if (Net::Active ())     // netplay: ESC goes back to the game
+                {
+                    StartGame = 1;
+                    VL_FadeOut (0, 255, 0, 0, 0, 10, NULL);
+                    break;
+                }
+                CP_Quit (0);
+                break;
+
             case quit:
                 CP_Quit (0);
                 break;
@@ -739,6 +748,7 @@ DrawMainMenu (void)
         MainMenu[backtodemo].active = 1;
     }
 
+    Net::RestrictMenu ();
     DrawMenu (&MainItems, &MainMenu[0]);
     DrawVersion();
     VW_UpdateScreen ();
@@ -4077,7 +4087,9 @@ CP_Quit (int)
 #ifdef SPANISH
     if (Confirm (ENDGAMESTR))
 #else
-    if (Confirm (endStrings[US_RndT () & 0x7 + (US_RndT () & 1)]))
+    // netplay: the shared random numbers must not move in a local menu
+    if (Confirm (endStrings[Net::Active () ? (rand () & 7) :
+        (US_RndT () & 0x7 + (US_RndT () & 1))]))
 #endif
 
 #endif
@@ -4284,6 +4296,7 @@ SetupControlPanel (void)
         CA_LoadAllSounds ();
     else
         MainMenu[savegame].active = 1;
+    Net::RestrictMenu ();
 
     //
     // CENTER MOUSE

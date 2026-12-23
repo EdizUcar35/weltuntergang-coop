@@ -493,8 +493,9 @@ void UpdateFace (void)
 #ifdef WELT
     WeltCheckTimeLimit ();
 #endif
-    // don't make demo depend on sound playback
-    if(demoplayback || demorecord)
+    // don't make demo (or netplay: sound differs per machine, and the
+    // face change below uses the shared random numbers) depend on sound
+    if(demoplayback || demorecord || Net::Active())
     {
         if(facetimes_mp > 0)
         {
