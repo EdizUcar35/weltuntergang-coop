@@ -1597,7 +1597,8 @@ void Quit (const char *errorStr, ...)
 #ifdef NOTYET
     byte *screen;
 #endif
-    char error[256];
+    char error[512];
+    Net::Shutdown ();           // tell the other player (no-op offline)
     if(errorStr != NULL)
     {
         va_list vlist;
@@ -1732,6 +1733,10 @@ static void DemoLoop(void)
     int c;
     int LastDemo = 0;
 
+    // netplay: connect first, the host's settings decide the level
+    if (Net::Enabled ())
+        Net::Connect ();
+
     //
     // check for launch from ted
     //
@@ -1750,6 +1755,7 @@ static void DemoLoop(void)
         #endif
 
         GameLoop();
+        Net::Shutdown ();
         Quit (NULL);
     }
 
@@ -1921,7 +1927,9 @@ void CheckParameters(int argc, char *argv[])
     for(int i = 1; i < argc; i++)
     {
         char *arg = argv[i];
-        IFARG("--goobers")
+        if (Net::ParseArg (argc, argv, i, hasError))
+            ;
+        else IFARG("--goobers")
             param_debugmode = true;
 #ifdef WELT
         else IFARG("--kuki")        // Weltuntergang's own debug switch
@@ -2299,6 +2307,8 @@ void CheckParameters(int argc, char *argv[])
 
     if(sampleRateGiven && !audioBufferGiven)
         param_audiobuffer = 2048 / (44100 / param_samplerate);
+
+    Net::ForceLayout ();        // netplay: same layout on both machines
 }
 
 /*
@@ -2315,6 +2325,7 @@ int main (int argc, char *argv[])
     DC_Init();
 #else
     CheckParameters(argc, argv);
+    Net::RunCodeMode ();        // only with --netcode (exits)
 #endif
 
     CheckForEpisodes();
