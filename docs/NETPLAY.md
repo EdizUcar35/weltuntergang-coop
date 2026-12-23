@@ -141,13 +141,18 @@ session; F10 leaves. Options: `--netport N` (own UDP port, default 41500),
 
 ## Co-op rules, map and saves (both repositories)
 
-- Lives: 3 per player (no more infinite lives in co-op). A player who dies
-  with none left ends the level for everybody: it restarts, lives back to 3.
+- Lives: one counter for the whole team, 3 to start (1UPs add to it; no
+  more infinite lives in co-op). Whoever dies while it is at 0 ends the
+  level for everybody: it restarts, counter back to 3. (Weltuntergang keeps
+  its own rule: 3 each, game over.)
 - Keys are shared: whoever picks one up, everybody has it; nobody loses
   keys by dying (respawning players keep them).
 - Overlay map (`lw_overlay.cpp`) in the top right of each view: explored
   rooms (SplitWolf's minimap reveal data), players as arrows, keys on the
-  floor, and the other players' health and ammo. Tab toggles it locally.
+  floor, and the other players' health and ammo. Doors are drawn in the
+  colour of the game's door texture, locked doors in their key's colour,
+  the exit (elevator door and switch) green. Tab toggles the map, H shows
+  unpushed secret walls in explored rooms (accessibility). Both local.
 - Damage and pickup flashes only show for your own player in netplay.
 - No vsync in netplay (70 Hz on a 60 Hz screen made both games stutter);
   after a wait for the other player the game carries on instead of running
@@ -161,3 +166,15 @@ session; F10 leaves. Options: `--netport N` (own UDP port, default 41500),
 - Fixed in SplitWolf's loader: with two or more players the first player's
   list link came from the file, so a save loaded in a new run crashed; on
   64-bit builds only one of the two links was skipped for other actors.
+
+## Input delay and mouse
+
+- Before the first frame the host pings the other PC ten times and picks
+  the input delay from the median round trip: (rtt/2 + 12 ms) rounded up to
+  frames, plus one, between 2 and 12 frames. `--netdelay N` on the host
+  overrides it.
+- Mouse look uses SDL's relative mouse mode (raw movement) instead of
+  reading the pointer and warping it back to the middle of the window; the
+  "middle" was wrong whenever the window was not the size of the game
+  screen, which made turning jerky in netplay and full screen. The
+  remainder of the sensitivity division is kept from frame to frame.

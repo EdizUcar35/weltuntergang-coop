@@ -2,6 +2,10 @@
 
 #include <iostream>
 #include "wl_def.h"
+
+#ifndef WELT
+static void TeamLives (int change);     // co-op lives, see GiveExtraMan
+#endif
 #pragma hdrstop
 
 /*
@@ -673,8 +677,12 @@ void TakeDamage (int points, objtype *attacker)
 
             if (!InfiniteLivesMode::enabled())
             {
+#ifndef WELT
+                TeamLives (-1);         // one counter for the team
+#else
                 gamestate.lives_mp--;
                 sb(DrawLives());
+#endif
             }
             if (attacker != NULL && attacker->obclass == needleobj)
             {
@@ -797,8 +805,34 @@ void DrawLives (void)
 ===============
 */
 
+#ifndef WELT
+// Co-op: the lives are one counter for the whole team (every player's
+// lives field holds the same number).
+static void TeamLives (int change)
+{
+    int c;
+    for (LWMP_REPEAT(c))
+    {
+        gamestate.lives_mp += change;
+        if (gamestate.lives_mp > 9)
+            gamestate.lives_mp = 9;
+        if (gamestate.lives_mp < 0)
+            gamestate.lives_mp = 0;
+        sb(DrawLives ());
+    }
+}
+#endif
+
 void GiveExtraMan (void)
 {
+#ifndef WELT
+    if (LWMP_NUM_PLAYERS > 1)
+    {
+        TeamLives (1);
+        SD_PlaySound (BONUS1UPSND);
+        return;
+    }
+#endif
     if (gamestate.lives_mp<9)
         gamestate.lives_mp++;
     sb(DrawLives ());
