@@ -11,10 +11,9 @@ set -euo pipefail
 SRC=$(cd "$(dirname "$0")/.." && pwd)
 DEST=${1:?usage: export-vanilla.sh DEST}
 command -v unifdef >/dev/null || { echo "unifdef not found"; exit 1; }
-mkdir -p "$DEST"
-
-# clean destination except .git
-find "$DEST" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+FINAL="$DEST"
+DEST=$(mktemp -d)
+trap 'rm -rf "$DEST"' EXIT
 
 # engine source without Weltuntergang-only files
 cp -a "$SRC/splitwolf" "$DEST/splitwolf"
@@ -29,7 +28,7 @@ done
 
 # test hooks get a neutral name in the vanilla tree
 grep -rlZ 'WELT' "$DEST/splitwolf" | xargs -0 -r sed -i \
-  -e 's/WELT_TEST/SW_TEST/g' -e 's/getenv("WELT_/getenv("SW_/g' -e 's/WELT_\(KEYS\|SHOT\|POS\|GIVE\)/SW_\1/g' \
+  -e 's/WELT_\([A-Z_]*\)/SW_\1/g' \
   -e 's/ || defined(WELT)//'
 if grep -rn 'WELT\|welt' "$DEST/splitwolf" --include='*.cpp' --include='*.h' --include='*.inc'; then
   echo "Weltuntergang references left (see above)"; exit 1
@@ -54,4 +53,8 @@ cp "$SRC/tools/vanilla/INSTALL.md" "$DEST/docs/INSTALL.md"
 mkdir -p "$DEST/play" && cp "$SRC/tools/vanilla/play/"*.bat "$DEST/play/"
 cp "$SRC/.gitignore" "$DEST/.gitignore"
 cp "$SRC/.gitattributes" "$DEST/.gitattributes"
-echo "exported to $DEST ($(git -C "$SRC" rev-parse --short HEAD))"
+# everything passed: replace the destination's files (keeps its .git)
+mkdir -p "$FINAL"
+find "$FINAL" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+cp -a "$DEST"/. "$FINAL"/
+echo "exported to $FINAL ($(git -C "$SRC" rev-parse --short HEAD))"
