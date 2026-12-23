@@ -1042,17 +1042,12 @@ void GiveAmmo (int ammo_val)
 
 void GiveKey (int key)
 {
-#ifdef WELT
     int c;
     for (LWMP_REPEAT(c))        // co-op: keys are shared by everyone
     {
         gamestate.keys_mp |= (1<<key);
         sb(DrawKeys ());
     }
-#else
-    gamestate.keys_mp |= (1<<key);
-    sb(DrawKeys ());
-#endif
 
     Autoplay_GotKey();
 }
@@ -1067,17 +1062,12 @@ void GiveKey (int key)
 
 void GiveKeys (int keys)
 {
-#ifdef WELT
     int c;
-    for (LWMP_REPEAT(c))
+    for (LWMP_REPEAT(c))        // co-op: keys are shared by everyone
     {
         gamestate.keys_mp |= keys;
         sb(DrawKeys ());
     }
-#else
-    gamestate.keys_mp |= keys;
-    sb(DrawKeys ());
-#endif
 }
 
 
@@ -2284,7 +2274,6 @@ void RespawnPlayer (objtype *ob)
     {
         gamestate.keys_mp = 0;
     }
-#ifdef WELT
     {
         // shared keys: a respawning player gets the team's keys back
         int c, keys = 0;
@@ -2294,7 +2283,6 @@ void RespawnPlayer (objtype *ob)
         }
         gamestate.keys_mp = keys;
     }
-#endif
     gamestate.attackframe_mp = gamestate.attackcount_mp =
         gamestate.attacktics_mp = gamestate.weaponframe_mp = 0;
 #ifdef WELT

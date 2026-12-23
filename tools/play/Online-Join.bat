@@ -6,7 +6,7 @@ echo  Weltuntergang Online Co-op - JOIN (oyuncu 2)
 echo ==================================================
 echo.
 echo Simdi CODE gorunecek: host'a gonder, onunkini buraya yapistir.
-echo Bu pencereyi kapatma. Oyunda: ESC menu (ikiniz de durur), Alt+Enter pencere/tam ekran, F10 cikis
+echo Bu pencereyi kapatma. Oyunda: ESC menu (ikiniz de durur), Tab harita, Alt+Enter pencere/tam ekran, F10 cikis
 splitwolf-welt.exe --join
 if errorlevel 1 (
   echo.
