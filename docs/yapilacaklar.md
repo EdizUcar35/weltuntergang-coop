@@ -91,7 +91,7 @@ gönderecek; gelen hatalar her şeyden önce gelir.
 ## E. Her teslimde yapılacaklar (kontrol listesi)
 
 - [ ] Değişen varyantları derle (4 oyun + launcher + wolfmod + editör).
-- [ ] Linux test: net-pair MATCH (WL6, SoD), ilgili ekran görüntüsü,
+- [ ] Test (CLAUDE.md "Test"): net-pair MATCH (WL6, SoD), ilgili ekran görüntüsü,
       editör `--selftest`, wolfmod örnek import.
 - [ ] Kullanıcının `Wolf3D-Coop\` klasörüne kopyala (önce stage →
       expectedMtimeMs), arkadaş zip'ini güncelle.

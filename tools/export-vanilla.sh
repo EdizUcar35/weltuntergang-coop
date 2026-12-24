@@ -4,13 +4,19 @@
 # Weltuntergang-only files, reverse-engineering tools and data are left out.
 #
 # Usage: tools/export-vanilla.sh /path/to/wolf3d-online-coop
-# Needs: unifdef (https://dotat.at/prog/unifdef/)
+#        tools/export-vanilla.sh --check /path/to/wolf3d-online-coop
+# Uses unifdef (https://dotat.at/prog/unifdef/), or tools/unifdef.py when it is
+# not installed (Windows).
 #
-# The destination keeps its .git folder; everything else in it is replaced.
+# WARNING: the destination keeps its .git folder; everything else in it is
+# DELETED and replaced. --check writes nothing there: it lists what would change.
 set -euo pipefail
 SRC=$(cd "$(dirname "$0")/.." && pwd)
-DEST=${1:?usage: export-vanilla.sh DEST}
-command -v unifdef >/dev/null || { echo "unifdef not found"; exit 1; }
+. "$SRC/tools/env.sh"
+CHECK=
+if [ "${1:-}" = --check ]; then CHECK=1; shift; fi
+DEST=${1:?usage: export-vanilla.sh [--check] DEST}
+if command -v unifdef >/dev/null; then UNIFDEF=(unifdef); else UNIFDEF=("$PY" "$SRC/tools/unifdef.py"); fi
 FINAL="$DEST"
 DEST=$(mktemp -d)
 trap 'rm -rf "$DEST"' EXIT
@@ -20,11 +26,9 @@ cp -a "$SRC/splitwolf" "$DEST/splitwolf"
 rm -f "$DEST/splitwolf/welt_art.h" "$DEST/splitwolf/welt_states.inc"
 
 # strip #ifdef WELT blocks (unifdef exit: 0 unchanged, 1 changed, 2 error)
-find "$DEST/splitwolf" -type f \( -name '*.cpp' -o -name '*.h' -o -name '*.inc' -o -name '*.c' \) -print0 |
-while IFS= read -r -d '' f; do
-  set +e; unifdef -UWELT -UVERSION_WELT -m "$f"; rc=$?; set -e
-  [ $rc -le 1 ] || { echo "unifdef failed on $f"; exit 1; }
-done
+mapfile -d '' -t files < <(find "$DEST/splitwolf" -type f \( -name '*.cpp' -o -name '*.h' -o -name '*.inc' -o -name '*.c' \) -print0)
+set +e; "${UNIFDEF[@]}" -UWELT -UVERSION_WELT -m "${files[@]}"; rc=$?; set -e
+[ $rc -le 1 ] || { echo "unifdef failed"; exit 1; }
 
 # test hooks get a neutral name in the vanilla tree
 grep -rlZ 'WELT' "$DEST/splitwolf" | xargs -0 -r sed -i \
@@ -49,6 +53,7 @@ done
 # launcher (no Weltuntergang entry: that game.ini lives in tools/play/)
 cp -a "$SRC/tools/launcher" "$DEST/tools/launcher"
 cp "$SRC/tools/build-launcher.sh" "$DEST/tools/build-launcher.sh"
+cp "$SRC/tools/env.sh" "$DEST/tools/env.sh"
 # mod and map tools
 cp -a "$SRC/tools/wolfmod" "$DEST/tools/wolfmod"
 cp "$SRC/tools/build-wolfmod.sh" "$DEST/tools/build-wolfmod.sh"
@@ -56,7 +61,7 @@ if git -C "$SRC" ls-files tools/editor | grep -q .; then
   cp -a "$SRC/tools/editor" "$DEST/tools/editor"
   [ -f "$SRC/tools/build-editor.sh" ] && cp "$SRC/tools/build-editor.sh" "$DEST/tools/build-editor.sh"
 fi
-if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh" "$DEST/tools/wolfmod" \
+if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh" "$DEST/tools/env.sh" "$DEST/tools/wolfmod" \
     "$DEST/tools/build-wolfmod.sh" $( [ -d "$DEST/tools/editor" ] && echo "$DEST/tools/editor" ); then
   echo "Weltuntergang references in the launcher or tools (see above)"; exit 1
 fi
@@ -68,6 +73,10 @@ cp "$SRC/tools/vanilla/INSTALL.md" "$DEST/docs/INSTALL.md"
 mkdir -p "$DEST/play" && cp "$SRC/tools/vanilla/play/"*.bat "$DEST/play/"
 cp "$SRC/.gitignore" "$DEST/.gitignore"
 cp "$SRC/.gitattributes" "$DEST/.gitattributes"
+if [ -n "$CHECK" ]; then
+  diff -rq --strip-trailing-cr --exclude=.git "$FINAL" "$DEST" && echo "no changes"
+  exit 0
+fi
 # everything passed: replace the destination's files (keeps its .git)
 mkdir -p "$FINAL"
 find "$FINAL" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +

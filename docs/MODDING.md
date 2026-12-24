@@ -113,7 +113,7 @@ The plain Wolfenstein 3D repository
 generated from this one, so engine and netplay work is done here once:
 
 ```bash
-tools/export-vanilla.sh ../wolf3d-online-coop   # needs unifdef
+tools/export-vanilla.sh ../wolf3d-online-coop   # deletes everything but .git there; --check only lists
 ```
 
 The script copies `splitwolf/`, removes every `#ifdef WELT` block with

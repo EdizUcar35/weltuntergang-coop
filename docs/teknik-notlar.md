@@ -320,9 +320,11 @@ SoD: boss indeksleri 4, 9, 15, 17, 20; gizli 18, 19 [listeyi oyun adlarından
 
 ## 11. Derleme zinciri
 
-- Windows: `python3 -m ziglang c++ -target x86-windows-gnu` (32 bit),
+- Betikler Linux'ta ve Windows'ta Git Bash'te çalışır; ortak başlangıç
+  `tools/env.sh` (Python'u bulur, `JOBS`).
+- Windows: `python -m ziglang c++ -target x86-windows-gnu` (32 bit),
   SDL2 2.30.11 + SDL2_mixer 2.8.1 mingw (`~/.cache/splitwolf-sdk`),
-  `-std=gnu++14 -O2 -w`, iki iş paralel. Exe'ler UCRT api-set DLL'lerine
+  `-std=gnu++14 -O2 -w`, `JOBS` iş paralel. `--test`: test kancalı sürüm. Exe'ler UCRT api-set DLL'lerine
   bağlı (Windows 10/11'de var). zig önbelleği değişmeyen dosyaları
   yeniden derlemiyor (dört varyant ~30 sn sürebildi).
 - Launcher: `x86-windows-gnu`, `-municode -Wl,--subsystem,windows`,
@@ -333,12 +335,13 @@ SoD: boss indeksleri 4, 9, 15, 17, 20; gizli 18, 19 [listeyi oyun adlarından
   `-DWELT_TEST -DNET_TEST`. Bu ortamdaki başlıkların
   (`~/.cache/splitwolf-sdk/linuxinc`) nereden geldiği kayıtlı değil
   [emin değilim; muhtemelen SDL kaynak paketinden].
-- Export: `unifdef` gerekli.
+- Export: `unifdef`, yoksa `tools/unifdef.py` (24 Aralık 2026: çıktısı
+  gerçek unifdef'in ürettiği vanilla repodaki `splitwolf/` ile aynı).
 - `lwmp\` klasörü repoda yok: SplitWolf'un Windows paketinden geldi
   (bu ortamda `/home/claude/out/SplitWolf-win32/lwmp`; kullanıcıda
   `games\wolf3d\lwmp\`) [ilk indirme yerini doğrulamadım].
 
-## 12. Test kancaları (yalnız Linux test sürümü)
+## 12. Test kancaları (yalnız test sürümü: build-linux-test.sh ya da build-win.sh --test)
 
 | Değişken | Etkisi |
 |---|---|

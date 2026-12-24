@@ -12,13 +12,17 @@ Motor: SplitWolf (Wolf4SDL çatalı). Sahibi: Ediz Uçar (GitHub EdizUcar35).
 - **weltuntergang-coop** (bu repo, `github.com/EdizUcar35/weltuntergang-coop`):
   her şeyin kaynağı. Weltuntergang'a özel kod `#ifdef WELT` içinde.
 - **wolf3d-online-coop**: `tools/export-vanilla.sh` ile **üretilir**, elle
-  düzenlenmez. WELT blokları unifdef ile atılır.
+  düzenlenmez. WELT blokları unifdef ile atılır. Export'un hedefi **yalnızca
+  `C:\Wolf3D-Kod\wolf3d-online-coop`** olabilir: betik hedefte `.git`
+  dışındaki **her şeyi siler**. Önce `--check` ile bak (hedefe yazmaz).
 
 ## Kullanıcıyla çalışma
 
 - Kullanıcıya **Türkçe**, doğrudan, dolgusuz yaz. Sorun varsa söyle, öneri ver.
 - Soracaksan **işin başında** sor; sonra kararını verip ilerle.
-- Commit'ler: yazar **`Ediz Uçar <ucar.ediz35@gmail.com>`**, mesajın sonunda
+- Commit'ler: yazar
+  **`Ediz Uçar <244457238+EdizUcar35@users.noreply.github.com>`** (başka
+  adres kullanma), mesajın sonunda
   `Co-authored-by: Claude <noreply@anthropic.com>`. Eski commit'leri
   yeniden yazma. (Kullanıcı yapay zekâ kodunu kendine mal etmek istemiyor,
   ama profilinin tamamen yapay zekâyla yönetiliyor gibi durmasını da
@@ -45,12 +49,14 @@ splitwolf/            motor (SplitWolf, upstream bitbucket linuxwolf6/splitwolf
   id_lwmp.*           SplitWolf'un çok oyunculu katmanı (x_mp değişkenleri)
   welt_states.inc, welt_art.h   Weltuntergang için ÜRETİLMİŞ dosyalar
 tools/
-  build-win.sh        oyun (Windows, zig çapraz derleme)
+  env.sh              betiklerin ortak başlangıcı (Python, JOBS)
+  build-win.sh        oyun (Windows, zig); --test: test kancalı sürüm
   build-linux-test.sh oyun (Linux, başlıksız test sürümü)
   build-launcher.sh   tools/launcher/launcher.c -> Wolf3D-Coop.exe (Win32)
   build-wolfmod.sh    tools/wolfmod -> wolfmod.exe (mod/harita ekleme)
   build-editor.sh     tools/editor -> splitwolf-editor.exe (harita editörü)
-  export-vanilla.sh   wolf3d-online-coop'u üretir
+  export-vanilla.sh   wolf3d-online-coop'u üretir (hedefi siler, --check yazmaz)
+  unifdef.py          unifdef yoksa onun yerine
   launcher/           launcher kaynağı, game.ini, OKU-BENI, HARITA-REHBERI
   wolfmod/            wolfdata (GAMEMAPS/VSWAP okuma-yazma), wolfcommon, miniz
   editor/             editör: wolfgfx, mapinfo, mapcheck, view3d, gen/
@@ -72,18 +78,30 @@ splitwolf-editor.exe, SDL2*.dll, lwmp\, game.ini),
 `games\weltuntergang\` (Kuki'nin verisi, splitwolf-welt.exe, game.ini).
 Arkadaş paketi: `Wolf3D-Coop-arkadas.zip` (veri yok, ~24 MB).
 
-## Ortam kurulumu (Linux)
+## Ortam: bu Windows bilgisayar (Git Bash)
 
-```bash
-pip install ziglang pysdl2-dll          # Windows çapraz derleyici, Linux SDL kütüphanesi
-sudo apt install unifdef libsdl2-dev     # export için; SDL başlıkları (bu ikisi denenmedi)
-export SDLINC=/usr/include               # bu ortamda ~/.cache/splitwolf-sdk/linuxinc kullanıldı
-```
-`build-win.sh` SDL2 2.30.11 ve SDL2_mixer 2.8.1 mingw paketlerini ilk
-çalışmada `~/.cache/splitwolf-sdk`'e indirir. Oyun verisi repoda yok: kullanıcının
-Steam klasörlerinden ya da `Wolf3D-Coop\games\...` klasöründen gelir. Test
-klasörü: `tools/test/make-rundir.sh VERI_KLASORU LWMP_KLASORU CIKIS`
-(Linux'ta motor küçük harfli dosya adı açar, betik iki adı da bağlar).
+Proje Linux olmadan, `C:\Wolf3D-Kod\weltuntergang-coop` klasöründen
+yürütülür. Betikler Git Bash'te çalışır (Linux'ta da çalışacak biçimde
+yazıldı; Windows'a geçişten sonra Linux'ta denenmedi).
+
+- Python 3.13 (winget, kullanıcı kurulumu) + `python -m pip install ziglang`.
+  Derleyici zig'dir; gcc, WSL ve unifdef yok, gerekmiyor.
+- `tools/env.sh` bütün betiklerin ortak başlangıcı: çalışan Python'u bulur
+  (`python3` Windows'ta çoğu zaman Microsoft Store kısayoludur) ve paralel iş
+  sayısını seçer. Elle: `PYTHON=...`, `JOBS=...`.
+- `build-win.sh` SDL2 2.30.11 ve SDL2_mixer 2.8.1 mingw paketlerini ilk
+  çalışmada `~/.cache/splitwolf-sdk`'e indirir. İlk derlemeyi tek başına
+  yap (paketler inerken paralel derleme başlatma), sonrakiler paralel olabilir.
+- `unifdef` yoksa export `tools/unifdef.py`'yi kullanır (yalnız export'un
+  kullandığı kadarını bilir).
+- `*.sh` ve `*.py` her yerde LF (`.gitattributes`); CRLF olursa bash çalıştıramaz.
+- Oyun verisi repoda yok. Testler için `Wolf3D-Coop\games\...`'dan
+  **yalnız okunur**, `make-rundir.sh` ile `build/` altına kopyalanır; testler
+  hiçbir zaman oyun klasörünün içinde çalıştırılmaz.
+
+Linux'ta (isteğe bağlı): `pip install ziglang pysdl2-dll`, g++, SDL2
+başlıkları (`export SDLINC=/usr/include`, denenmedi); `make-rundir.sh` orada
+kopya yerine küçük harfli bağlar yapar.
 
 ## Derleme
 
@@ -95,31 +113,43 @@ tools/build-win.sh VERSION_WELT     splitwolf-welt     # Weltuntergang
 tools/build-launcher.sh                                # build/Wolf3D-Coop.exe
 tools/build-wolfmod.sh [linux]                         # build/wolfmod(.exe)
 tools/build-editor.sh [linux]                          # build/splitwolf-editor(.exe)
-tools/build-linux-test.sh VERSION_WOLF3D w3d-test      # -DWELT_TEST -DNET_TEST
+tools/build-win.sh --test VERSION_WOLF3D w3d-test      # -DWELT_TEST -DNET_TEST
+tools/build-linux-test.sh VERSION_WOLF3D w3d-test      # aynısı, Linux'ta
 tools/editor/gen/gen.sh       # wl_act1.cpp/wl_def.h değişirse editör tablolarını yenile
-tools/export-vanilla.sh ../wolf3d-online-coop          # sonra o repoda commit + push
+tools/export-vanilla.sh --check ../wolf3d-online-coop  # yalnız farkları listeler
+tools/export-vanilla.sh ../wolf3d-online-coop          # TEK izinli hedef; sonra orada commit + push
 ```
-Windows programları burada çalıştırılamaz (Wine yok/bozuk). Win32 kodu
-derlenir ama ancak kullanıcının bilgisayarında denenir.
+Windows programları bu bilgisayarda doğrudan çalıştırılıp denenebilir.
 
 ## Test
 
 ```bash
-# tek ekran görüntüsü (başlıksız): kare kaydet ve çık (REPO = bu repo)
-cd RUNDIR && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy HOME=$PWD \
-  WELT_SHOT=/tmp/s.bmp WELT_SHOT_MS=5000 $REPO/build/w3d-test --split 4 \
+G="/c/Users/Omen/Desktop/Wolfenstein 3d Coop Proje/Wolf3D-Coop/games/wolf3d"
+tools/build-win.sh --test VERSION_WOLF3D w3d-test     # build/w3d-test.exe
+tools/build-win.sh --test VERSION_SPEAR  sod-test     # build/sod-test.exe
+tools/test/make-rundir.sh "$G" "$G/lwmp" build/run_wolf3d    # WL6 + SOD verisi
+# internet oyunu, iki süreç, aynı makine: "MATCH (n)" beklenir.
+# Farklı PORT'larla aynı anda çalıştırılabilir:
+PORT=41500 tools/test/net-pair.sh build/w3d-test.exe build/run_wolf3d "--tedlevel 0" 1500 &
+PORT=41510 tools/test/net-pair.sh build/sod-test.exe build/run_wolf3d "--tedlevel 0" 1500 &
+wait
+# resync: "DIFF" yazması normal (bozulan kareler farklıdır); net-log.txt'de
+# "resync 1 done" olmalı ve sonraki kareler yeniden aynı olmalı
+tools/test/net-pair.sh build/w3d-test.exe build/run_wolf3d "--tedlevel 0" 2000 "NETT_DESYNC=1500"
+# tek ekran görüntüsü (penceresiz): kare kaydet ve çık
+cd build/run_wolf3d && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
+  WELT_SHOT=shot.bmp WELT_SHOT_MS=5000 ../w3d-test.exe --split 4 \
   --splitlayout 2x2 --res 640 400 --tedlevel 0 --nowait --nosound
-# internet oyunu, iki süreç, aynı makine: "MATCH (n)" beklenir
-tools/test/net-pair.sh build/w3d-test RUNDIR "--tedlevel 0" 1500
-tools/test/net-pair.sh build/w3d-test RUNDIR "--tedlevel 0" 2000 "NETT_DESYNC=1500"
-# editörün bütün ekranları + kaydet/yükle (sahte launcher klasörüyle)
-SDL_VIDEODRIVER=dummy build/splitwolf-editor --root KOK --selftest /tmp/shots
-build/wolfmod info|import|addmap KAYNAK KOK [--en]
+# editörün bütün ekranları + kaydet/yükle (sahte launcher klasörüyle;
+# Linux'ta denendi, Windows'ta henüz değil)
+SDL_VIDEODRIVER=dummy build/splitwolf-editor.exe --root KOK --selftest CIKIS
+build/wolfmod.exe info|import|addmap KAYNAK KOK [--en]
 ```
-Test kancaları (yalnız test sürümü): NETT_* ve WELT_* ortam değişkenleri,
-listesi `docs/teknik-notlar.md`. Her motor değişikliğinden sonra en az:
-net-pair MATCH (WL6 ve SoD), değişen ekranın görüntüsü, gerekiyorsa Welt
-derlemesi (`VERSION_WELT` Windows derlemesi de derleme kontrolüdür).
+`--test` exe'leri oyunculara verilmez. Test kancaları (yalnız test sürümü):
+NETT_* ve WELT_* ortam değişkenleri, listesi `docs/teknik-notlar.md`. Her
+motor değişikliğinden sonra en az: net-pair MATCH (WL6 ve SoD), değişen
+ekranın görüntüsü, gerekiyorsa Welt derlemesi (`VERSION_WELT` Windows
+derlemesi de derleme kontrolüdür).
 
 ## Kurallar
 
@@ -153,6 +183,7 @@ odada doğuyor, wolfmod (mod/harita ekleme + uyumluluk raporu), harita
 editörü (3D önizleme, co-op kontrolü, test düğmesi). Weltuntergang: 60
 bölüm oynanıyor, motosiklet bölümleri (E5F9/E6F9) yaya.
 
+Windows'ta derleme ve net-pair (WL6, SoD, resync) çalışıyor.
 **Hiç Windows'ta çalıştırılmadı:** yeni launcher, wolfmod.exe,
 splitwolf-editor.exe. İlk iş kullanıcının bunları denemesi ve hataları
 düzeltmek. Ayrıntılar: `docs/yapilacaklar.md`.
