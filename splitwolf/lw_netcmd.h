@@ -23,6 +23,9 @@
 #define NETCMD_WELTSLOT5    (1u << 24)       // Weltuntergang weapon keys 5/6
 #define NETCMD_WELTSLOT6    (1u << 25)
 #endif
+// not a button: "the games went out of sync, resync after this frame"
+// (lw_net.cpp; either player can set it, both act on it at the same frame)
+#define NETCMD_RESYNC       (1u << 30)
 
 struct NetCmd
 {

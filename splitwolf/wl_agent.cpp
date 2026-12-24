@@ -1145,6 +1145,21 @@ void GetBonus (statobj_t *check)
     weapontype wp;
     short getShape = -1;
 
+    // co-op rules: weapons stay on the floor, every player can take each
+    // one once (lw_coop.cpp)
+    bool stays = false;
+    if (Coop::WeaponStay () && (check->itemnumber == bo_machinegun ||
+        check->itemnumber == bo_chaingun
+#ifdef WELT
+        || check->itemnumber == bo_weltgun
+#endif
+        ))
+    {
+        if (check->flags & FL_STAT_TAKEN (LWMP_GetInstance ()))
+            return;
+        stays = true;
+    }
+
     switch (check->itemnumber)
     {
         case    bo_firstaid:
@@ -1225,6 +1240,7 @@ void GetBonus (statobj_t *check)
                     );
                 BjMutantMode::scaleAmmo(ammo);
                 ZombieMode::scaleAmmo(ammo);
+                ammo = Coop::DroppedAmmo (ammo);    // co-op rules
                 GiveAmmo (ammo);
             }
             break;
@@ -1476,6 +1492,11 @@ void GetBonus (statobj_t *check)
     }
 
     StartBonusFlash ();
+    if (stays)
+    {
+        check->flags |= FL_STAT_TAKEN (LWMP_GetInstance ());
+        return;
+    }
     check->shapenum = getShape;                   // remove from list
     if (getShape != -1)
     {
@@ -1893,6 +1914,8 @@ void Cmd_Use (void)
         // use elevator
         //
         buttonheld_mp[bt_use] = true;
+        if (!Coop::ExitAllowed (checkx, checky))
+            return;                             // co-op: team not at the exit
 
         tilemap[checkx][checky]++;              // flip switch
         if (*(mapsegs[0]+(player_mp->tiley<<mapshift)+player_mp->tilex) == ALTELEVATORTILE)
