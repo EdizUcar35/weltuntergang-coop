@@ -10,10 +10,13 @@ DEFS=
 if [ "${1:-}" = --test ]; then
   shift
   DEFS="-DWELT_TEST -DNET_TEST"
-  [ $# -ge 2 ] || set -- "${1:-VERSION_WELT}" welt-test
 fi
+# export-vanilla.sh rewrites these defaults
 VARIANT=${1:-VERSION_WELT}
 OUT=${2:-splitwolf-welt}
+if [ -n "$DEFS" ]; then
+  OUT=${2:-welt-test}
+fi
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 . "$ROOT/tools/env.sh"
 SRC=$ROOT/splitwolf

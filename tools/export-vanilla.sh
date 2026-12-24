@@ -61,7 +61,7 @@ if git -C "$SRC" ls-files tools/editor | grep -q .; then
   cp -a "$SRC/tools/editor" "$DEST/tools/editor"
   [ -f "$SRC/tools/build-editor.sh" ] && cp "$SRC/tools/build-editor.sh" "$DEST/tools/build-editor.sh"
 fi
-if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh" "$DEST/tools/env.sh" "$DEST/tools/wolfmod" \
+if grep -rniI 'welt' "$DEST"/tools/*.sh "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh" "$DEST/tools/env.sh" "$DEST/tools/wolfmod" \
     "$DEST/tools/build-wolfmod.sh" $( [ -d "$DEST/tools/editor" ] && echo "$DEST/tools/editor" ); then
   echo "Weltuntergang references in the launcher or tools (see above)"; exit 1
 fi
