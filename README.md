@@ -21,7 +21,7 @@ the same engine with every Weltuntergang change removed.
 | You want | Use |
 |---|---|
 | Weltuntergang, split-screen on one PC | this repository (works now) |
-| Weltuntergang over the internet, two PCs | this repository (netplay in development, same exe) |
+| Weltuntergang over the internet, two PCs | this repository (same exe; launcher or `--host` / `--join`) |
 | Wolfenstein 3D / Spear of Destiny co-op, split-screen or internet | [wolf3d-online-coop](https://github.com/EdizUcar35/wolf3d-online-coop) |
 
 ## Status
@@ -61,7 +61,10 @@ Co-op additions that Kuki's single-player mod did not need:
 
 Full instructions: [docs/INSTALL.md](docs/INSTALL.md).
 How the port works and how to change it: [docs/MODDING.md](docs/MODDING.md).
-Online play over the internet is being built: [docs/NETPLAY.md](docs/NETPLAY.md).
+Online play over the internet, co-op balance rules and resync:
+[docs/NETPLAY.md](docs/NETPLAY.md). The launcher (`tools/launcher/`, built
+with `tools/build-launcher.sh`) lists every game folder under `games\`
+that has a `game.ini`; Weltuntergang's is in `tools/play/weltuntergang/`.
 
 ## Repository layout
 

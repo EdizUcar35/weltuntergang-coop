@@ -46,6 +46,13 @@ for s in build-win.sh build-linux-test.sh; do
   chmod +x "$DEST/tools/$s"
 done
 
+# launcher (no Weltuntergang entry: that game.ini lives in tools/play/)
+cp -a "$SRC/tools/launcher" "$DEST/tools/launcher"
+cp "$SRC/tools/build-launcher.sh" "$DEST/tools/build-launcher.sh"
+if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh"; then
+  echo "Weltuntergang references in the launcher (see above)"; exit 1
+fi
+
 # docs and repo files
 cp "$SRC/docs/NETPLAY.md" "$DEST/docs/NETPLAY.md"
 cp "$SRC/tools/vanilla/README.md" "$DEST/README.md"
