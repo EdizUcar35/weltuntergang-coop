@@ -10,6 +10,13 @@
   and ammo and shrinks to fit.
 - Weapons stay: a player who died can take the weapon again.
 
+## Fixed later the same day
+
+- 3-4 players on big levels overflowed the actor list (enemy copies):
+  MAXACTORS 1000.
+- Players 2-4 could start behind a wall (SoD Tunnels 2/3): they now start
+  in the start's room.
+
 ## Known limits
 
 - Saves are tied to the screen layout and resolution (SplitWolf stores the
@@ -34,4 +41,5 @@
 - GitHub Release with ready zip files (no game data).
 - Mod compatibility tier 2: graphics/sound layout read from the data at
   run time, tables from a mod's EXE into mod.ini, sprite order by shape.
-- Map editor in the game's look (3D preview, co-op checks, test button).
+- Map editor: multiple selection/copy of areas, map border fixer, a test
+  on Windows by the user.
