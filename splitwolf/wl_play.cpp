@@ -1874,6 +1874,19 @@ void PlayLoop (void)
         CheckKeys ();
         if (Net::Active ())
             Net::EndFrame ();
+#ifdef WELT_TEST
+        {
+            // tests: WELT_SAVEAT=ms writes save slot 2 once (split screen)
+            static bool saved = false;
+            if (!saved && getenv ("WELT_SAVEAT") &&
+                (int) SDL_GetTicks () >= atoi (getenv ("WELT_SAVEAT")))
+            {
+                NetWriteSave (2, "test save");
+                saved = true;
+                printf ("WELT_TEST: saved slot 2\n");
+            }
+        }
+#endif
 
 #ifdef NET_TEST
         if (NetTest::Active ())

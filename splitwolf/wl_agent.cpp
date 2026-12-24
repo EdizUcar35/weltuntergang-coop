@@ -1146,7 +1146,8 @@ void GetBonus (statobj_t *check)
     short getShape = -1;
 
     // co-op rules: weapons stay on the floor, every player can take each
-    // one once (lw_coop.cpp)
+    // one once (lw_coop.cpp). A player who lost the weapon (died) can take
+    // it again.
     bool stays = false;
     if (Coop::WeaponStay () && (check->itemnumber == bo_machinegun ||
         check->itemnumber == bo_chaingun
@@ -1155,7 +1156,16 @@ void GetBonus (statobj_t *check)
 #endif
         ))
     {
-        if (check->flags & FL_STAT_TAKEN (LWMP_GetInstance ()))
+        bool has = false;
+        if (check->itemnumber == bo_machinegun)
+            has = gamestate.bestweapon_mp >= wp_machinegun;
+        else if (check->itemnumber == bo_chaingun)
+            has = gamestate.bestweapon_mp >= wp_chaingun;
+#ifdef WELT
+        else
+            has = gamestate.hasrifle_mp != 0;
+#endif
+        if ((check->flags & FL_STAT_TAKEN (LWMP_GetInstance ())) && has)
             return;
         stays = true;
     }
