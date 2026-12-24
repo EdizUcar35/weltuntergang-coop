@@ -49,8 +49,16 @@ done
 # launcher (no Weltuntergang entry: that game.ini lives in tools/play/)
 cp -a "$SRC/tools/launcher" "$DEST/tools/launcher"
 cp "$SRC/tools/build-launcher.sh" "$DEST/tools/build-launcher.sh"
-if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh"; then
-  echo "Weltuntergang references in the launcher (see above)"; exit 1
+# mod and map tools
+cp -a "$SRC/tools/wolfmod" "$DEST/tools/wolfmod"
+cp "$SRC/tools/build-wolfmod.sh" "$DEST/tools/build-wolfmod.sh"
+if git -C "$SRC" ls-files tools/editor | grep -q .; then
+  cp -a "$SRC/tools/editor" "$DEST/tools/editor"
+  [ -f "$SRC/tools/build-editor.sh" ] && cp "$SRC/tools/build-editor.sh" "$DEST/tools/build-editor.sh"
+fi
+if grep -rniI 'welt' "$DEST/tools/launcher" "$DEST/tools/build-launcher.sh" "$DEST/tools/wolfmod" \
+    "$DEST/tools/build-wolfmod.sh" $( [ -d "$DEST/tools/editor" ] && echo "$DEST/tools/editor" ); then
+  echo "Weltuntergang references in the launcher or tools (see above)"; exit 1
 fi
 
 # docs and repo files
