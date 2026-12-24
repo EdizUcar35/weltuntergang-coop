@@ -56,13 +56,16 @@ tools/
   build-wolfmod.sh    tools/wolfmod -> wolfmod.exe (mod/harita ekleme)
   build-editor.sh     tools/editor -> splitwolf-editor.exe (harita editörü)
   export-vanilla.sh   wolf3d-online-coop'u üretir (hedefi siler, --check yazmaz)
+  make-package.sh     arkadaş paketini kurar (make-package.py); exe'ler build/'den
+                      değil oyun klasöründen
   unifdef.py          unifdef yoksa onun yerine
   launcher/           launcher kaynağı, game.ini, OKU-BENI, HARITA-REHBERI
   wolfmod/            wolfdata (GAMEMAPS/VSWAP okuma-yazma), wolfcommon, miniz
   editor/             editör: wolfgfx, mapinfo, mapcheck, view3d, gen/
-  test/               net-pair.sh, make-rundir.sh, fake-stun.py
+  test/               net-pair.sh, shot2.sh, make-rundir.sh, fake-stun.py;
+                      küçük test programları (build-tools.sh), topng.py
   patch_crlf.py       CRLF dosyalarda güvenli metin değiştirme
-  play/               Weltuntergang game.ini ve eski .bat dosyaları
+  play/               Weltuntergang game.ini, .bat dosyaları, ARKADAS-ICIN.txt
   vanilla/            wolf3d-online-coop'un README/INSTALL/.bat dosyaları
   *.py                Weltuntergang tersine mühendislik araçları
 data/                 analiz çıktıları (fonksiyon listesi, Kuki'nin state'leri)
@@ -77,6 +80,10 @@ Kullanıcının bilgisayarındaki oyun klasörü (dağıtım düzeni):
 splitwolf-editor.exe, SDL2*.dll, lwmp\, game.ini),
 `games\weltuntergang\` (Kuki'nin verisi, splitwolf-welt.exe, game.ini).
 Arkadaş paketi: `Wolf3D-Coop-arkadas.zip` (veri yok, ~24 MB).
+Geliştirme arşivi (repoya **girmez**, yalnız okunur; .pdb kuralı hariç):
+`...\Wolfenstein 3d Coop Proje\Arsiv\gelistirme\` → `pdb`, `test-programlari`,
+`analiz`, `paket`, `kaynak`; içeriği `docs/teknik-notlar.md` §15, her birinde
+OKU.txt var.
 
 ## Ortam: bu Windows bilgisayar (Git Bash)
 
@@ -116,6 +123,8 @@ tools/build-editor.sh [linux]                          # build/splitwolf-editor(
 tools/build-win.sh --test VERSION_WOLF3D w3d-test      # -DWELT_TEST -DNET_TEST
 tools/build-linux-test.sh VERSION_WOLF3D w3d-test      # aynısı, Linux'ta
 tools/editor/gen/gen.sh       # wl_act1.cpp/wl_def.h değişirse editör tablolarını yenile
+# arkadaş paketi -> build/Wolf3D-Coop-arkadas.zip (OYUN = Wolf3D-Coop klasörü, yalnız okunur)
+tools/make-package.sh "$OYUN" --list PAKET-ICERIGI.txt --compare ESKI.zip
 tools/export-vanilla.sh --check ../wolf3d-online-coop  # yalnız farkları listeler
 tools/export-vanilla.sh ../wolf3d-online-coop          # TEK izinli hedef; sonra orada commit + push
 ```
@@ -140,8 +149,12 @@ tools/test/net-pair.sh build/w3d-test.exe build/run_wolf3d "--tedlevel 0" 2000 "
 cd build/run_wolf3d && SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy \
   WELT_SHOT=shot.bmp WELT_SHOT_MS=5000 ../w3d-test.exe --split 4 \
   --splitlayout 2x2 --res 640 400 --tedlevel 0 --nowait --nosound
-# editörün bütün ekranları + kaydet/yükle (sahte launcher klasörüyle;
-# Linux'ta denendi, Windows'ta henüz değil)
+# internet oyunundan ekran görüntüsü (h = host, j = join)
+tools/test/shot2.sh build/w3d-test.exe build/run_wolf3d h 8000 build/host.png
+# wolfmod/editör kodu için küçük programlar -> build/test-tools/*.exe; ne
+# yaptıkları ve sahte kökler (build/test-kokleri): docs/teknik-notlar.md §12
+tools/test/build-tools.sh
+# editörün bütün ekranları + kaydet/yükle (sahte launcher klasörüyle)
 SDL_VIDEODRIVER=dummy build/splitwolf-editor.exe --root KOK --selftest CIKIS
 build/wolfmod.exe info|import|addmap KAYNAK KOK [--en]
 ```
@@ -170,8 +183,14 @@ derlemesi de derleme kontrolüdür).
 - Kullanıcının PC'sine dağıtım: `build/` çıktılarını `Wolf3D-Coop\` düzenine
   kopyala, arkadaş zip'ini güncelle; ağ protokolü değiştiyse kullanıcıya
   arkadaşlarının da yeni paketi kullanması gerektiğini söyle.
+- **Push** yalnızca derleme ve testler geçtikten sonra, ayrı bir adımda ve
+  **kullanıcının onayıyla** yapılır (vanilla repo dahil).
+- Oyun klasörüne yeni exe konunca **.pdb'si de**
+  `Arsiv\gelistirme\pdb\<tarih>\` altına konur (tarih: YYYY-AA-GG). PDB
+  yalnız kendi derlemesinin exe'siyle çalışır; sonradan üretilemez.
 - Bir iş bitince: belgeleri (docs/*.md, OKU-BENI, HARITA-REHBERI) güncelle,
-  commit + push, gerekiyorsa export + vanilla commit + push.
+  commit; push için onay iste. Gerekiyorsa export + vanilla commit, yine
+  onayla push.
 
 ## Şu anki durum (24 Aralık 2026)
 
@@ -184,8 +203,9 @@ editörü (3D önizleme, co-op kontrolü, test düğmesi). Weltuntergang: 60
 bölüm oynanıyor, motosiklet bölümleri (E5F9/E6F9) yaya.
 
 Windows'ta derleme ve net-pair (WL6, SoD, resync) çalışıyor.
-**Hiç Windows'ta çalıştırılmadı:** yeni launcher, wolfmod.exe,
-splitwolf-editor.exe. İlk iş kullanıcının bunları denemesi ve hataları
+wolfmod.exe (`info`, `import`, `addmap`) ve editörün `--selftest`'i de Windows'ta çalıştı
+(penceresiz). **Elle deneme sonucu henüz yok:** yeni launcher, launcher'dan
+wolfmod, editörün penceresi. İlk iş kullanıcının bunları denemesi ve hataları
 düzeltmek. Ayrıntılar: `docs/yapilacaklar.md`.
 
 ## docs/ dosyaları – ne zaman okunur

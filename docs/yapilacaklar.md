@@ -5,11 +5,13 @@ Durum tarihi: 24 Aralık 2026 akşamı. Sıra = önerilen öncelik.
 
 ---
 
-## A. Önce doğrulanması gerekenler (hiç Windows'ta çalışmadı)
+## A. Önce doğrulanması gerekenler (Windows'ta elle deneme sonucu yok)
 
 Bunlar derlendi, bilgisayara kondu, mantıkları Linux'ta test edildi, ama
-Windows'ta **hiç açılmadı**. Kullanıcı deneyip sonuç/ekran görüntüsü
-gönderecek; gelen hatalar her şeyden önce gelir.
+Windows'ta elle denendiğine dair **kayıtlı sonuç yok**. Kullanıcı deneyip sonuç/ekran
+görüntüsü gönderecek; gelen hatalar her şeyden önce gelir. (Penceresiz
+denenenler, 24 Aralık: `wolfmod info`, `import`, `addmap`; editörün
+`--selftest`'i; ikisi de Windows'ta geçti.)
 
 1. **Yeni launcher** (`Wolf3D-Coop.exe`): açılıyor mu, düzen doğru mu
    (pencere boyu satırlara göre değişiyor), "Devam et", üç mod düğmesi,
@@ -51,6 +53,13 @@ gönderecek; gelen hatalar her şeyden önce gelir.
   anlaşılamıyor (yalnız uyarı). VGAGRAPH/AUDIO sayısı farklıysa o parça
   tamamen orijinal kalıyor.
 - wolfmod `SaveMaps` sıkıştırmasız Carmack yazıyor (dosya ~2 kat).
+- **[araştırılacak]** VSWAP yeniden yazılınca bayt bayt aynı çıkmıyor: WL6'da
+  112 bayt kısa (1.544.376 → 1.544.264), SoD'da 94 bayt kısa (1.616.544 →
+  1.616.450), Weltuntergang'da boyut aynı ama içerik farklı. Bütün sayfaların
+  içeriği aynı (`v` programı: diff 0), oyun dosyayı açıyor. Muhtemel neden
+  orijinaldeki hizalama boşlukları (doğrulanmadı; ayrıca bkz.
+  teknik-notlar.md §1.2, dolgu ve sayfa boyutu). Deneme:
+  `build/test-tools/v.exe VSWAP.WL6`.
 - Editör: SplitWolf'un lwmp'deki eşyaları (sırt çantası vb.) palette
   yok; 24/58/49 kodlarının SplitWolf modlarındaki özel davranışı
   incelenmedi.
@@ -93,9 +102,13 @@ gönderecek; gelen hatalar her şeyden önce gelir.
 - [ ] Değişen varyantları derle (4 oyun + launcher + wolfmod + editör).
 - [ ] Test (CLAUDE.md "Test"): net-pair MATCH (WL6, SoD), ilgili ekran görüntüsü,
       editör `--selftest`, wolfmod örnek import.
-- [ ] Kullanıcının `Wolf3D-Coop\` klasörüne kopyala (önce stage →
-      expectedMtimeMs), arkadaş zip'ini güncelle.
+- [ ] Kullanıcının `Wolf3D-Coop\` klasörüne kopyala; exe'lerin .pdb'lerini
+      `Arsiv\gelistirme\pdb\<tarih>\` altına koy.
+- [ ] Arkadaş zip'i: **kopyalamadan sonra** `tools/make-package.sh` (exe'leri
+      oyun klasöründen alır), sonra eski zip'in yerine koy.
 - [ ] Belgeler: bu dosya, NETPLAY.md, OKU-BENI.txt, HARITA-REHBERI.txt.
-- [ ] Commit (Ediz Uçar + Co-authored-by Claude), push; export-vanilla,
-      vanilla commit + push.
+- [ ] Commit (Ediz Uçar + Co-authored-by Claude); export-vanilla, vanilla
+      commit.
+- [ ] Push: yalnız derleme ve testler geçtikten sonra, ayrı adımda,
+      kullanıcının onayıyla (iki repo).
 - [ ] Ağ protokolü değiştiyse kullanıcıya: arkadaşlar yeni zip'i kullanmalı.

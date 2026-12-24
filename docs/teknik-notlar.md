@@ -7,7 +7,8 @@ doğrulanmadı.
 İçindekiler: 1 veri dosyaları · 2 harita kodları · 3 motor davranışı ·
 4 kayıtlar · 5 internet oyunu · 6 co-op · 7 bölünmüş ekran/overlay ·
 8 launcher · 9 wolfmod · 10 editör · 11 derleme zinciri · 12 test
-kancaları · 13 kullanıcının bilgisayarı · 14 Weltuntergang
+kancaları ve test programları · 13 kullanıcının bilgisayarı ·
+14 Weltuntergang · 15 geliştirme arşivi ve çökme adresi
 
 ---
 
@@ -360,6 +361,31 @@ SoD: boss indeksleri 4, 9, 15, 17, 20; gizli 18, 19 [listeyi oyun adlarından
 
 Vanilla repoda WELT_* adları SW_* olur.
 
+### 12.1 Küçük test programları (tools/test/*.cpp)
+
+`tools/test/build-tools.sh` hepsini `build/test-tools/` altına derler (Windows
+zig, `linux` ile g++). wolfmod ve editörün kodunu kullanırlar, veriyi yalnız
+okurlar. Argüman eksikse kullanım yazar. Resimler PPM:
+`tools/test/topng.py x.ppm x.png` (paket gerekmez).
+
+| Program | Ne yapar |
+|---|---|
+| `t MAPHEAD GAMEMAPS CIKIS_KLASORU` | haritaları yaz/oku, "diff 0" beklenir; veri setinin parça sayıları |
+| `v VSWAP` | VSWAP'ı yeniden kur, "diff 0" beklenir (same=0 normal, yapilacaklar.md C) |
+| `mk MAPHEAD GAMEMAPS CIKIS_KLASORU EXT 0,1,...` | verilen yuvalardan "Custom k" test haritaları (addmap kaynağı) |
+| `cnt MAPHEAD GAMEMAPS` | 4 kişide 200 aktörü aşan haritalar (WL6'da en kötü 37, ~710) |
+| `s VSWAP_ORIJINAL VSWAP_MOD` | sprite'lar aynı yerde mi, kaymış mı; aynı duvar sayısı |
+| `dump VERI_KLASORU EXT cikis.ppm` | editörün palet, font, duvar ve sprite okuyucusu tek resimde |
+| `v3 VERI_KLASORU EXT BOLUM cikis.ppm` | 3D önizleme, oyuncu başlangıcından (BOLUM 0'dan) |
+| `chk MAPHEAD GAMEMAPS w\|s` | bütün haritalarda co-op kontrolü (w = WL6, s = SoD) |
+
+`tools/test/shot2.sh`: internet oyunu, iki süreç, birinin ekran görüntüsü.
+
+Sahte kökler `Arsiv\gelistirme\test-programlari\test-kokleri\` (oyun verisi
+içerir, repoya girmez): `build/test-kokleri/`'ye kopyalanıp orada kullanılır.
+`wroot` küçük bir launcher kökü (`--root` için), `wsrc` wolfmod kaynakları.
+`build/wolfmod.exe info build/test-kokleri/wsrc/onemap build/test-kokleri/wroot`.
+
 ## 13. Kullanıcının bilgisayarı
 
 - Windows. Bölünmüş ekranda bir oyuncu klavyede, diğeri PS4/PS5
@@ -389,3 +415,35 @@ Ayrıntı: `docs/reverse-engineering.md` (exe, adresler, kodlar, kurallar) ve
   spritelarından sonra), `PM_GetSprite` geri eşler.
 - Motosiklet bölümleri E5F9/E6F9: Kuki `ControlMovement`, `ClipMove`,
   `TryMove`, `VictoryTile`'ı değiştirmiş (`addspeed` 0x4a34); yapılmadı.
+
+## 15. Geliştirme arşivi ve çökme adresi
+
+`C:\Users\Omen\Desktop\Wolfenstein 3d Coop Proje\Arsiv\gelistirme\` — repoya
+girmeyen geliştirme dosyaları. Yalnız okunur (yeni .pdb'ler hariç); her
+klasörde ayrıntılı OKU.txt var.
+
+| Klasör | İçinde |
+|---|---|
+| `pdb\` | exe'lerin hata ayıklama sembolleri. Doğrudan klasördekiler 24 Aralık 2026 derlemesi (oyun klasöründeki exe'ler) ve 16 Aralık'ın `_full` sürümü; sonrakiler `pdb\<tarih>\` altına. OKU.txt'de exe/PDB kimlikleri (GUID, SHA-1) |
+| `test-programlari\` | `kaynak-kod\` (repoya alındı: `tools/test/`), `test-kokleri\` (oyun verisi içeriyor) |
+| `analiz\` | Weltuntergang tersine mühendislik ara çıktıları: Kuki'nin fonksiyonlarının sökümü (.asm), state/sprite/resim tabloları, `kuki_sip.json`. Çoğu `tools/*.py` ile yeniden üretilir |
+| `paket\` | arkadaş paketinin tarifi ve `paket-icerigi.txt` (`make-package.sh --list` bunu okur) |
+| `kaynak\` | `lwmp.zip` (SplitWolf'un çok oyunculu sanatı, 2308 dosya), `icon.png` (repoda: `tools/launcher/icon.png`) |
+
+**Çökme adresini fonksiyon adına çevirmek.** Olay Görüntüleyicisi > Windows
+Günlükleri > Uygulama > "Application Error": "Hata veren modül adı" exe,
+"Hata uzaklığı" adres. Exe'yi ve **aynı derlemenin** PDB'sini `build/` altında
+bir klasöre kopyala, orada:
+
+```bash
+llvm-symbolizer --obj=splitwolf-wolf3d.exe --relative-address 0x0004a1b3
+```
+
+Çıktı fonksiyon adı + kaynak dosya:satır. Linux'ta denendi. Bu bilgisayarda
+`llvm-symbolizer` kurulu değil (zig'in içinde de yok; LLVM kurulumuyla gelir),
+Windows'ta denenmedi. Exe yeniden derlenince eski PDB o exe'de işe yaramaz.
+
+**Launcher simgesi:** `tools/launcher/icon.png` (256x256) `icon.ico`'nun kaynağı;
+ico'da 16, 24, 32, 48, 64, 128, 256 piksel var. Çevirmek için Pillow gerekir:
+`Image.open('icon.png').save('icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])`,
+sonra `tools/build-launcher.sh`.

@@ -1,0 +1,14 @@
+﻿Bu pakette oyun dosyası yok. Başlamadan önce:
+
+1. Wolfenstein 3D: kendi kopyanın *.WL6 dosyalarını (Steam: "Wolfenstein 3D\base"
+   klasörü) games\wolf3d klasörüne kopyala.
+   Spear of Destiny için *.SOD, görev paketleri için *.SD2 / *.SD3 dosyaları da
+   aynı klasöre.
+2. Weltuntergang: Kuki'nin mod dosyalarını (*.WL6) games\weltuntergang
+   klasörüne kopyala (Ediz'den alabilirsin).
+3. Wolf3D-Coop.exe'yi çalıştır. Oyun listesinde sadece dosyaları olan oyunlar
+   görünür.
+
+İkinizde de bu paketteki .exe dosyaları ve aynı oyun dosyaları olmalı
+(eski sürümle internette bağlanamazsın; ikiniz de bu paketi kullanın).
+Geri kalanı OKU-BENI.txt'de.
